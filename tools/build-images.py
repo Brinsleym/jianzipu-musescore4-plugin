@@ -1,0 +1,144 @@
+# SPDX-License-Identifier: GPL-3.0-only
+"""Draws the character images and writes docs/characters.md.
+
+    pip install -r tools/requirements.txt
+    python tools/build-images.py
+
+The names and explanations come from plugin/Guqin/jianzipu.js, the shapes from the font.
+"""
+import json
+import subprocess
+from pathlib import Path
+
+import uharfbuzz as hb
+
+ROOT = Path(__file__).resolve().parent.parent
+FONT = hb.Font(hb.Face(hb.Blob.from_file_path(ROOT / "plugin/Guqin/fonts/ShanZiJianZiPu.otf")))
+IMAGES = ROOT / "docs/images/characters"
+
+DATA = json.loads(subprocess.run(
+    ["node", "-e", """
+        const J = require("./tools/jianzipu-node.js")
+        const pick = list => list.map(e => ({ value: e.value, name: e.name, hint: e.hint }))
+        console.log(JSON.stringify({
+            strokes: pick(J.STROKES), doubles: pick(J.DOUBLE_STROKES), pinches: pick(J.PINCHES),
+            fingers: pick([J.OPEN, ...J.FINGERS, J.STAY]), tones: pick(J.TONES), slides: pick(J.SLIDES),
+            singles: pick(J.SINGLES), numerals: J.NUMERALS }))"""],
+    cwd=ROOT, check=True, capture_output=True, encoding="utf-8").stdout)
+
+
+def outline(text):
+    """The drawn character as SVG path data (y downwards) and its bounds."""
+    buffer = hb.Buffer()
+    buffer.add_str(text)
+    buffer.guess_segment_properties()
+    hb.shape(FONT, buffer)
+    data, points, x = [], [], 0
+
+    def add(command, *coordinates):
+        moved = [(px + x + position.x_offset, -(py + position.y_offset))
+                 for px, py in zip(coordinates[::2], coordinates[1::2])]
+        points.extend(moved)
+        data.append(command + " ".join(f"{px:g} {py:g}" for px, py in moved))
+
+    pen = hb.DrawFuncs()
+    pen.set_move_to_func(lambda px, py, _: add("M", px, py))
+    pen.set_line_to_func(lambda px, py, _: add("L", px, py))
+    pen.set_cubic_to_func(lambda *a: add("C", *a[:6]))
+    pen.set_quadratic_to_func(lambda *a: add("Q", *a[:4]))
+    pen.set_close_path_func(lambda _: data.append("Z"))
+    for info, position in zip(buffer.glyph_infos, buffer.glyph_positions):
+        FONT.draw_glyph(info.codepoint, pen, None)
+        x += position.x_advance
+    xs, ys = zip(*points)
+    return "".join(data), (min(xs), min(ys), max(xs), max(ys))
+
+
+def tile(text, size=64, margin=9, paper="#f8f8f8", ink="#1f1f22", radius=8, border=True):
+    """The character centred on a light tile, so that it reads in GitHub's light and dark themes."""
+    path, (left, top, right, bottom) = outline(text)
+    scale = min((size - 2 * margin) / (right - left), (size - 2 * margin) / (bottom - top), size / 1100)
+    dx = size / 2 - scale * (left + right) / 2
+    dy = size / 2 - scale * (top + bottom) / 2
+    edge = ' stroke="#d0d0d4"' if border else ""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}">'
+            f'<rect x=".5" y=".5" width="{size - 1}" height="{size - 1}" rx="{radius}" fill="{paper}"{edge}/>'
+            f'<path transform="translate({dx:.2f} {dy:.2f}) scale({scale:.5f})" fill="{ink}" d="{path}"/></svg>\n')
+
+
+def anatomy():
+    """Three on hui 7.6 with every part coloured and labelled."""
+    contours = ["M" + c for c in outline("\\3g/da^7/6")[0].split("M")[1:]]
+    # The font draws the parts in this order: outlines, colour, end of the line, label
+    parts = [(contours[0:1], "#1f1f22", (218, 214, 172, 214), "end", "勾 gou", "middle finger, inward"),
+             (contours[1:4], "#c2410c", (340, 208, 452, 208), "start", "三 san", "string 3"),
+             (contours[4:5], "#1d4ed8", (236, 92, 172, 92), "end", "大 da", "left thumb"),
+             (contours[5:6], "#15803d", (356, 62, 452, 62), "start", "七 qi", "hui 7 ..."),
+             (contours[6:10], "#7e22ce", (352, 108, 452, 108), "start", "六 liu", "... and 6 tenths")]
+    svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" '
+           'font-family="Segoe UI, Helvetica, Arial, Noto Sans SC, Microsoft YaHei, sans-serif">'
+           '<title>The parts of one jianzipu character</title>'
+           '<rect x=".5" y=".5" width="639" height="299" rx="10" fill="#f8f8f8" stroke="#d0d0d4"/>']
+    for paths, colour, (x1, y1, x2, y2), anchor, name, meaning in parts:
+        text = x2 + (10 if anchor == "start" else -10)
+        svg.append(f'<path transform="translate(204 220) scale(.2)" fill="{colour}" d="{"".join(paths)}"/>'
+                   f'<path d="M{x1} {y1}H{x2}" stroke="{colour}" stroke-width="1.5"/>'
+                   f'<text x="{text}" y="{y1 - 2}" text-anchor="{anchor}" fill="{colour}" font-size="19" font-weight="600">{name}</text>'
+                   f'<text x="{text}" y="{y1 + 18}" text-anchor="{anchor}" fill="#4b4b52" font-size="15">{meaning}</text>')
+    return "".join(svg) + "</svg>\n"
+
+
+def save(name, svg):
+    (IMAGES / f"{name}.svg").write_text(svg, encoding="utf-8", newline="\n")
+
+
+def table(title, note, rows):
+    """rows: file name, spelling, name, meaning"""
+    lines = [f"## {title}", "", note, "", "| Character | Name | Meaning |", "|:---:|---|---|"]
+    for file, text, name, meaning in rows:
+        save(file, tile(text))
+        lines.append(f'| <img src="images/characters/{file}.svg" width="48" height="48" alt="{name}"> | {name} | {meaning} |')
+    return lines + [""]
+
+
+def main():
+    IMAGES.mkdir(parents=True, exist_ok=True)
+    for old in IMAGES.glob("*.svg"):
+        old.unlink()
+
+    def rows(kind, spell):
+        return [(f"{kind}-{e['value'].replace('||', 'cuo').replace('|f', 'fancuo')}", spell(e["value"]), e["name"], e["hint"])
+                for e in DATA[kind]]
+
+    page = ["# Character reference", "",
+            "<!-- Written by tools/build-images.py. Change plugin/Guqin/jianzipu.js instead. -->", "",
+            "Everything the palette and the popup can write. Parts that never stand alone are shown on string 3 (三).", ""]
+    page += table("Strings", "The first row of the palette.",
+                  [(f"string-{i}", f"\\{i}", DATA["numerals"][i], f"String {i}") for i in range(1, 8)])
+    page += table("Right-hand techniques", "How the string is plucked.", rows("strokes", lambda v: "\\" + v))
+    page += table("Combined techniques", "Two strokes in one character. They always need a string.",
+                  rows("doubles", lambda v: "\\3" + v))
+    page += table("Pinches", "Two strings at once, here 6 and 1.", rows("pinches", lambda v: "\\6g" + v + "\\1"))
+    page += table("Left hand", "Which finger stops the string, or none.", rows("fingers", lambda v: "\\3g/" + v))
+    page += table("Positions",
+                  "The hui (徽) where the left hand stops the string, from 1 to 13. Tenths (分) say how far past it.",
+                  [("hui-7", "\\3g/da^7", "七徽", "Hui 7"), ("hui-7-6", "\\3g/da^7/6", "七徽六分", "Hui 7 and 6 tenths"),
+                   ("hui-7-half", "\\3g/da^7/b", "七徽半", "Halfway between hui 7 and 8"),
+                   ("hui-outside", "\\3g/da/wai", "徽外", "Beyond hui 13")])
+    page += table("Tone", "Added to a plucked note.", rows("tones", lambda v: "\\3g/da^9/" + v))
+    page += table("Slides after the note", "They can also name the hui they reach.",
+                  rows("slides", lambda v: "\\3g/da^9-" + v)
+                  + [("slides-to", "\\3g/da^9-s-z7-6", "上七六", "Slide up to hui 7 and 6 tenths")])
+    page += table("Signs of their own", "Left-hand ornaments and other signs that stand between the notes.",
+                  rows("singles", lambda v: "\\" + v))
+    (ROOT / "docs/characters.md").write_text("\n".join(page), encoding="utf-8", newline="\n")
+
+    # The project's logo: string 3, gou, thumb at hui 7.6
+    (ROOT / "docs/images/logo.svg").write_text(
+        tile("\\3g/da^7/6", size=160, margin=26, paper="#2d2d30", ink="#f4f4f5", radius=32, border=False), encoding="utf-8", newline="\n")
+    (ROOT / "docs/images/anatomy.svg").write_text(anatomy(), encoding="utf-8", newline="\n")
+    print("ok:", len(list(IMAGES.glob("*.svg"))), "character images")
+
+
+if __name__ == "__main__":
+    main()
