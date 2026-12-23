@@ -1,0 +1,45 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: Publish
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the zip and publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          if [ "$(jq -r .version extension/jianzipu-autostart/manifest.json)" != "$version" ]; then
+            echo "::error::The tag $TAG does not match the version in manifest.json"
+            exit 1
+          fi
+
+          name="jianzipu-notation-$version"
+          git archive --format=zip --prefix="$name/" --output="$name.zip" HEAD \
+            Install.cmd install.ps1 README.md CHANGELOG.md LICENSE plugin extension docs examples
+
+          # This version's part of the changelog
+          awk -v heading="## [$version]" '
+            index($0, heading) == 1 { found = 1; next }
+            found && /^(## |\[)/ { exit }
+            found' CHANGELOG.md > notes.md
+          printf '\n**To install:** download `%s.zip`, extract it, close MuseScore and double-click `Install.cmd`. The [installation guide](https://github.com/%s/blob/%s/docs/installation.md) has the details.\n' \
+            "$name" "$GITHUB_REPOSITORY" "$TAG" >> notes.md
+
+          gh release create "$TAG" "$name.zip" --title "Jianzipu Notation $version" --notes-file notes.md --verify-tag

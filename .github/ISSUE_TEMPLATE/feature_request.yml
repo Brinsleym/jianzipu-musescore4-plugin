@@ -1,0 +1,15 @@
+name: Suggestion or missing character
+description: A character, technique or feature you would like to have
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: For a character, give its Chinese name and what it means. A photo or scan of printed notation helps.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: When would you use it?

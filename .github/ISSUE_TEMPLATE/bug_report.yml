@@ -1,0 +1,42 @@
+name: Problem
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Say what you did, what you expected and what you saw. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: musescore
+    attributes:
+      label: MuseScore version
+      description: Help > About MuseScore Studio
+      placeholder: 4.7.8
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: Jianzipu Notation version
+      description: Home > Plugins > Jianzipu Notation
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options: [Windows 10, Windows 11, macOS, Linux]
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: |
+        If the popup does not open, paste the lines that mention "jianzipu" from the newest file in
+        `%LOCALAPPDATA%\MuseScore\MuseScore4\logs`. Logs contain file names, so check them before you post.
+      render: text
