@@ -7,7 +7,7 @@
 **Write guqin tablature (古琴减字谱) in MuseScore Studio the way you write dynamics: drag a character from a palette, then finish it in a popup.**
 
 [![CI](https://github.com/Brinsleym/jianzipu-musescore4-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/Brinsleym/jianzipu-musescore4-plugin/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/Brinsleym/jianzipu-musescore4-plugin?color=2f8a45)](https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/latest)
+[![Release](https://img.shields.io/github/v/release/Brinsleym/jianzipu-musescore4-plugin?sort=semver&color=2f8a45)](https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/latest)
 [![MuseScore Studio 4.7](https://img.shields.io/badge/MuseScore%20Studio-4.7-1a6fd4)](https://musescore.org)
 [![Windows](https://img.shields.io/badge/installer-Windows-555)](docs/installation.md)
 [![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
