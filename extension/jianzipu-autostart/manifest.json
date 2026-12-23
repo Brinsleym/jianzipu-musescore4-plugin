@@ -1,0 +1,13 @@
+{
+    "uri": "action://extensions/jianzipu-autostart",
+    "type": "macros",
+    "title": "Jianzipu Notation (automatic start)",
+    "description": "Starts the Jianzipu Notation popup whenever a score is opened.",
+    "category": "composing-arranging-tools",
+    "version": "1.0.0",
+    "apiversion": 1,
+
+    "actions": [
+        { "code": "main", "path": "main.js", "show_on_appmenu": false }
+    ]
+}
