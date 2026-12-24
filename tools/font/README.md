@@ -1,5 +1,7 @@
 # The font's scripts
 
+[中文](README.zh-CN.md)
+
 These scripts draw Jianzipu Kai, `plugin/Guqin/fonts/JianzipuKai.ttf`. You only need them to change the font.
 
 ## Set up

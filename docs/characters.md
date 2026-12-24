@@ -1,6 +1,8 @@
 # Character reference
 
-<!-- Written by tools/build-images.py. Change plugin/Guqin/jianzipu.js instead. -->
+[中文](characters.zh-CN.md)
+
+<!-- Written by tools/build-images.py. Change plugin/Guqin/jianzipu.js or tools/zh-CN.json instead. -->
 
 Everything the palette and the popup can write. Parts that never stand alone are shown on string 3 (三).
 

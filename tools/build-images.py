@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Draws the character images, writes docs/characters.md and measures the glyphs of the popup.
+"""Draws the character images, writes docs/characters.md in English and Chinese and measures the glyphs of the popup.
 
     pip install -r tools/requirements.txt
     python tools/build-images.py
 
-The names and explanations come from plugin/Guqin/jianzipu.js, the shapes from the font.
+The names and explanations come from plugin/Guqin/jianzipu.js, their Chinese from
+tools/zh-CN.json, the shapes from the font. An explanation without Chinese stops the script.
 """
 import json
 import subprocess
@@ -15,6 +16,7 @@ import uharfbuzz as hb
 ROOT = Path(__file__).resolve().parent.parent
 FONT = hb.Font(hb.Face(hb.Blob.from_file_path(ROOT / "plugin/Guqin/fonts/JianzipuKai.ttf")))
 IMAGES = ROOT / "docs/images/characters"
+CHINESE = json.loads((ROOT / "tools/zh-CN.json").read_text(encoding="utf-8"))
 
 DATA = json.loads(subprocess.run(
     ["node", "-e", """
@@ -27,6 +29,19 @@ DATA = json.loads(subprocess.run(
             popup: [...new Set(["\\\\li", "||"].concat(["\\\\g", ...[1, 2, 3, 4, 5, 6, 7].map(i => "\\\\" + i)].map(t => t + "/da^7-s-z7"))
                 .flatMap(t => J.pages(t)).flatMap(p => p.items).map(i => i.glyph))] }))"""],
     cwd=ROOT, check=True, capture_output=True, encoding="utf-8").stdout)
+
+
+def english(text):
+    return text
+
+
+def chinese(text):
+    return CHINESE[text]
+
+
+def named(name, say):
+    """A name such as 勾 gou. Chinese readers need no pinyin."""
+    return name.split(" ")[0] if say is chinese else name
 
 
 def outline(text):
@@ -68,7 +83,7 @@ def tile(text, size=64, margin=9, paper="#f8f8f8", ink="#1f1f22", radius=8, bord
             f'<path transform="translate({dx:.2f} {dy:.2f}) scale({scale:.5f})" fill="{ink}" d="{path}"/></svg>\n')
 
 
-def anatomy():
+def anatomy(say):
     """Three on hui 7.6 with every part coloured and labelled."""
     contours = ["M" + c for c in outline("\\3g/da^7/6")[0].split("M")[1:]]
     # The font draws the parts in this order: outlines, colour, end of the line, label
@@ -77,16 +92,18 @@ def anatomy():
              (contours[4:5], "#1d4ed8", (236, 92, 172, 92), "end", "大 da", "left thumb"),
              (contours[5:6], "#15803d", (356, 62, 452, 62), "start", "七 qi", "hui 7 ..."),
              (contours[6:10], "#7e22ce", (352, 108, 452, 108), "start", "六 liu", "... and 6 tenths")]
+    fonts = ("Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" if say is chinese
+             else "Segoe UI, Helvetica, Arial, Noto Sans SC, Microsoft YaHei, sans-serif")
     svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" '
-           'font-family="Segoe UI, Helvetica, Arial, Noto Sans SC, Microsoft YaHei, sans-serif">'
-           '<title>The parts of one jianzipu character</title>'
+           f'font-family="{fonts}">'
+           f'<title>{say("The parts of one jianzipu character")}</title>'
            '<rect x=".5" y=".5" width="639" height="299" rx="10" fill="#f8f8f8" stroke="#d0d0d4"/>']
     for paths, colour, (x1, y1, x2, y2), anchor, name, meaning in parts:
         text = x2 + (10 if anchor == "start" else -10)
         svg.append(f'<path transform="translate(204 220) scale(.2)" fill="{colour}" d="{"".join(paths)}"/>'
                    f'<path d="M{x1} {y1}H{x2}" stroke="{colour}" stroke-width="1.5"/>'
-                   f'<text x="{text}" y="{y1 - 2}" text-anchor="{anchor}" fill="{colour}" font-size="19" font-weight="600">{name}</text>'
-                   f'<text x="{text}" y="{y1 + 18}" text-anchor="{anchor}" fill="#4b4b52" font-size="15">{meaning}</text>')
+                   f'<text x="{text}" y="{y1 - 2}" text-anchor="{anchor}" fill="{colour}" font-size="19" font-weight="600">{named(name, say)}</text>'
+                   f'<text x="{text}" y="{y1 + 18}" text-anchor="{anchor}" fill="#4b4b52" font-size="15">{say(meaning)}</text>')
     return "".join(svg) + "</svg>\n"
 
 
@@ -106,13 +123,49 @@ def save(name, svg):
     (IMAGES / f"{name}.svg").write_text(svg, encoding="utf-8", newline="\n")
 
 
-def table(title, note, rows):
-    """rows: file name, spelling, name, meaning"""
-    lines = [f"## {title}", "", note, "", "| Character | Name | Meaning |", "|:---:|---|---|"]
-    for file, text, name, meaning in rows:
-        save(file, tile(text))
-        lines.append(f'| <img src="images/characters/{file}.svg" width="48" height="48" alt="{name}"> | {name} | {meaning} |')
-    return lines + [""]
+def reference(say, other):
+    """The page with every character. `other` links to the page in the other language."""
+    page = [f"# {say('Character reference')}", "", other, "",
+            "<!-- Written by tools/build-images.py. Change plugin/Guqin/jianzipu.js or tools/zh-CN.json instead. -->", "",
+            say("Everything the palette and the popup can write. Parts that never stand alone are shown on string 3 (三)."), ""]
+
+    def table(title, note, rows):
+        """rows: file name, spelling, name, meaning"""
+        page.extend([f"## {say(title)}", "", say(note), "",
+                     f"| {say('Character')} | {say('Name')} | {say('Meaning')} |", "|:---:|---|---|"])
+        for file, text, name, meaning in rows:
+            save(file, tile(text))
+            name = named(name, say)
+            page.append(f'| <img src="images/characters/{file}.svg" width="48" height="48" alt="{name}"> | {name} | {say(meaning)} |')
+        page.append("")
+
+    def rows(kind, spell):
+        return [(f"{kind}-{e['value'].replace('||', 'cuo').replace('|f', 'fancuo')}", spell(e["value"]), e["name"], e["hint"])
+                for e in DATA[kind]]
+
+    table("Strings", "The first row of the palette.",
+          [(f"string-{i}", f"\\{i}", DATA["numerals"][i], f"String {i}") for i in range(1, 8)])
+    table("Right-hand techniques", "How the string is plucked.", rows("strokes", lambda v: "\\" + v))
+    table("Combined techniques", "Two strokes in one character. They always need a string.",
+          rows("doubles", lambda v: "\\3" + v))
+    table("Pinches", "Two strings at once, here 6 and 1.", rows("pinches", lambda v: "\\6g" + v + "\\1"))
+    table("Left hand", "Which finger stops the string, or none.", rows("fingers", lambda v: "\\3g/" + v))
+    table("Positions",
+          "The hui (徽) where the left hand stops the string, from 1 to 13. Tenths (分) say how far past it.",
+          [("hui-7", "\\3g/da^7", "七徽", "Hui 7"), ("hui-7-6", "\\3g/da^7/6", "七徽六分", "Hui 7 and 6 tenths"),
+           ("hui-7-half", "\\3g/da^7/b", "七徽半", "Halfway between hui 7 and 8"),
+           ("hui-outside", "\\3g/da/wai", "徽外", "Beyond hui 13")])
+    table("Tone", "Added to a plucked note.", rows("tones", lambda v: "\\3g/da^9/" + v))
+    table("Slides after the note", "They can also name the hui they reach.",
+          rows("slides", lambda v: "\\3g/da^9-" + v)
+          + [("slides-to", "\\3g/da^9-s-z7-6", "上七六", "Slide up to hui 7 and 6 tenths")])
+    table("Signs of their own", "Left-hand ornaments and other signs that stand between the notes.",
+          rows("singles", lambda v: "\\" + v)
+          + [("singles-qia-at", "\\qia/mi^10", "名十掐起", "掐起 while the left ring finger holds hui 10")])
+    table("Repeats and phrases", "They stand beside a character, here string 3, or alone.",
+          [(f"marks-{e['value']}", {"start": "[\\3g", "stop": "\\3g.", "end": "\\3g]"}[e["value"]], e["name"], e["hint"])
+           for e in DATA["marks"]])
+    return "\n".join(page)
 
 
 def main():
@@ -120,41 +173,15 @@ def main():
     for old in IMAGES.glob("*.svg"):
         old.unlink()
 
-    def rows(kind, spell):
-        return [(f"{kind}-{e['value'].replace('||', 'cuo').replace('|f', 'fancuo')}", spell(e["value"]), e["name"], e["hint"])
-                for e in DATA[kind]]
-
-    page = ["# Character reference", "",
-            "<!-- Written by tools/build-images.py. Change plugin/Guqin/jianzipu.js instead. -->", "",
-            "Everything the palette and the popup can write. Parts that never stand alone are shown on string 3 (三).", ""]
-    page += table("Strings", "The first row of the palette.",
-                  [(f"string-{i}", f"\\{i}", DATA["numerals"][i], f"String {i}") for i in range(1, 8)])
-    page += table("Right-hand techniques", "How the string is plucked.", rows("strokes", lambda v: "\\" + v))
-    page += table("Combined techniques", "Two strokes in one character. They always need a string.",
-                  rows("doubles", lambda v: "\\3" + v))
-    page += table("Pinches", "Two strings at once, here 6 and 1.", rows("pinches", lambda v: "\\6g" + v + "\\1"))
-    page += table("Left hand", "Which finger stops the string, or none.", rows("fingers", lambda v: "\\3g/" + v))
-    page += table("Positions",
-                  "The hui (徽) where the left hand stops the string, from 1 to 13. Tenths (分) say how far past it.",
-                  [("hui-7", "\\3g/da^7", "七徽", "Hui 7"), ("hui-7-6", "\\3g/da^7/6", "七徽六分", "Hui 7 and 6 tenths"),
-                   ("hui-7-half", "\\3g/da^7/b", "七徽半", "Halfway between hui 7 and 8"),
-                   ("hui-outside", "\\3g/da/wai", "徽外", "Beyond hui 13")])
-    page += table("Tone", "Added to a plucked note.", rows("tones", lambda v: "\\3g/da^9/" + v))
-    page += table("Slides after the note", "They can also name the hui they reach.",
-                  rows("slides", lambda v: "\\3g/da^9-" + v)
-                  + [("slides-to", "\\3g/da^9-s-z7-6", "上七六", "Slide up to hui 7 and 6 tenths")])
-    page += table("Signs of their own", "Left-hand ornaments and other signs that stand between the notes.",
-                  rows("singles", lambda v: "\\" + v)
-                  + [("singles-qia-at", "\\qia/mi^10", "名十掐起", "掐起 while the left ring finger holds hui 10")])
-    page += table("Repeats and phrases", "They stand beside a character, here string 3, or alone.",
-                  [(f"marks-{e['value']}", {"start": "[\\3g", "stop": "\\3g.", "end": "\\3g]"}[e["value"]], e["name"], e["hint"])
-                   for e in DATA["marks"]])
-    (ROOT / "docs/characters.md").write_text("\n".join(page), encoding="utf-8", newline="\n")
+    for file, text in [("characters.md", reference(english, "[中文](characters.zh-CN.md)")),
+                       ("characters.zh-CN.md", reference(chinese, "[English](characters.md)")),
+                       ("images/anatomy.svg", anatomy(english)),
+                       ("images/anatomy.zh-CN.svg", anatomy(chinese))]:
+        (ROOT / "docs" / file).write_text(text, encoding="utf-8", newline="\n")
 
     # The project's logo: string 3, gou, thumb at hui 7.6
     (ROOT / "docs/images/logo.svg").write_text(
         tile("\\3g/da^7/6", size=160, margin=26, paper="#2d2d30", ink="#f4f4f5", radius=32, border=False), encoding="utf-8", newline="\n")
-    (ROOT / "docs/images/anatomy.svg").write_text(anatomy(), encoding="utf-8", newline="\n")
     (ROOT / "plugin/Guqin/ink.js").write_text(ink(), encoding="utf-8", newline="\n")
     print("ok:", len(list(IMAGES.glob("*.svg"))), "character images")
 
