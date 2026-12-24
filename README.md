@@ -4,7 +4,7 @@
 
 # Jianzipu Notation for MuseScore 4
 
-**Write guqin tablature (古琴减字谱) in MuseScore Studio the way you write dynamics: drag a character from a palette, then finish it in a popup.**
+**Write guqin tablature / Jianzipu (古琴减字谱) in MuseScore Studio.**
 
 [![CI](https://github.com/Brinsleym/jianzipu-musescore4-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/Brinsleym/jianzipu-musescore4-plugin/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Brinsleym/jianzipu-musescore4-plugin?sort=semver&color=2f8a45)](https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/latest)
@@ -38,17 +38,17 @@ Music attributed to Ruan Ji (阮籍). Characters after 《神奇秘谱》 (*Shen
 
 ## Features
 
-- **A real MuseScore palette.** Strings 一 to 七 come first, then the common techniques and signs. 77 ready-made string and technique characters wait under **More**.
-- **A popup like the one for dynamics.** It opens under the selected character and offers technique, left-hand finger, hui position, tone, slide and string, for both strings of a pinch, and signs for repeats and phrases.
-- **Characters like in print.** The font is made for this plugin and modelled on professionally printed guqin scores. No combination overlaps, not even crowded pinches.
-- **Tidy lines.** All characters of a system stand on one line, and bars widen when they need more room.
+- **A MuseScore palette.** Strings 一 to 七 are on the first row, with common techniques and signs following. 77 ready-made string and technique characters are also present, under **More**.
+- **A popup similar to the one for dynamics.** Opens under the selected character and offers technique, left-hand finger, hui position, tone, slide and string, for both strings of a pinch, and signs for repeats and phrases.
+- **Characters like in print.** The font is custom made for this plugin. No character overlaps or messy typesetting.
+- **Tidy lines.** All characters of a system stand on one line, and bars widen when more room is needed.
 - **What you see is what you get.** The palette, the popup and the page all show the finished characters. You never type or read codes.
 - **At home in MuseScore.** It uses MuseScore's own controls, colours, tooltips and keyboard navigation, and undo works as usual.
 - **Keeps older scores working.** Characters made with the [Guqin JianZiPu Editor](https://github.com/franklenglw/Guqin) can be edited too.
 
 ## Install
 
-You need Windows and MuseScore Studio 4.7. No administrator rights are needed.
+You need Windows and a minimum of MuseScore Studio 4.7. No administrator rights are needed.
 
 1. Download the zip from the [latest release](https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/latest) and extract it.
 2. Close MuseScore, then double-click **`Install.cmd`**.
