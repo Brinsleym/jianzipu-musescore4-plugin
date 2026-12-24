@@ -1,5 +1,7 @@
 # User guide
 
+[中文](usage.zh-CN.md)
+
 - [The palette](#the-palette)
 - [The popup](#the-popup)
 - [Pinches](#pinches)

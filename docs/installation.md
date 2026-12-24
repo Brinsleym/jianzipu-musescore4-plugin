@@ -1,5 +1,7 @@
 # Installation
 
+[中文](installation.zh-CN.md)
+
 - [Windows](#windows)
 - [Load the palette](#load-the-palette)
 - [Update](#update)

@@ -32,7 +32,7 @@ jobs:
 
           name="jianzipu-notation-$version"
           git archive --format=zip --prefix="$name/" --output="$name.zip" HEAD \
-            Install.cmd install.ps1 README.md README.zh-CN.md CHANGELOG.md LICENSE plugin extension docs examples
+            Install.cmd install.ps1 README.md README.zh-CN.md CHANGELOG.md CHANGELOG.zh-CN.md LICENSE plugin extension docs examples
 
           # This version's part of the changelog
           awk -v heading="## [$version]" '

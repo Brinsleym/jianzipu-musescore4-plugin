@@ -10,7 +10,7 @@ Jianzipu Notation，在 MuseScore Studio 里写古琴减字谱
 [![Release](https://img.shields.io/github/v/release/Brinsleym/jianzipu-musescore4-plugin?sort=semver&color=2f8a45)](https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/latest)
 [![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
 
-[English](README.md) · [安装](#安装) · [使用](#使用) · [减字一览](docs/characters.md) · [实现原理](docs/how-it-works.md) · [参与开发](CONTRIBUTING.md)
+[English](README.md) · [安装](#安装) · [使用](#使用) · [减字一览](docs/characters.zh-CN.md) · [实现原理](docs/how-it-works.zh-CN.md) · [参与开发](CONTRIBUTING.zh-CN.md)
 
 </div>
 
@@ -30,7 +30,7 @@ Jianzipu Notation，在 MuseScore Studio 里写古琴减字谱
 
 ![《酒狂》开头，标题是篆书，下面两行五线谱，每个音符下都有减字](docs/images/jiu-kuang.png)
 
-第 19、20 小节要弹两遍。左上角的 「 是反复的起点，右下角的小圈 。 表示一句结束，旁边竖排的 从「再作 就是回到 「 再弹一遍。
+第 19、20 小节要弹两遍。左上角的“「”是反复的起点，右下角的小圈“。”表示一句结束，旁边竖排的“从「再作”就是回到“「”再弹一遍。
 
 ![第 19、20 小节放大图，第一个字左上角有反复起点的符号，最后一个字是撮，后面有小圈和竖排的反复符号](docs/images/jiu-kuang-signs.png)
 
@@ -50,7 +50,7 @@ Jianzipu Notation，在 MuseScore Studio 里写古琴减字谱
 
 我只在 Windows 10 的 MuseScore Studio 4.7.8 上测试过，4.7 的其他版本和 Windows 11 应该也能用。MuseScore Studio 4.6 及更早的版本不支持，MuseScore 3 也不支持。
 
-macOS 和 Linux 要手动复制文件，步骤写在[安装说明](docs/installation.md)里，不过还没有人试过。你要是试了，欢迎[告诉我结果](https://github.com/Brinsleym/jianzipu-musescore4-plugin/issues/new/choose)。怎么更新、卸载，出了问题怎么办，也都写在那一页。安装说明和下面提到的其他文档目前只有英文版，弹窗的标题和提示也是英文。
+macOS 和 Linux 要手动复制文件，步骤写在[安装说明](docs/installation.zh-CN.md)里，不过还没有人试过。你要是试了，欢迎[告诉我结果](https://github.com/Brinsleym/jianzipu-musescore4-plugin/issues/new/choose)。怎么更新、卸载，出了问题怎么办，也都写在那一页。
 
 ## 使用
 
@@ -60,21 +60,21 @@ macOS 和 Linux 要手动复制文件，步骤写在[安装说明](docs/installa
 2. 其余的在弹窗里选，`‹` 和 `›` 用来翻页。已经选上的是绿色，再点一下就去掉。
 3. 以后想改，选中这个字，弹窗会再打开。
 
-可以拿[示例乐谱](examples/jianzipu-demo.mscz)练手。撮、上下走音和键盘操作见[使用指南](docs/usage.md)。
+可以拿[示例乐谱](examples/jianzipu-demo.mscz)练手。弹窗的标题和提示目前只有英文，每一页是什么意思，还有撮、上下走音和键盘操作，都写在[使用指南](docs/usage.zh-CN.md)里。
 
 ### 减字怎么读
 
 一个减字写明了弹哪根弦、右手怎么弹、左手按在哪里。
 
-<img src="docs/images/anatomy.svg" width="640" alt="一个减字的各个部分：大是左手大指，七和六是七徽六分，勾是中指向内弹，三是三弦">
+<img src="docs/images/anatomy.zh-CN.svg" width="640" alt="一个减字的各个部分：大是左手大指，七和六是七徽六分，勾是中指向内弹，三是三弦">
 
-所有的弦、技法、徽位和符号都在[减字一览](docs/characters.md)里，每个都有名称和解释。
+所有的弦、技法、徽位和符号都在[减字一览](docs/characters.zh-CN.md)里，每个都有名称和解释。
 
 ## 已知限制
 
 - 减字只能放在音符上，休止符上放不了。
 - 还没有拂、长锁、急锁和蠲。
-- 「 、小圈 。 和 从「再作 只是画在谱上，不影响播放。想让 MuseScore 反复播放，要另外加它自带的反复小节线。
+- “「”、“。”和“从「再作”只是画在谱上，不影响播放。想让 MuseScore 反复播放，要另外加它自带的反复小节线。
 - 带这几个符号的字，改了字号以后会偏离中心，把符号去掉再加回来就好。
 - 在 MuseScore 4.7.8 里，**More** 面板里的东西拖不出来，MuseScore 自带的也一样。请先选中音符，再点里面的字。
 - **More** 面板最上面那排文字是 MuseScore 自己加的，每个自定义面板都有。
@@ -84,7 +84,7 @@ macOS 和 Linux 要手动复制文件，步骤写在[安装说明](docs/installa
 
 ## 开发
 
-[实现原理](docs/how-it-works.md)讲了插件由哪些部分组成、减字在乐谱里怎么保存，还有 MuseScore 的一些怪毛病要怎么绕过去。构建、测试和发布的方法见 [CONTRIBUTING.md](CONTRIBUTING.md)，各版本的改动见[更新日志](CHANGELOG.md)。
+[实现原理](docs/how-it-works.zh-CN.md)讲了插件由哪些部分组成、减字在乐谱里怎么保存，还有 MuseScore 的一些怪毛病要怎么绕过去。构建、测试和发布的方法见[参与开发](CONTRIBUTING.zh-CN.md)，各版本的改动见[更新日志](CHANGELOG.zh-CN.md)。
 
 ## 致谢
 

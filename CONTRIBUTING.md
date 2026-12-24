@@ -1,5 +1,7 @@
 # Contributing
 
+[中文](CONTRIBUTING.zh-CN.md)
+
 Thank you for helping. Reports from guqin players are as welcome as code.
 
 ## Report a problem or suggest something
@@ -44,7 +46,7 @@ The popup can only be tested in MuseScore. Please try adding, changing, undoing 
 
 ## Change a character, name or explanation
 
-They all live in `plugin/Guqin/jianzipu.js`. Afterwards, rebuild what is made from it:
+They all live in `plugin/Guqin/jianzipu.js`, and the Chinese explanations in `tools/zh-CN.json`. Afterwards, rebuild what is made from them:
 
 ```shell
 node tools/build-palette.js
@@ -57,6 +59,10 @@ Commit the results. CI fails if they are out of date.
 
 The [font's own guide](tools/font/README.md) explains how to draw and check it. Run `python tools/build-images.py` afterwards: the popup needs to know where the font draws each part.
 
+## Change the documentation
+
+Every page exists in English and in Chinese, where the file name ends in `.zh-CN.md`. If you change one, please change the other too. The character reference is made by a script, as described above.
+
 ## Code style
 
 - Keep the popup close to MuseScore: use its own controls, spacing and theme colours.
@@ -67,7 +73,7 @@ The [font's own guide](tools/font/README.md) explains how to draw and check it. 
 ## Release
 
 1. Set the new version in `plugin/Guqin/Jianzipu-Notation.qml` and `extension/jianzipu-autostart/manifest.json`.
-2. Describe the changes in `CHANGELOG.md`, and say so if people need to load the palette again.
+2. Describe the changes in `CHANGELOG.md` and `CHANGELOG.zh-CN.md`, and say so if people need to load the palette again.
 3. Push a tag such as `v1.0.1`. GitHub Actions tests it, builds the zip and publishes the release.
 
 ## License of contributions

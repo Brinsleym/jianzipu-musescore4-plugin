@@ -1,5 +1,7 @@
 # How it works
 
+[中文](how-it-works.zh-CN.md)
+
 Four parts work together.
 
 | Part | Files | Job |
