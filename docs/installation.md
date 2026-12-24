@@ -24,7 +24,7 @@ You need [MuseScore Studio](https://musescore.org) 4.7. Open it at least once be
 | Copies the plugin and the palette file | `Documents\MuseScore4\Plugins\Guqin` |
 | Copies the auto-start extension | `%LOCALAPPDATA%\MuseScore\MuseScore4\extensions\jianzipu-autostart` |
 | Turns both on. The old settings are kept as `config.json.bak` | `%LOCALAPPDATA%\MuseScore\MuseScore4\extensions\config.json` |
-| Installs the two fonts for your user account, unless you already have them | `%LOCALAPPDATA%\Microsoft\Windows\Fonts` |
+| Installs the guqin fonts for your user account, unless you already have them | `%LOCALAPPDATA%\Microsoft\Windows\Fonts` |
 
 It needs no administrator rights and changes nothing else. If you chose another plugins folder in MuseScore, it uses that one.
 
@@ -63,7 +63,7 @@ If the [changelog](../CHANGELOG.md) says that the palette changed, right-click *
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Uninstall
 ```
 
-The fonts stay, because scores with jianzipu need them. To remove them too, open **Settings > Personalization > Fonts** and uninstall *ShanZiJianZiPu* and *Noto Qin Jianzipu*.
+The fonts stay, because scores with jianzipu need them. To remove them too, open **Settings > Personalization > Fonts** and uninstall *Jianzipu Kai*, *ShanZiJianZiPu* and *Noto Qin Jianzipu*.
 
 ## Troubleshooting
 
@@ -75,9 +75,9 @@ The fonts stay, because scores with jianzipu need them. To remove them too, open
 
 ### I see letters such as `\3g` instead of a character
 
-MuseScore cannot find the fonts. Close MuseScore, run `Install.cmd` again, and reopen the score.
+MuseScore cannot find the font. Close MuseScore, run `Install.cmd` again, and reopen the score.
 
-Anyone who opens your score needs the fonts too. A PDF or image exported from MuseScore looks right everywhere.
+Anyone who opens your score needs the font too. A PDF or image exported from MuseScore looks right everywhere.
 
 ### The palette is missing
 
@@ -92,7 +92,7 @@ Close every MuseScore window. If the message stays, end `MuseScore4.exe` in Task
 These steps follow MuseScore's folder layout on each system, but nobody has tested them yet. Please [report](https://github.com/Brinsleym/jianzipu-musescore4-plugin/issues/new/choose) how it goes.
 
 1. Close MuseScore.
-2. Install both fonts from `plugin/Guqin/fonts`.
+2. Install `JianzipuKai.ttf` from `plugin/Guqin/fonts`. If you have scores made with version 1.1 or older, install the other two fonts as well.
 3. Copy the folder `plugin/Guqin` into MuseScore's plugins folder, `~/Documents/MuseScore4/Plugins`.
 4. Copy the folder `extension/jianzipu-autostart` into MuseScore's extensions folder:
 

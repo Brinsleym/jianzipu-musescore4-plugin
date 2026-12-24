@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // node tests/test.js
-const assert = require("assert"), J = require("../tools/jianzipu-node.js")
+const assert = require("assert"), fs = require("fs"), path = require("path"), vm = require("vm")
+const J = require("../tools/jianzipu-node.js")
+const read = name => fs.readFileSync(path.join(__dirname, "..", name), "utf8")
 const eq = (a, b) => assert.strictEqual(a, b)
 const same = t => eq(J.write(J.parse(t)), t)
 
@@ -10,6 +12,7 @@ for (const c of [...cells.common, ...cells.more]) same(c.text)
 eq(new Set([...cells.common, ...cells.more].map(c => c.text)).size, cells.common.length + cells.more.length)
 for (const t of ["\\3g/da^9", "\\6g/mi^7/6", "\\3g/s", "\\5g/jiu", "\\5t/zh^9/fa", "\\5g/da^10/zhu", "\\3g/da^9-s-z7-6",
     "\\3g-x-w", "\\li-z7-6/mi^9", "\\sr1-z3", "\\6g/da^9||\\3/s", "\\4/da^10|f\\7/s", "\\1g/mi/wai", "\\5g/mi^7/b",
+    "[", ".", "]", "[.]", "[\\3g/da^7/6.]", "[\\6g/da^9||\\3/s]", "[\\|f.", "\\yin.", "\\3g/da^9-s-z7-6.]",
     "||", "\\|f", "\\6||", "||\\1", "\\6|f", "|f\\1"]) same(t)
 
 // Spellings from the old plugin are understood
@@ -23,11 +26,16 @@ const old = require("./old-spellings.json")
 assert(old.length > 200)
 for (const t of old) assert(J.parse(t), "cannot read " + t)
 
-for (const t of ["", "pizz.", "3", "/2", "\\", "\\8", "\\mt", "\\3g/xx", "\\3g||x", "\\3q", "\\3g da"]) eq(J.parse(t), null)
+for (const t of ["", "pizz.", "3", "/2", "\\", "\\8", "\\mt", "\\3g/xx", "\\3g||x", "\\3q", "\\3g da", "3.", "[pizz.]", "\\3g].", ".\\3g", "]["]) eq(J.parse(t), null)
 
 // The popup opens where the current technique is
 for (const [t, page] of [["\\5", 0], ["\\5t", 0], ["\\4mt", 1], ["\\g", 0], ["\\yin", 0], ["\\fan", 0], ["\\li", 0], ["\\6g||\\3", 0], ["||", 0]])
     eq(J.firstPage(t), page)
+
+// Marks of older versions get the spellings of the new font, one line at a time
+eq(J.respell(["\\4/da/10||\\7/s"]), "\\4/da^10||\\7/s")
+eq(J.respell(["\\3g/7", "\\tao"]), "\\3g^7\n\\qia")
+eq(J.respell(["\\3g", "pizz."]), null)
 
 // Building a character step by step
 let t = "\\3"
@@ -110,18 +118,55 @@ eq(J.choose("\\6g||\\3", "pinch", "||"), "\\6g")
 eq(J.choose("\\li", "inner0", "7"), "\\li-z7")
 eq(J.choose("\\yin", "single", "nao"), "\\nao")
 
+// 掐起 can say which finger holds the string, and where. 爪起 is a sign of its own, not 撞 and a letter
+t = J.choose("\\qia", "finger", "mi"); eq(t, "\\qia/mi")
+t = J.choose(t, "hui", "10"); eq(t, "\\qia/mi^10")
+t = J.choose(t, "tenth", "8"); eq(t, "\\qia/mi^10/8")
+eq(J.choose(t, "hui", "wai"), "\\qia/mi/wai")
+eq(J.choose(J.choose("\\qia/mi^10", "hui", "10"), "finger", "mi"), "\\qia")
+eq(J.choose("\\qia/mi^10", "single", "zhua"), "\\zhua")
+eq(J.parse("\\zhua").parts[0].single, "zhua"); eq(J.parse("\\zhu").parts[0].single, "zhu")
+eq(J.pages("\\qia").map(p => p.title).join(), "Signs,Left hand,Hui,Repeat and phrase")
+eq(J.pages("\\qia/mi^10").map(p => p.title).join(), "Signs,Left hand,Hui,Tenths past the hui,Repeat and phrase")
+eq(J.pages("\\zhua").map(p => p.title).join(), "Signs,Repeat and phrase")
+
+// 「, 。 and 从「再作 stand around any character, or alone, and stay while the character changes
+t = J.choose("\\3g", "stop", "stop"); eq(t, "\\3g.")
+t = J.choose(t, "start", "start"); eq(t, "[\\3g.")
+t = J.choose(t, "end", "end"); eq(t, "[\\3g.]")
+t = J.choose(t, "finger", "da"); eq(t, "[\\3g/da.]")
+t = J.choose(t, "pinch", "||"); eq(t, "[\\3g/da||\\7.]")
+for (const half of [0, 1]) eq(J.choose(t, "stop", "stop", half), "[\\3g/da||\\7]")
+t = J.choose(t, "pinch", "||"); eq(t, "[\\3g/da.]")
+eq(J.choose("[\\yin", "single", "nao"), "[\\nao")
+eq(J.choose(".", "stop", "stop"), ".")          // never empty
+eq(J.choose(".", "string", "3"), "\\3.")
+eq(J.choose("]", "single", "zhua"), "\\zhua]")
+eq(J.pages("]").map(p => p.title).join(), "Repeat and phrase,String,Signs")
+eq(J.next(".", "\\3.", 0, 1).page, 0)
+
+// Dropped on a note that has a character, they join it. Two characters stay apart
+for (const [a, b, joined] of [["\\3g", ".", "\\3g."], ["[\\3g.", "]", "[\\3g.]"], ["\\3g.", ".", "\\3g."], ["[", ".", "[."],
+    ["]", "\\6||\\1", "\\6||\\1]"], ["\\3g", "\\4", null], ["\\3g.", "[\\4", null], ["la", ".", null]]) eq(J.join(a, b), joined)
+
+// The text moves by half of what stands on one side only. Alone, nothing moves
+for (const t of ["\\3g", "[", ".]", "la"]) eq(J.shift(t), 0)
+assert(J.shift("[\\3g") < 0 && J.shift("\\3g.") > 0 && J.shift("\\3g.]") > J.shift("[\\3g.]"))
+
 // Walk what can be reached by clicking: pages stay valid and never dead-end. The limit keeps
 // this to seconds; it covers every two choices in a row and many longer series
 const LIMIT = 4000
-const start = ["\\3", "\\g", "\\yin", "\\li", "\\sr1", "||", "\\|f", "\\2/mi||\\5", "\\3g/da^9-s-z7"]
+const ink = vm.runInNewContext(read("plugin/Guqin/ink.js").replace(".pragma library", "") + "; BOXES")
+const start = ["[", "\\6-s||\\1.", "\\3", "\\g", "\\yin", "\\qia", "\\li", "\\sr1", "||", "\\|f", "\\2/mi||\\5", "\\3g/da^9-s-z7"]
 const seen = new Map(start.map(t => [t, 0])), queue = [...start]
 let deepest = 0
 for (let s; (s = queue.shift()) !== undefined;) for (const half of J.parse(s).pinch ? [0, 1] : [0]) {
     const pages = J.pages(s, half)
     assert(pages.length > 0, "no pages for " + s)
     pages.forEach((p, page) => {
-        assert(p.columns <= 8 && p.items.length >= 1 && p.items.length <= 2 * p.columns, s)
+        assert(p.columns <= 9 && p.items.length >= 1 && p.items.length <= 2 * p.columns, s)
         for (const i of p.items) {
+            assert(ink[i.glyph], "ink.js does not have " + i.glyph)
             const n = J.choose(s, i.field, i.value, half)
             if (seen.has(n)) continue
             same(n)
@@ -137,8 +182,6 @@ assert(deepest >= 3 && queue.length === 0)
 console.log("ok:", old.length, "old spellings,", seen.size, "characters reached,", cells.common.length, "+", cells.more.length, "palette cells")
 
 // MuseScore takes every .qml that mentions its name for a plugin of its own
-const fs = require("fs"), path = require("path"), root = path.join(__dirname, "..")
-const read = name => fs.readFileSync(path.join(root, name), "utf8")
 assert(!read("plugin/Guqin/JianzipuPopup.qml").includes("MuseScore"), "JianzipuPopup.qml must not contain the word MuseScore")
 
 // One version number everywhere

@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import Muse.Ui
 import Muse.UiComponents
 import "jianzipu.js" as Jianzipu
+import "ink.js" as Ink
 
 // Same look and behaviour as the dynamics popup: pages of characters between two arrows.
 // A title says what the page is for, and a pinch has a button for each of its strings
@@ -11,7 +12,6 @@ StyledPopupView {
     id: root
 
     property string code: ""            // the character being edited
-    property string face: ""            // the font it is drawn in
     property int half: 0                // the string of a pinch being edited: 0 is left, 1 is right
     property bool placeAbove: false
     property NavigationSection scoreNavigationSection: null
@@ -27,7 +27,9 @@ StyledPopupView {
 
     function goToPage(page, buttonIndex) {
         currentPage = (page + pages.length) % pages.length
-        Qt.callLater(focusButton, buttonIndex)
+        if (!containsMouse) {           // the score keeps the keyboard, so that Ctrl+Z works
+            Qt.callLater(focusButton, buttonIndex)
+        }
     }
 
     // Stays with the same kind of choice
@@ -166,7 +168,7 @@ StyledPopupView {
                         // Hui and tenths have their number below, so they don't look like strings
                         readonly property string caption: modelData.unit ? modelData.unit + " " + modelData.value : ""
 
-                        implicitWidth: root.page.items[0].unit ? 39 : 31
+                        implicitWidth: root.page.items[0].unit ? 39 : root.page.columns > 8 ? 30 : 31
                         implicitHeight: root.page.items[0].unit ? 44 : 36
 
                         transparent: !modelData.checked
@@ -196,9 +198,10 @@ StyledPopupView {
                             }
                         }
 
-                        // The font draws small parts such as 大 far from where text starts,
-                        // so scale each glyph to the button and centre its ink. Those parts also
-                        // have no width, and Qt Quick skips text without any: the space adds some
+                        // The font draws parts such as 大 where they sit in a character, so scale
+                        // each glyph to the button, up to a limit that keeps small signs from looking
+                        // bold, and centre its ink. Those parts also have no
+                        // width, and Qt Quick skips text without any: the space adds some
                         contentItem: Column {
                             Item {
                                 id: glyph
@@ -207,19 +210,18 @@ StyledPopupView {
                                 implicitHeight: button.caption ? 20 : 26
 
                                 Text {
-                                    readonly property var box: button.modelData.box
-                                    readonly property real unit: font.pixelSize / 1024
-                                    readonly property int space: 260        // its width, in font units
+                                    readonly property var box: Ink.BOXES[button.modelData.glyph]
+                                    readonly property real unit: font.pixelSize / 1000
 
                                     text: " " + button.modelData.glyph
                                     textFormat: Text.PlainText
                                     renderType: Text.CurveRendering     // small parts are blurry otherwise
                                     color: ui.theme.fontPrimaryColor
-                                    font.family: root.face
-                                    font.pixelSize: Math.min(button.caption ? 140 : 80, Math.floor(1024 * Math.min(glyph.width / (box[2] - box[0]),
-                                                                                             glyph.height / (box[3] - box[1]))))
+                                    font.family: Jianzipu.FONT
+                                    font.pixelSize: Math.min(60, Math.floor(1000 * Math.min(glyph.width / (box[2] - box[0]),
+                                                                                  glyph.height / (box[3] - box[1]))))
 
-                                    x: glyph.width / 2 - ((box[0] + box[2]) / 2 + space) * unit
+                                    x: glyph.width / 2 - ((box[0] + box[2]) / 2 + Ink.SPACE) * unit
                                     y: glyph.height / 2 - baselineOffset + (box[1] + box[3]) / 2 * unit
                                 }
                             }

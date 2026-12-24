@@ -113,8 +113,20 @@ Left-hand ornaments and other signs that stand between the notes.
 | <img src="images/characters/singles-tuo.svg" width="48" height="48" alt="拖 tuo"> | 拖 tuo | Drag the finger along the string |
 | <img src="images/characters/singles-dai.svg" width="48" height="48" alt="带起 dai qi"> | 带起 dai qi | Pluck the open string with the left ring finger as it lifts |
 | <img src="images/characters/singles-qia.svg" width="48" height="48" alt="掐起 qia qi"> | 掐起 qia qi | Pluck with the left thumb while another finger holds |
+| <img src="images/characters/singles-zhua.svg" width="48" height="48" alt="爪起 zhua qi"> | 爪起 zhua qi | Pluck the open string with the left thumb as it lifts |
 | <img src="images/characters/singles-fan.svg" width="48" height="48" alt="泛起 fan qi"> | 泛起 fan qi | Harmonics begin |
 | <img src="images/characters/singles-fanz.svg" width="48" height="48" alt="泛止 fan zhi"> | 泛止 fan zhi | Harmonics end |
 | <img src="images/characters/singles-li.svg" width="48" height="48" alt="历 li"> | 历 li | Brush quickly across neighbouring strings |
 | <img src="images/characters/singles-sr1.svg" width="48" height="48" alt="散如一 san ru yi"> | 散如一 san ru yi | Sound the open string together with the stopped one |
 | <img src="images/characters/singles-tc3s.svg" width="48" height="48" alt="掐撮三声 qia cuo san sheng"> | 掐撮三声 qia cuo san sheng | Pinch and left-hand pluck, three sounds |
+| <img src="images/characters/singles-qia-at.svg" width="48" height="48" alt="名十掐起"> | 名十掐起 | 掐起 while the left ring finger holds hui 10 |
+
+## Repeats and phrases
+
+They stand beside a character, here string 3, or alone.
+
+| Character | Name | Meaning |
+|:---:|---|---|
+| <img src="images/characters/marks-start.svg" width="48" height="48" alt="「 gou hao"> | 「 gou hao | A repeated passage begins |
+| <img src="images/characters/marks-stop.svg" width="48" height="48" alt="。 ju hao"> | 。 ju hao | A phrase ends |
+| <img src="images/characters/marks-end.svg" width="48" height="48" alt="从「再作 cong gou zai zuo"> | 从「再作 cong gou zai zuo | Repeat from the 「 mark |

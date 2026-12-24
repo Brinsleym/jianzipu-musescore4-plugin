@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Draws the character images and writes docs/characters.md.
+"""Draws the character images, writes docs/characters.md and measures the glyphs of the popup.
 
     pip install -r tools/requirements.txt
     python tools/build-images.py
@@ -13,7 +13,7 @@ from pathlib import Path
 import uharfbuzz as hb
 
 ROOT = Path(__file__).resolve().parent.parent
-FONT = hb.Font(hb.Face(hb.Blob.from_file_path(ROOT / "plugin/Guqin/fonts/ShanZiJianZiPu.otf")))
+FONT = hb.Font(hb.Face(hb.Blob.from_file_path(ROOT / "plugin/Guqin/fonts/JianzipuKai.ttf")))
 IMAGES = ROOT / "docs/images/characters"
 
 DATA = json.loads(subprocess.run(
@@ -23,7 +23,9 @@ DATA = json.loads(subprocess.run(
         console.log(JSON.stringify({
             strokes: pick(J.STROKES), doubles: pick(J.DOUBLE_STROKES), pinches: pick(J.PINCHES),
             fingers: pick([J.OPEN, ...J.FINGERS, J.STAY]), tones: pick(J.TONES), slides: pick(J.SLIDES),
-            singles: pick(J.SINGLES), numerals: J.NUMERALS }))"""],
+            singles: pick(J.SINGLES), marks: J.MARKS, numerals: J.NUMERALS,
+            popup: [...new Set(["\\\\li", "||"].concat(["\\\\g", ...[1, 2, 3, 4, 5, 6, 7].map(i => "\\\\" + i)].map(t => t + "/da^7-s-z7"))
+                .flatMap(t => J.pages(t)).flatMap(p => p.items).map(i => i.glyph))] }))"""],
     cwd=ROOT, check=True, capture_output=True, encoding="utf-8").stdout)
 
 
@@ -70,8 +72,8 @@ def anatomy():
     """Three on hui 7.6 with every part coloured and labelled."""
     contours = ["M" + c for c in outline("\\3g/da^7/6")[0].split("M")[1:]]
     # The font draws the parts in this order: outlines, colour, end of the line, label
-    parts = [(contours[0:1], "#1f1f22", (218, 214, 172, 214), "end", "勾 gou", "middle finger, inward"),
-             (contours[1:4], "#c2410c", (340, 208, 452, 208), "start", "三 san", "string 3"),
+    parts = [(contours[0:1], "#1f1f22", (206, 192, 172, 192), "end", "勾 gou", "middle finger, inward"),
+             (contours[1:4], "#c2410c", (342, 240, 452, 240), "start", "三 san", "string 3"),
              (contours[4:5], "#1d4ed8", (236, 92, 172, 92), "end", "大 da", "left thumb"),
              (contours[5:6], "#15803d", (356, 62, 452, 62), "start", "七 qi", "hui 7 ..."),
              (contours[6:10], "#7e22ce", (352, 108, 452, 108), "start", "六 liu", "... and 6 tenths")]
@@ -86,6 +88,18 @@ def anatomy():
                    f'<text x="{text}" y="{y1 - 2}" text-anchor="{anchor}" fill="{colour}" font-size="19" font-weight="600">{name}</text>'
                    f'<text x="{text}" y="{y1 + 18}" text-anchor="{anchor}" fill="#4b4b52" font-size="15">{meaning}</text>')
     return "".join(svg) + "</svg>\n"
+
+
+def ink():
+    """Where the font draws each glyph of the popup: Qt has no way to ask for it."""
+    lines = []
+    for text in DATA["popup"]:
+        left, top, right, bottom = outline(text)[1]
+        lines.append(f"    {json.dumps(text)}: [{left:.0f}, {-bottom:.0f}, {right:.0f}, {-top:.0f}]")
+    space = FONT.get_glyph_h_advance(FONT.get_nominal_glyph(ord(" ")))
+    return (".pragma library\n// SPDX-License-Identifier: GPL-3.0-only\n"
+            "// Written by tools/build-images.py: the ink of the popup's glyphs as [left, bottom, right, top], 1000 to the em\n\n"
+            f"var SPACE = {space}\n\nvar BOXES = {{\n" + ",\n".join(lines) + "\n}\n")
 
 
 def save(name, svg):
@@ -130,13 +144,18 @@ def main():
                   rows("slides", lambda v: "\\3g/da^9-" + v)
                   + [("slides-to", "\\3g/da^9-s-z7-6", "上七六", "Slide up to hui 7 and 6 tenths")])
     page += table("Signs of their own", "Left-hand ornaments and other signs that stand between the notes.",
-                  rows("singles", lambda v: "\\" + v))
+                  rows("singles", lambda v: "\\" + v)
+                  + [("singles-qia-at", "\\qia/mi^10", "名十掐起", "掐起 while the left ring finger holds hui 10")])
+    page += table("Repeats and phrases", "They stand beside a character, here string 3, or alone.",
+                  [(f"marks-{e['value']}", {"start": "[\\3g", "stop": "\\3g.", "end": "\\3g]"}[e["value"]], e["name"], e["hint"])
+                   for e in DATA["marks"]])
     (ROOT / "docs/characters.md").write_text("\n".join(page), encoding="utf-8", newline="\n")
 
     # The project's logo: string 3, gou, thumb at hui 7.6
     (ROOT / "docs/images/logo.svg").write_text(
         tile("\\3g/da^7/6", size=160, margin=26, paper="#2d2d30", ink="#f4f4f5", radius=32, border=False), encoding="utf-8", newline="\n")
     (ROOT / "docs/images/anatomy.svg").write_text(anatomy(), encoding="utf-8", newline="\n")
+    (ROOT / "plugin/Guqin/ink.js").write_text(ink(), encoding="utf-8", newline="\n")
     print("ok:", len(list(IMAGES.glob("*.svg"))), "character images")
 
 

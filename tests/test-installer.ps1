@@ -27,7 +27,7 @@ try {
 
     foreach ($run in 'first', 'second') {       # the second run is an update
         & $installer -DataPath "$root\data" -SkipFonts:(-not $Fonts) *> $null
-        foreach ($file in 'Jianzipu-Notation.qml', 'JianzipuPopup.qml', 'jianzipu.js', 'Jianzipu notation.mpal') {
+        foreach ($file in 'Jianzipu-Notation.qml', 'JianzipuPopup.qml', 'jianzipu.js', 'ink.js', 'Jianzipu notation.mpal') {
             Assert (Test-Path "$plugins\Guqin\$file") "$run install copies $file"
         }
         foreach ($file in 'manifest.json', 'main.js') {
@@ -45,8 +45,20 @@ try {
 
     if ($Fonts) {
         $key = 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Fonts'
-        foreach ($name in 'ShanZiJianZiPu', 'Noto Qin Jianzipu') {
-            Assert (Test-Path (Get-ItemProperty $key)."$name (TrueType)") "font $name is installed"
+        foreach ($name in 'Jianzipu Kai', 'ShanZiJianZiPu', 'Noto Qin Jianzipu') {
+            $installed = 'HKCU:', 'HKLM:' | ForEach-Object { (Get-ItemProperty $key.Replace('HKCU:', $_))."$name (TrueType)" } | Where-Object { $_ }
+            Assert ([bool]$installed) "font $name is installed"
+        }
+
+        # Another version of the font takes the place of the installed one, and back
+        $repo = Split-Path $PSScriptRoot
+        New-Item -ItemType Directory "$root\other" | Out-Null
+        Copy-Item "$repo\install.ps1", "$repo\plugin", "$repo\extension" "$root\other" -Recurse
+        $font = 'plugin\Guqin\fonts\JianzipuKai.ttf'
+        [IO.File]::WriteAllBytes("$root\other\$font", [IO.File]::ReadAllBytes("$repo\$font") + [byte[]](0, 0, 0, 0))
+        foreach ($folder in "$root\other", $repo) {
+            & "$folder\install.ps1" -DataPath "$root\data" *> $null
+            Assert ((Get-FileHash (Get-ItemProperty $key).'Jianzipu Kai (TrueType)').Hash -eq (Get-FileHash "$folder\$font").Hash) "the font is replaced by the one from $folder"
         }
     }
 

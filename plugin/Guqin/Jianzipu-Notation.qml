@@ -11,7 +11,7 @@ MuseScore {
 
     title: "Jianzipu Notation"
     description: "Popup for building guqin jianzipu characters (古琴减字谱). Use it with the “Jianzipu notation” palette."
-    version: "1.1.0"
+    version: "1.2.0"
     categoryCode: "composing-arranging-tools"
 
     property Item view: null            // the score view
@@ -20,6 +20,8 @@ MuseScore {
     property var offeredFor: null       // the mark the popup was last opened for
     property var typedIn: null          // the mark open in MuseScore's own text editor
     property var adjusted: []           // marks that were lined up, to leave undo and redo alone
+
+    readonly property real staffSpace: 1.75 / 25.4 * 72     // in points: font sizes are meant for this one
 
     onRun: {
         if (!Jianzipu.helperRunning) {
@@ -51,10 +53,15 @@ MuseScore {
         return view !== null
     }
 
-    // Marks are lyrics. Up to version 1.0 they were staff texts
+    // Marks are lyrics in the guqin font. Up to version 1.1 they had another font,
+    // and up to version 1.0 they were staff texts
     function isMark(element) {
+        return element.type === Element.LYRICS && element.fontFace === Jianzipu.FONT || isOldMark(element)
+    }
+
+    function isOldMark(element) {
         return (element.type === Element.LYRICS || element.type === Element.STAFF_TEXT)
-            && Jianzipu.FONTS.indexOf(element.fontFace) >= 0
+            && Jianzipu.OLD_FONTS.indexOf(element.fontFace) >= 0
     }
 
     function selectedMark() {
@@ -72,6 +79,18 @@ MuseScore {
 
     function lastLine(mark) {
         return lines(mark).pop()
+    }
+
+    // Writes the last line and keeps its character under the note. MuseScore counts the offset
+    // when it spaces the bar, so the signs beside the character get their room on the right side
+    function setLastLine(mark, code) {
+        var all = lines(mark)
+        var moved = Jianzipu.shift(code) - Jianzipu.shift(all.pop())
+        mark.text = all.concat(code).join("\n")
+        if (moved) {
+            var x = mark.offsetX + moved / 1000 * mark.fontSize / staffSpace
+            mark.offsetX = Math.round(x * 1000) / 1000
+        }
     }
 
     // ---- One line for all marks ----------------------------------------------
@@ -99,16 +118,22 @@ MuseScore {
     }
 
     // MuseScore takes everything before the first letter for a verse number and shifts the
-    // lyrics by its width: \3g would not be centred. It also measures the height of the
-    // spelling, not of the drawn character, so tall ones need a larger gap to the notes
+    // lyrics by its width: \3g would not be centred
     function needsStyle() {
         return curScore.style.value("lyricsAlignVerseNumber") === true
     }
 
+    // The distances are those of printed guqin scores: clear of the notes, and far enough
+    // apart to see which character a slide belongs to
     function setStyle() {
-        if (needsStyle()) {
-            curScore.style.setValue("lyricsAlignVerseNumber", false)
-            curScore.style.setValue("lyricsMinTopDistance", Math.max(2.5, Number(curScore.style.value("lyricsMinTopDistance")) || 0))
+        curScore.style.setValue("lyricsAlignVerseNumber", false)
+        widen("lyricsMinTopDistance", 2.5)
+        widen("lyricsMinDistance", 0.5)
+    }
+
+    function widen(distance, least) {
+        if (!(Number(curScore.style.value(distance)) >= least)) {
+            curScore.style.setValue(distance, least)
         }
     }
 
@@ -117,18 +142,24 @@ MuseScore {
         if (adjusted.some(function(old) { return old.is(mark) })) {
             return mark                     // undone or redone: another change would end that
         }
-        if (mark.type === Element.STAFF_TEXT) {
-            return lineUp(mark)
+        if (isOldMark(mark)) {
+            return update(mark)
         }
         // New marks arrive in the first line, where words or another mark may be
         var chordRest = mark.parent, line = mark.verse
         if (line === 0 && chordRest.parent.type === Element.SEGMENT) {      // not on a grace note
             line = lineFor(chordRest, linesInStaff(mark.staffIdx, mark), mark)
         }
+        var partner = line !== mark.verse ? partnerFor(mark, chordRest) : null
+        if (partner) {
+            return merge(partner, mark)
+        }
         var result = mark
         if (line !== mark.verse || needsStyle()) {
             curScore.startCmd("Line up jianzipu")
-            setStyle()
+            if (needsStyle()) {
+                setStyle()
+            }
             if (line !== mark.verse) {
                 result = replace(mark, chordRest.parent, mark.track, line)
             }
@@ -139,13 +170,38 @@ MuseScore {
         return result
     }
 
+    // The mark on the same note that a new 「, 。 or 从「再作 belongs to, or that waits for this character
+    function partnerFor(mark, chordRest) {
+        for (var i = 0; i < chordRest.lyrics.length; i++) {
+            var other = chordRest.lyrics[i]
+            if (!other.is(mark) && isMark(other) && !isOldMark(other)
+                    && Jianzipu.join(lastLine(other), lastLine(mark)) !== null) {
+                return other
+            }
+        }
+        return null
+    }
+
+    function merge(partner, mark) {
+        curScore.startCmd("Add to jianzipu")
+        if (needsStyle()) {
+            setStyle()
+        }
+        setLastLine(partner, Jianzipu.join(lastLine(partner), lastLine(mark)))
+        removeElement(mark)
+        curScore.endCmd()
+        adjusted.push(mark, partner)
+        curScore.selection.select(partner)
+        return partner
+    }
+
     // Puts lyrics with the same character on a line. Changing `verse` would reset the font
     function replace(mark, segment, track, line) {
         var lyric = newElement(Element.LYRICS)
         lyric.verse = line
-        lyric.fontFace = mark.fontFace
+        lyric.fontFace = Jianzipu.FONT
         lyric.fontSize = mark.fontSize
-        lyric.text = mark.text
+        lyric.text = Jianzipu.respell(lines(mark)) || mark.text
         lyric.color = mark.color
         lyric.visible = mark.visible
 
@@ -153,6 +209,9 @@ MuseScore {
         cursor.track = track
         cursor.rewindToTick(segment.tick)
         cursor.add(lyric)
+        if (Jianzipu.shift(lastLine(mark))) {
+            lyric.offsetX = mark.offsetX
+        }
         removeElement(mark)
         adjusted.push(mark, lyric)
         return lyric
@@ -173,18 +232,29 @@ MuseScore {
         return found
     }
 
-    // Turns all staff text marks of the score into lyrics. Returns the one made from `selected`
-    function lineUp(selected) {
+    // Turns all marks of older versions into lyrics in the font of this one. Returns the one
+    // made from `selected`
+    function update(selected) {
         var result = selected, staves = {}
 
         adjusted.push(selected)
-        curScore.startCmd("Line up jianzipu")
+        curScore.startCmd("Update jianzipu")
         setStyle()
+        curScore.lyrics.filter(isOldMark).forEach(function(lyric) {
+            var text = Jianzipu.respell(lines(lyric))
+            if (text !== null) {
+                var size = lyric.fontSize
+                lyric.fontFace = Jianzipu.FONT
+                lyric.text = text
+                lyric.fontSize = size      // redo would lose it
+                adjusted.push(lyric)
+            }
+        })
         for (var segment = curScore.firstSegment(); segment; segment = segment.next) {
             var texts = []
             for (var i = 0; i < segment.annotations.length; i++) {
                 var item = segment.annotations[i]
-                if (item.type === Element.STAFF_TEXT && isMark(item) && Jianzipu.parse(lastLine(item))) {
+                if (item.type === Element.STAFF_TEXT && isOldMark(item) && Jianzipu.respell(lines(item)) !== null) {
                     texts.push(item)
                 }
             }
@@ -251,7 +321,6 @@ MuseScore {
             code: code,
             half: half,
             currentPage: Jianzipu.firstPage(code, half),
-            face: mark.fontFace,
             placeAbove: placeAnchor(),
             scoreNavigationSection: panel ? panel.section : null,
             scoreNavigationOrder: panel ? panel.order + 1 : 0
@@ -270,19 +339,18 @@ MuseScore {
         if (!mark || !popup) {
             return
         }
-        var all = lines(mark)
-        var before = all.pop()
+        var before = lastLine(mark)
         var code = Jianzipu.choose(before, field, value, popup.half)
         var next = Jianzipu.next(before, code, popup.half, popup.currentPage)
         curScore.startCmd("Edit jianzipu")
-        mark.text = all.concat(code).join("\n")
+        setLastLine(mark, code)
         curScore.endCmd()
 
         popup.code = code
         popup.half = next.half
         popup.currentPage = next.page
-        if (field === "pinch") {
-            followMark()                // a pinch is much taller
+        if (field === "pinch" || before === "\\qia" || Jianzipu.isBare(Jianzipu.parse(before))) {
+            followMark()                // a pinch is much taller, and so is 掐起 with a finger or a new character
         }
     }
 

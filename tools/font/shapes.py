@@ -1,0 +1,90 @@
+# Every drawing of the font by name. Name: list of outlines, drawn from the left edge of the character
+from full import *
+STAGES=('p','o','l')          # string and stroke alone, under 散, under a left hand
+def roomy(s,b):
+    'a bare number in a tall narrow box keeps its proportions'
+    h=min(b.h,b.w*1.22); m=(b.y0+b.y1)/2; return Box(b.x0,m-h/2,b.x1,m+h/2)
+def main(st,s,stage,tone):
+    if stage=='p': return toned(PB,st,s,82 if st not in('mt','mg','gi') else 80,tone,1)
+    if stage=='o':
+        y={'g':664,'m':690,'t':672 if s in(1,2,6,7) else 634,'mt':684,'mg':684,'u':636}.get(st) or 622
+        if tone: y=min(y,630)
+        return toned(Box(0,-210,W,y),st,s,75,tone,.6,roof=632)
+    y=TOPS.get(st) or (389 if s in(6,7) else 385)
+    return toned(Box(0,-300-(50 if tone=='ch' and st in('i','gi','mg','mt','z') else 0),W,y),st,s,69,tone,.6,roof=389,low=True)
+HTOP={k:172 for k in('g','m','t','mt','mg','u','z')}
+def half(st,s,stage,tone):
+    if stage=='p': b=Box(0,-300,HW,515)
+    elif stage=='o': b=Box(0,-300,HW,min({'g':342,'m':352,'t':340 if s in(1,2,6,7) else 324,'mt':352,'mg':352,'u':326}.get(st) or 322,324 if tone else 999))
+    else: b=Box(0,-300,HW,HTOP.get(st) or (172 if s in(6,7) else 168))
+    if not st: b=roomy(s,b)
+    roof={'p':b.y1,'o':326,'l':172}[stage]
+    if tone=='fa': 
+        P=bottom(st,s,Box(b.x0,b.y0,b.x1,b.y1-85),54,deep=0); y=field(union(*P))
+        return P+[place(lambda *q:FA(*q,44),(100,30,330,roof),y,16,cost=(3,.2,3,9),step=(14,14,14,5))]
+    return toned(b,st,s,56 if stage!='l' else 54,tone,0,roof=roof,low=stage=='l')
+HL=Box(0,186,HW,520); HS=Box(0,345,HW,520)
+# Marks beside a character: a repeat starts, a repeat ends (从「再作, with 乍 for 作), a phrase ends
+MARKS={'start':lambda: [fit('「',0,500,330,900,62)],'stop':lambda: [fit('。',0,-290,215,-75,34)],
+ 'end':lambda: [fit(ch,*b,41) for ch,b in (('从',(0,632,330,900)),('「',(92,455,247,590)),('再',(8,88,322,405)),('乍',(20,-300,296,45)))]}
+def shape(name):
+    k=name.split('.')
+    if k[0]=='b': return main(k[1],int(k[2]),k[3],k[4] if len(k)>4 else '')
+    if k[0]=='h': return half(k[1],int(k[2]),k[3],k[4] if len(k)>4 else '')
+    if k[0]=='li': 
+        b,t={'p':(PB,82),'o':(Box(0,-250,W,622),74),'l':(Box(0,-300,W,384),69)}[k[3]]; return li(int(k[1]),int(k[2]),b,t)
+    if k[0] in('l','lh'):
+        f,h,n=k[1:4]; h=int(h) if h.isdigit() else h; n=int(n) if n.isdigit() else n
+        if k[0]=='l': return left(f,h,n,SB if f=='s' else LB,74 if f=='s' else 62)
+        return left(f,h,n,HS if f=='s' else HL,52 if f=='s' else 46)
+    if k[0]=='sl':
+        d,h,n=k[1:]; h=int(h) if h.isdigit() else h; n=int(n) if n.isdigit() else n; return slide(d,h,n)
+    if k[0]=='sr': return sr1(int(k[1]))
+    if k[0]=='sg': return one_sign('.'.join(k[1:]))
+    if k[0]=='m': return MARKS[k[1]]()
+    if name=='cuo': return frame()
+    if name=='fcuo': return frame(True)
+    if name=='fa.top': return [FA(210,712,630,900,66)]
+    if name=='fa.up': return [FA(230,935,610,1090,56)]
+    if name=='fa.half': return [FA(100,392,330,520,44)]
+    if name=='t.ch': return [fit('⺊',500,640,700,900,66)]
+    if name=='t.zhu': return [fit('氵',-160,20,20,760,70)]
+FGS=('','da','sh','zh','mi'); HUI=[0]+list(range(1,14)); TEN=[0]+list(range(1,10))+['b']
+def lefts():
+    for f in FGS:
+        for h in HUI:
+            for n in TEN:
+                if h or not n: 
+                    if f or h: yield f,h,n
+        yield f,'w',0
+        if f: yield f,0,'b'
+    yield '',0,'b'; yield 's',0,0; yield 'jiu',0,0
+def names():
+    N=[]
+    for st in ST:
+        for s in range(8):
+            if not st and not s: continue
+            for g in STAGES:
+                N+=[f'b.{st}.{s}.{g}']+[f'b.{st}.{s}.{g}.{t}' for t in('ch','zhu')]+[f'h.{st}.{s}.{g}']+[f'h.{st}.{s}.{g}.{t}' for t in('ch','zhu')]
+            N.append(f'h.{st}.{s}.l.fa')
+    N+=[f'li.{a}.{z}.{g}' for a in range(8) for z in range(8) for g in STAGES]
+    for f,h,n in lefts(): N+=[f'l.{f}.{h}.{n}',f'lh.{f}.{h}.{n}']
+    for d in('','s','x'):
+        for h in HUI+['w']:
+            for n in(TEN if h!='w' else [0]):
+                if d or h or n: N.append(f'sl.{d}.{h}.{n}')
+    N+=[f'sr.{n}' for n in range(8)]+['sg.'+v for v in('yin','nao','zhu','dou','jin','tui','fu','tan','tuo','fan','fanz','dai','qia','tc3s','zhua','qia.l')]
+    return N+['cuo','fcuo','fa.top','fa.up','fa.half','t.ch','t.zhu']+['m.'+v for v in MARKS]
+def work(name):
+    'outline as plain numbers, so that it can travel between processes'
+    MISS.clear(); P=shape(name); p=union(*P); q=tidy(p)
+    a,b=mask(p),mask(q); bad=int((a!=b).sum())
+    return name,[[(round(x),round(y),on) for x,y,on in c] for c in split(q)],bad,min(MISS) if MISS else None
+def build():
+    from concurrent.futures import ProcessPoolExecutor
+    N=names()
+    with ProcessPoolExecutor() as ex: R=list(ex.map(work,N,chunksize=12))
+    return R
+if __name__=='__main__':
+    import time,pickle; T=time.time(); R=build(); pickle.dump(R,open('shapes.pickle','wb'))
+    print(len(R),'drawings',round(time.time()-T),'s; points',sum(len(c) for r in R for c in r[1]),'changed by tidying',[(r[0],r[2]) for r in R if r[2]>40][:20],'crowded',len([r for r in R if r[3] is not None]))

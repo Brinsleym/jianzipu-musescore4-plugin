@@ -1,0 +1,35 @@
+'draws the review sheets: review.py original.otf old.ttf new.ttf folder'
+import sys,skia
+from draw import Font
+F=[Font(p) for p in sys.argv[1:4]]; OUT=sys.argv[4]; TF=skia.Typeface('Segoe UI')
+SPEC=[r'\6g/da^7/6',r'\7t/da^7/6',r'\4m/mi^10/8',r'\5i/s',r'\6t/da^7/6/zhu',r'\3g/da^9/ch',r'\4mt/da^6/4',r'\5t/fa',r'\6g',r'\7t',r'\3m',r'\4i',r'\5b',r'\7u',r'\2d',r'\6z',r'\3mt',r'\5mg',r'\7gi',r'\6gi/da^7/9',r'\li-z6-5/sh^7',r'\li-z7-6/s',r'\1g/mi/wai',r'\7t/da^7/6-s-z7-6',r'\7/da^7/6||\6/s',r'\5/s|f\3',r'\7/da^7/zhu||\6/mi^10/8',r'\sr1-z4',r'\4/jiu',r'\2z/sh^7']
+NEW=[r'\zhua',r'\qia',r'\dai',r'\qia/mi^10',r'\qia/da^7/6']      # not in the fonts before
+MARKED=[r'[\3g/s',r'\6t/da^7',r'\zhua.',r'[\6m/da^7',r'\6/da^7||\3/s.]']      # with the signs of a repeat and of a phrase
+def ink(f,t): p,a=f.path(t); return p,a,p.computeTightBounds()
+def sheet(w,h): S=skia.Surface(w,h); c=S.getCanvas(); c.clear(skia.ColorWHITE); return S,c
+def text(c,s,x,y,z=22,col=0xFF666666): c.drawString(s,x,y,skia.Font(TF,z),skia.Paint(AntiAlias=True,Color=col))
+def draw(c,f,t,x,y,k): p,a,b=ink(f,t); k*=1000/f.upm; c.save(); c.translate(x-(b.fLeft+b.fRight)/2*k,y); c.scale(k,-k); c.drawPath(p,skia.Paint(AntiAlias=True)); c.restore()
+def save(S,n): S.makeImageSnapshot().save(f'{OUT}/{n}',skia.kPNG)
+BA=[r'\7t/da^7/6',r'\5i/s',r'\4mg/mi^10/8',r'\6gi',r'\3z/sh^9',r'\7/da^7/6||\6/s']
+if __name__=='__main__':
+    Z=440; S,c=sheet(190+len(BA)*Z,3*560)
+    for r,(f,n) in enumerate(zip(F,('First font','Before','Now'))):
+        text(c,n,24,r*560+290,30,0xFF333333)
+        for i,t in enumerate(BA):
+            try: p,a,b=ink(f,t); u=1000/f.upm; h=b.height()*u; k=min(.375,Z*.9/b.width()/u,470/h); draw(c,f,t,190+i*Z+Z/2,r*560+(400 if h*k<480 and r else 270+(b.fTop+b.fBottom)/2*u*k),k)
+            except Exception as e: print(n,t,e)
+    save(S,'before-and-after.png')
+    Z=440; S,c=sheet(5*Z,8*600)
+    for i,t in enumerate(SPEC+NEW+MARKED):
+        p,a,b=ink(F[2],t); k=min(.42,Z*.92/b.width()); x=i%5*Z; y=i//5*600; draw(c,F[2],t,x+Z/2,y+415,k); text(c,t,x+Z/2-len(t)*5.5,y+584)
+    save(S,'specimen.png')
+    # 20 pt, as the plugin writes them, at 300 dots per inch
+    PX=20/72*300; k=PX/1000; S,c=sheet(1180,1540); y=30
+    for f,n in ((F[1],'Before'),(F[2],'Now')):
+        text(c,n+', 20 pt at 300 dpi',20,y+20); y+=110
+        for r in range(5+2*(n=='Now')):
+            x=20
+            for t in (SPEC+SPEC[::-1])[r*12:r*12+12] if r<5 else MARKED+[r'\3g/s',r'\6m/mi^10',r'\6/mi^10||\3/s.]'] if r==6 else [r'\3g/s',r'\6t/da^9',r'\zhua',r'\5mg/mi^10',r'\li-z7-6/da^9']+NEW: p,a=f.path(t); c.save(); c.translate(x,y); c.scale(k,-k); c.drawPath(p,skia.Paint(AntiAlias=True)); c.restore(); x+=a*k+14
+            y+=118
+        y-=60
+    save(S,'score-size.png')

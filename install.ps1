@@ -5,7 +5,7 @@
     Installs (or removes) Jianzipu Notation for MuseScore Studio 4 on Windows.
 .DESCRIPTION
     Copies the plugin and its auto-start extension, enables both, and installs the
-    two guqin fonts for the current user. Needs no administrator rights.
+    guqin fonts for the current user. Needs no administrator rights.
 .PARAMETER Uninstall
     Removes the plugin and the extension. The fonts stay, because scores need them.
 .PARAMETER PluginsPath
@@ -25,9 +25,14 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$PluginFiles = 'Jianzipu-Notation.qml', 'JianzipuPopup.qml', 'jianzipu.js', 'Jianzipu notation.mpal'
+$PluginFiles = 'Jianzipu-Notation.qml', 'JianzipuPopup.qml', 'jianzipu.js', 'ink.js', 'Jianzipu notation.mpal'
 $ExtensionName = 'jianzipu-autostart'
-$Fonts = [ordered]@{ 'ShanZiJianZiPu' = 'ShanZiJianZiPu.otf'; 'Noto Qin Jianzipu' = 'qinfont.otf' }
+$Fonts = [ordered]@{
+    'Jianzipu Kai'      = 'JianzipuKai.ttf'
+    # Scores made with version 1.1 or older
+    'ShanZiJianZiPu'    = 'ShanZiJianZiPu.otf'
+    'Noto Qin Jianzipu' = 'qinfont.otf'
+}
 
 # What MuseScore keeps in extensions\config.json: when each plugin runs
 $ExecPoints = [ordered]@{
@@ -65,32 +70,48 @@ function Update-Config([string]$Path, [bool]$Add) {
     [IO.File]::WriteAllText($Path, $json)       # UTF-8 without a byte order mark
 }
 
-function Install-Font([string]$Name, [string]$Source) {
-    # MuseScore only finds the fonts under "(TrueType)", even though they are .otf files
+function Install-Font([string]$Name, [string]$Source, [bool]$Update) {
+    # MuseScore only finds fonts under "(TrueType)", also when they are .otf files
     $value = "$Name (TrueType)"
     $key = 'Software\Microsoft\Windows NT\CurrentVersion\Fonts'
+    $folder = Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\Fonts'
     foreach ($root in 'HKLM:', 'HKCU:') {
         $fontKey = Get-Item -Path "$root\$key" -ErrorAction SilentlyContinue
-        if ($fontKey -and $fontKey.GetValue($value)) {
+        $file = if ($fontKey) { $fontKey.GetValue($value) }
+        if (-not $file) { continue }
+        if (-not (Split-Path $file)) { $file = Join-Path "$env:WINDIR\Fonts" $file }
+        if (-not $Update -or ((Test-Path -LiteralPath $file) -and (Get-FileHash -LiteralPath $file).Hash -eq (Get-FileHash -LiteralPath $Source).Hash)) {
             Write-Host "  $Name is already installed"
+            return
+        }
+        if ($root -eq 'HKLM:') {
+            Write-Warning "Another version of $Name is installed for all users. Uninstall it under Settings > Personalization > Fonts, and run this again."
             return
         }
     }
 
-    $folder = Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\Fonts'
+    if (-not ('JianzipuSetup.Gdi' -as [type])) {
+        Add-Type -Namespace JianzipuSetup -Name Gdi -MemberDefinition @'
+[DllImport("gdi32.dll", CharSet = CharSet.Unicode)] public static extern int AddFontResourceW(string path);
+[DllImport("gdi32.dll", CharSet = CharSet.Unicode)] public static extern bool RemoveFontResourceW(string path);
+[DllImport("user32.dll")] public static extern IntPtr SendMessageTimeout(IntPtr window, uint message, IntPtr w, IntPtr l, uint flags, uint timeout, out IntPtr result);
+'@
+    }
+
     $target = Join-Path $folder (Split-Path $Source -Leaf)
     New-Item -ItemType Directory -Force $folder | Out-Null
+    if (Test-Path -LiteralPath $target) {
+        # Windows keeps the older version open until it is told to let go, once for each time it was added
+        for ($i = 0; $i -lt 20 -and [JianzipuSetup.Gdi]::RemoveFontResourceW($target); $i++) { }
+        # Its font cache may still use the file until the next sign-in: it can be renamed then, but not replaced or deleted
+        Move-Item -LiteralPath $target "$target.$([guid]::NewGuid().ToString('N')).old"
+        Remove-Item "$target.*.old" -Force -ErrorAction SilentlyContinue
+    }
     Copy-Item -LiteralPath $Source $target -Force
     if (-not (Test-Path "HKCU:\$key")) { New-Item "HKCU:\$key" -Force | Out-Null }
     New-ItemProperty "HKCU:\$key" -Name $value -Value $target -PropertyType String -Force | Out-Null
 
     # Make it available now instead of after the next sign-in
-    if (-not ('JianzipuSetup.Gdi' -as [type])) {
-        Add-Type -Namespace JianzipuSetup -Name Gdi -MemberDefinition @'
-[DllImport("gdi32.dll", CharSet = CharSet.Unicode)] public static extern int AddFontResourceW(string path);
-[DllImport("user32.dll")] public static extern IntPtr SendMessageTimeout(IntPtr window, uint message, IntPtr w, IntPtr l, uint flags, uint timeout, out IntPtr result);
-'@
-    }
     [void][JianzipuSetup.Gdi]::AddFontResourceW($target)
     $result = [IntPtr]::Zero
     [void][JianzipuSetup.Gdi]::SendMessageTimeout([IntPtr]0xffff, 0x1D, [IntPtr]::Zero, [IntPtr]::Zero, 2, 1000, [ref]$result)
@@ -158,7 +179,7 @@ Update-Config $config $true
 if (-not $SkipFonts) {
     Write-Host 'Fonts'
     foreach ($name in $Fonts.Keys) {
-        Install-Font $name (Join-Path $PSScriptRoot "plugin\Guqin\fonts\$($Fonts[$name])")
+        Install-Font $name (Join-Path $PSScriptRoot "plugin\Guqin\fonts\$($Fonts[$name])") ($name -eq 'Jianzipu Kai')
     }
 }
 

@@ -14,8 +14,9 @@ extension/          The auto-start extension
 install.ps1         The Windows installer (Install.cmd starts it)
 docs/               Guides and images
 examples/           A demo score
-tests/              Tests for the characters and the installer
+tests/              Tests for the characters, the font and the installer
 tools/              Scripts that build the palette, the character images and the reference page
+tools/font/         Scripts that draw the font
 ```
 
 [How it works](docs/how-it-works.md) explains how the parts fit together.
@@ -29,6 +30,8 @@ You need [Node.js](https://nodejs.org) 22.2 or later. Close MuseScore and run `i
 ```shell
 node tests/test.js
 node tools/build-palette.js --check
+pip install -r tools/requirements.txt
+python tests/test-font.py
 ```
 
 On Windows, also test the installer. It uses a throwaway folder and leaves your MuseScore alone:
@@ -45,11 +48,14 @@ They all live in `plugin/Guqin/jianzipu.js`. Afterwards, rebuild what is made fr
 
 ```shell
 node tools/build-palette.js
-pip install -r tools/requirements.txt
 python tools/build-images.py
 ```
 
 Commit the results. CI fails if they are out of date.
+
+## Change the font
+
+The [font's own guide](tools/font/README.md) explains how to draw and check it. Run `python tools/build-images.py` afterwards: the popup needs to know where the font draws each part.
 
 ## Code style
 

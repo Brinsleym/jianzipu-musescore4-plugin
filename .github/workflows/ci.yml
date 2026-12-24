@@ -30,6 +30,8 @@ jobs:
           pip install --quiet -r tools/requirements.txt
           python tools/build-images.py
           git diff --exit-code --stat
+      - name: Test the font
+        run: python tests/test-font.py
 
   installer:
     name: Windows installer

@@ -4,6 +4,7 @@
 - [The popup](#the-popup)
 - [Pinches](#pinches)
 - [Slides](#slides)
+- [Repeats and phrases](#repeats-and-phrases)
 - [Li and san ru yi](#li-and-san-ru-yi)
 - [Changing and deleting](#changing-and-deleting)
 - [Spacing](#spacing)
@@ -12,13 +13,13 @@
 
 ## The palette
 
-<img src="images/palette.png" width="377" alt="The Jianzipu notation palette: strings, techniques and signs">
+<img src="images/palette.png" width="376" alt="The Jianzipu notation palette: strings, techniques and signs">
 
 | Rows | Contents |
 |---|---|
 | 1 | Strings 一 to 七 |
 | 2 and 3 | The eight right-hand techniques, then 历, 撮, 反撮, 掐撮三声, 散如一, 泛起 and 泛止 |
-| 4 and 5 | Left-hand signs such as 吟, 猱, 进 and 退 |
+| 4 to 6 | Left-hand signs such as 吟, 猱, 进 and 退, then the signs for repeats and phrases: 「, 。 and 从「再作 |
 
 Rest the mouse on a character to see its name and meaning. The rows wrap differently if your panel is wider or narrower.
 
@@ -48,8 +49,9 @@ The title says what a page is for. For a character on a string, the arrows go th
 | Tenths past the hui | 分 1 to 分 9, and 半. This page appears once you choose a hui |
 | Tone and slide | 泛, 绰, 注, then 上 and 下 |
 | String | 一 to 七 |
+| Repeat and phrase | 「, 。 and 从「再作 |
 
-If you start with a technique from the palette instead of a string, the strings come first. A sign such as 吟 shows the other signs, so you can swap it.
+If you start with a technique from the palette instead of a string, the strings come first. A sign such as 吟 shows the other signs, so you can swap it. 掐起 has pages for the finger that holds the string, its hui and the tenths, for example 名十掐起.
 
 All names and meanings are in the [character reference](characters.md).
 
@@ -71,6 +73,25 @@ Choose the green pinch again to go back to one string.
 
 Choose 上 or 下 on the tone and slide page. More pages then follow for the hui and tenths where the slide ends. You can leave those out.
 
+## Repeats and phrases
+
+<img src="images/marks.png" width="514" alt="The Repeat and phrase page of the popup, under a character with a repeat start and a phrase circle">
+
+| Sign | Place | Meaning |
+|---|---|---|
+| 「 | Upper left | A repeated passage begins |
+| 。 | Lower right | A phrase ends |
+| 从「再作 | Right, after 。 | Repeat from the 「 sign |
+
+Every character can have them, in any combination. There are two ways to add one:
+
+- Select the character and go to the **Repeat and phrase** page, the last one. With a pinch, the signs belong to the whole character.
+- Drag a sign from the palette onto the note, or select the note and click the sign. It joins the character there. On a note without a character it stands alone, until you add one.
+
+The character stays centred under its note, and the bar widens to make room for the signs. If you change the font size of a character later, take its signs off and put them back to centre it again.
+
+These signs are only drawn. For playback, add MuseScore's own repeat barlines.
+
 ## Li and san ru yi
 
 - **历** asks for its first and last string.
@@ -81,7 +102,7 @@ Choose 上 or 下 on the tone and slide page. More pages then follow for the hui
 - **Change:** select the character and use the popup.
 - **Move:** drag it, as with any text in MuseScore.
 - **Delete:** select it and press <kbd>Delete</kbd>.
-- **Undo:** <kbd>Ctrl</kbd>+<kbd>Z</kbd> takes back one choice at a time.
+- **Undo:** <kbd>Ctrl</kbd>+<kbd>Z</kbd> takes back one choice at a time. A sign from the palette that joined a character takes two.
 
 Clicking a selected character again opens MuseScore's text editor, which shows its own toolbar. Press <kbd>Esc</kbd> to return to the popup.
 
@@ -95,7 +116,7 @@ Characters are lyrics to MuseScore, so its lyrics settings move them. Choose **F
 
 The first character you add to a score changes two of those settings. It turns off **Align verse numbers** and raises **Min. margin to current staff** to 2.5 sp, so that characters are centred and tall pinches stay clear of low notes. If your score also has numbered verses, their numbers no longer hang to the left of the words.
 
-Characters made with version 1.0 follow the height of each note. Select one of them to line up all characters of the score.
+Characters made with version 1.1 or older have another font. Select one of them to change all characters of the score to the new one.
 
 ## Sung words
 

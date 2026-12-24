@@ -2,6 +2,43 @@
 
 This project follows [Semantic Versioning](https://semver.org), and this file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2.0] - 2026-12-24
+
+**After updating, [load the palette again](https://github.com/Brinsleym/jianzipu-musescore4-plugin/blob/main/docs/installation.md#update).** The old palette still works, but shows the old characters and lacks the new ones.
+
+Older scores open and look as before. Select any character in one to change all of its characters to the new font. <kbd>Ctrl</kbd>+<kbd>Z</kbd> takes it back.
+
+### Added
+
+- Jianzipu Kai, a new font for all characters. Its shapes, sizes and spacing follow professionally printed guqin scores.
+- 爪起, a sign of its own beside 掐起 and 带起.
+- 掐起 can carry the finger that holds the string, its hui and the tenths, as in 名十掐起. The popup has pages for them.
+- Signs for repeats and phrases: 「, 从「再作 and 。. They stand beside any character or alone. Drag one from the palette onto a note, or select a character and choose it on the popup's new **Repeat and phrase** page.
+
+### Changed
+
+- The finger, the hui and the tenths are large and easy to read, and fill the width of the character. They used to be tiny.
+- Parts of a character no longer touch or overlap, whatever the combination.
+- Strokes look written with a brush, with entries, shoulders, hooks and tapers. Their weight fits the size of each part.
+- Characters start at the same height, with or without a left-hand position. Signs such as 吟 are half as large and start there too.
+- 剔, 绰, 注, 反撮 and other signs have their printed forms.
+- Pinches are as high as other characters and narrower than before.
+- Slides are small signs at the upper right of their character.
+- Neighbouring characters keep a little more distance, so it is clear which one a slide belongs to.
+- The installer replaces an older version of the font, also while Windows still uses the old file.
+
+### Fixed
+
+- <kbd>Ctrl</kbd>+<kbd>Z</kbd> works after turning a page of the popup with the mouse. It did nothing until you clicked in the score.
+
+### Known limits
+
+- 拂, 长锁, 急锁 and 蠲 are not included yet.
+- 「, 。 and 从「再作 are only drawn and do not change playback.
+- If you change the font size of a character with such signs, take the signs off and put them back to centre it again.
+- A sign from the palette that joined a character takes two <kbd>Ctrl</kbd>+<kbd>Z</kbd> to undo.
+- String 四 is still rather flat under 抹挑 and 抹勾.
+
 ## [1.1.0] - 2026-12-24
 
 **After updating, [load the palette again](https://github.com/Brinsleym/jianzipu-musescore4-plugin/blob/main/docs/installation.md#update).** Characters from the old palette still follow the height of each note until you select them.
@@ -31,5 +68,6 @@ First release, for MuseScore Studio 4.7.
 - Installer for Windows that needs no administrator rights.
 - Support for characters made with the Guqin JianZiPu Editor V5.26.
 
+[1.2.0]: https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/tag/v1.2.0
 [1.1.0]: https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/tag/v1.0.0

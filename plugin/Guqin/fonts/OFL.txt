@@ -4,6 +4,12 @@ Copyright 2024 The Noto Qin Jianzipu Project Authors (https://github.com/Adrakar
 Copyright Frank Leng (https://github.com/franklenglw/Guqin)
   ShanZiJianZiPu.otf ("ShanZiJianZiPu"), based on Noto Qin Jianzipu and Source Han Serif SC
 
+Copyright 2026 The Jianzipu Kai Project Authors (https://github.com/Brinsleym/jianzipu-musescore4-plugin)
+Copyright (c) 2025 Ministry of Digital Affairs, Taiwan (https://data.gov.tw/dataset/5961)
+Copyright 2021-2026 LXGW (https://github.com/lxgw/LxgwWenKai), with Reserved Font Name '霞鹜', '霞鶩', '落霞孤鹜', '落霞孤鶩' and 'LXGW'
+Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)
+  JianzipuKai.ttf ("Jianzipu Kai"): brush strokes changed from TW-Kai 98.1, Latin letters from LXGW WenKai, which is based on Klee
+
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 https://openfontlicense.org

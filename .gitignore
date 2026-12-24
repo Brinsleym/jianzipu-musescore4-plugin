@@ -2,3 +2,7 @@ __pycache__/
 .venv/
 dist/
 *.bak
+tools/font/src/
+tools/font/*.pickle
+tools/font/*.ttf
+tools/font/rules.fea

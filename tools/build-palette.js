@@ -6,14 +6,11 @@ const J = require("./jianzipu-node.js")
 
 const xml = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;")
 
-// These are taller than a cell
-const TALL = ["||", "\\|f", "\\tc3s"]
-
 // The characters are lyrics: those share one line and make room for themselves in the bar
 const cell = (c, attributes) => `
-    <Cell name="${xml(c.name)}"${attributes}>${TALL.includes(c.text) ? "\n      <mag>0.7</mag>" : ""}
+    <Cell name="${xml(c.name)}"${attributes}>
       <Lyrics>
-        <family>${J.FONTS[0]}</family>
+        <family>${J.FONT}</family>
         <size>18</size>
         <text>${xml(c.text)}</text>
         </Lyrics>
