@@ -16,14 +16,6 @@
 
 ![A guqin score in MuseScore with the Jianzipu notation palette on the left and the popup open under a character](docs/images/overview.png)
 
-This plugin gives MuseScore a palette of jianzipu characters. You put one on a note the way you would add a dynamic, and a popup opens under it where you set the string, technique, left-hand finger, hui position, tone and slide. If it's a pinch, you can do that for both strings. The popup also has the signs for repeats and phrases.
-
-Strings 一 to 七 are at the top of the palette, followed by the common techniques and signs. Click **More** and you get another 77 characters with the string and technique already combined. You never have to type a code or read one, since the palette and the popup show the same finished characters as the page.
-
-The font was made for this plugin and is modelled on professionally printed guqin scores. Whatever you combine, the parts of a character don't overlap, and that goes for crowded pinches too. MuseScore keeps the characters of a system on one line and widens a bar when they need more room.
-
-The popup uses MuseScore's own controls, colours, tooltips and keyboard navigation, and undo works as usual. Scores made with the older [Guqin JianZiPu Editor](https://github.com/franklenglw/Guqin) still work, and you can edit the characters in them.
-
 ## Demo
 
 These pictures are from *Jiu Kuang* (酒狂, "Wine Mad"), written with the plugin. The first eight bars, exported from MuseScore:
@@ -37,6 +29,10 @@ Bars 19 and 20 are played twice. The passage starts at the 「, the phrase ends 
 The same score while it's being edited, with the popup open under a pinch:
 
 ![The same score open in MuseScore, with the Jianzipu notation palette on the left and the popup's Repeat and phrase page under a pinch](docs/images/jiu-kuang-popup.png)
+
+The music is attributed to Ruan Ji (阮籍). The characters follow 《神奇秘谱》 (*Shenqi Mipu*, 1425), but the hui positions are given as in modern editions. The rhythm follows Yao Bingyan's (姚丙炎) version. The title font is 崇羲篆體 (Chong Xi Small Seal) by Academia Sinica, CC BY-ND 3.0 TW.
+
+## Features
 
 - **A MuseScore palette.** Strings 一 to 七 are on the first row, with common techniques and signs following. 77 ready-made string and technique characters are also present, under **More**.
 - **A popup similar to the one for dynamics.** Opens under the selected character and offers technique, left-hand finger, hui position, tone, slide and string, for both strings of a pinch, and signs for repeats and phrases.

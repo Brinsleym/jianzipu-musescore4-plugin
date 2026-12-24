@@ -20,7 +20,7 @@ Jianzipu Notation，在 MuseScore Studio 里写古琴减字谱
 
 面板最上面是一到七弦，接着是常用技法和符号。点 **More**（更多），还有 77 个弦和技法已经配好的字。面板、弹窗和谱面上显示的都是写好的减字，不用输入代码，也看不到代码。
 
-字体是专门为这个插件做的，参照了专业排印的琴谱。部件怎么组合都不会重叠，再挤的撮也一样。同一行的减字排在一条线上，位置不够时小节会自动加宽。
+字体是专门为这个插件做的，部件怎么组合都不会重叠，再挤的撮也一样。同一行的减字排在一条线上，位置不够时小节会自动加宽。
 
 弹窗用的是 MuseScore 自己的控件、配色、提示和键盘操作，撤销也照常能用。以前用 [Guqin JianZiPu Editor](https://github.com/franklenglw/Guqin) 写的谱子还能用，里面的字也可以改。
 
@@ -42,7 +42,7 @@ Jianzipu Notation，在 MuseScore Studio 里写古琴减字谱
 
 ## 安装
 
-需要 Windows 和 [MuseScore Studio](https://musescore.org) 4.7，不需要管理员权限。
+需要 Windows，[MuseScore Studio](https://musescore.org) 最低 4.7，不需要管理员权限。
 
 1. 下载[最新版本](https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/latest)的 zip 并解压。
 2. 关掉 MuseScore，双击 **`Install.cmd`**。
