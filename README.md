@@ -4,7 +4,7 @@
 
 # Jianzipu Notation for MuseScore 4
 
-A MuseScore Studio plugin for writing guqin tablature (古琴减字谱)
+**Write guqin tablature / Jianzipu (古琴减字谱) in MuseScore Studio.**
 
 [![CI](https://github.com/Brinsleym/jianzipu-musescore4-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/Brinsleym/jianzipu-musescore4-plugin/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Brinsleym/jianzipu-musescore4-plugin?sort=semver&color=2f8a45)](https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/latest)
@@ -38,11 +38,17 @@ The same score while it's being edited, with the popup open under a pinch:
 
 ![The same score open in MuseScore, with the Jianzipu notation palette on the left and the popup's Repeat and phrase page under a pinch](docs/images/jiu-kuang-popup.png)
 
-The music is attributed to Ruan Ji (阮籍). The characters follow 《神奇秘谱》 (*Shenqi Mipu*, 1425), but the hui positions are given as in modern editions. The rhythm follows Yao Bingyan's (姚丙炎) version. The title font is 崇羲篆體 (Chong Xi Small Seal) by Academia Sinica, CC BY-ND 3.0 TW.
+- **A MuseScore palette.** Strings 一 to 七 are on the first row, with common techniques and signs following. 77 ready-made string and technique characters are also present, under **More**.
+- **A popup similar to the one for dynamics.** Opens under the selected character and offers technique, left-hand finger, hui position, tone, slide and string, for both strings of a pinch, and signs for repeats and phrases.
+- **Characters like in print.** The font is custom made for this plugin. No character overlaps or messy typesetting.
+- **Tidy lines.** All characters of a system stand on one line, and bars widen when more room is needed.
+- **What you see is what you get.** The palette, the popup and the page all show the finished characters. You never type or read codes.
+- **At home in MuseScore.** It uses MuseScore's own controls, colours, tooltips and keyboard navigation, and undo works as usual.
+- **Keeps older scores working.** Characters made with the [Guqin JianZiPu Editor](https://github.com/franklenglw/Guqin) can be edited too.
 
 ## Install
 
-You need Windows and [MuseScore Studio](https://musescore.org) 4.7. The installer doesn't ask for administrator rights.
+You need Windows and a minimum of MuseScore Studio 4.7. No administrator rights are needed.
 
 1. Download the zip from the [latest release](https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/latest) and extract it.
 2. Close MuseScore and double-click **`Install.cmd`**.
