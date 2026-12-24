@@ -131,4 +131,4 @@
 |:---:|---|---|
 | <img src="images/characters/marks-start.svg" width="48" height="48" alt="「"> | 「 | 反复从这里开始 |
 | <img src="images/characters/marks-stop.svg" width="48" height="48" alt="。"> | 。 | 一句到这里结束 |
-| <img src="images/characters/marks-end.svg" width="48" height="48" alt="从「再作"> | 从「再作 | 回到 「 再弹一遍 |
+| <img src="images/characters/marks-end.svg" width="48" height="48" alt="从「再作"> | 从「再作 | 回到“「”再弹一遍 |
