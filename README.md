@@ -8,11 +8,9 @@
 
 [![CI](https://github.com/Brinsleym/jianzipu-musescore4-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/Brinsleym/jianzipu-musescore4-plugin/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Brinsleym/jianzipu-musescore4-plugin?sort=semver&color=2f8a45)](https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/latest)
-[![MuseScore Studio 4.7](https://img.shields.io/badge/MuseScore%20Studio-4.7-1a6fd4)](https://musescore.org)
-[![Windows](https://img.shields.io/badge/installer-Windows-555)](docs/installation.md)
 [![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
 
-[Install](#install) · [Use](#use) · [Character reference](docs/characters.md) · [How it works](docs/how-it-works.md) · [Contribute](CONTRIBUTING.md)
+[中文](README.zh-CN.md) · [Install](#install) · [Use](#use) · [Character reference](docs/characters.md) · [How it works](docs/how-it-works.md) · [Contribute](CONTRIBUTING.md)
 
 </div>
 
@@ -20,21 +18,19 @@
 
 ## Demo
 
-*Jiu Kuang* (酒狂, "Wine Mad"), written with this plugin.
+These pictures are from *Jiu Kuang* (酒狂, "Wine Mad"), written with the plugin. The first eight bars, exported from MuseScore:
 
-![The opening of Jiu Kuang: the title in seal script, then two systems of staff notation with a jianzipu character under every note](docs/images/jiu-kuang.png)
+![The opening of Jiu Kuang with its title in seal script and two systems of staff notation, with a jianzipu character under every note](docs/images/jiu-kuang.png)
 
-*The first eight bars, exported from MuseScore.*
+Bars 19 and 20 are played twice. The passage starts at the 「, the phrase ends at the 。, and 从「再作 means repeat from the 「.
 
-![Bars 19 and 20 up close: a corner sign before the first character, a small circle and a stacked repeat sign after the last one, a pinch](docs/images/jiu-kuang-signs.png)
+![Bars 19 and 20 up close, with a corner sign before the first character and a small circle and a stacked repeat sign after the last one, which is a pinch](docs/images/jiu-kuang-signs.png)
 
-*A repeated passage: 「 where it begins, 。 where the phrase ends, and 从「再作 to repeat from 「.*
+The same score while it's being edited, with the popup open under a pinch:
 
 ![The same score open in MuseScore, with the Jianzipu notation palette on the left and the popup's Repeat and phrase page under a pinch](docs/images/jiu-kuang-popup.png)
 
-*The same score in MuseScore, with the popup open under a pinch.*
-
-Music attributed to Ruan Ji (阮籍). Characters after 《神奇秘谱》 (*Shenqi Mipu*, 1425), with hui positions as in modern editions. Rhythm after Yao Bingyan's (姚丙炎) version. Title font: 崇羲篆體 (Chong Xi Small Seal) by Academia Sinica, CC BY-ND 3.0 TW.
+The music is attributed to Ruan Ji (阮籍). The characters follow 《神奇秘谱》 (*Shenqi Mipu*, 1425), but the hui positions are given as in modern editions. The rhythm follows Yao Bingyan's (姚丙炎) version. The title font is 崇羲篆體 (Chong Xi Small Seal) by Academia Sinica, CC BY-ND 3.0 TW.
 
 ## Features
 
@@ -51,71 +47,57 @@ Music attributed to Ruan Ji (阮籍). Characters after 《神奇秘谱》 (*Shen
 You need Windows and a minimum of MuseScore Studio 4.7. No administrator rights are needed.
 
 1. Download the zip from the [latest release](https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/latest) and extract it.
-2. Close MuseScore, then double-click **`Install.cmd`**.
-3. Open a score in MuseScore. In the **Palettes** panel, right-click the name of the top palette, choose **Load palette…**, and open `Documents\MuseScore4\Plugins\Guqin\Jianzipu notation.mpal`.
+2. Close MuseScore and double-click **`Install.cmd`**.
+3. Open a score. In the **Palettes** panel, right-click the name of the top palette, choose **Load palette…** and open `Documents\MuseScore4\Plugins\Guqin\Jianzipu notation.mpal`.
 
-The [installation guide](docs/installation.md) covers updating, removing, troubleshooting, and manual steps for macOS and Linux.
+I've only tested it with MuseScore Studio 4.7.8 on Windows 10. Other 4.7 versions and Windows 11 should work. MuseScore Studio 4.6 and earlier aren't supported, and neither is MuseScore 3.
+
+On macOS and Linux you have to copy the files by hand. The steps are in the [installation guide](docs/installation.md), but nobody has tested them yet, so please [report](https://github.com/Brinsleym/jianzipu-musescore4-plugin/issues/new/choose) how it goes if you try. The same guide explains how to update or remove the plugin and what to do when something doesn't work.
 
 ## Use
 
 ![Dragging string 6 onto a note, then choosing gou, the left thumb and hui 9 in the popup](docs/images/demo.gif)
 
-1. **Drag** a character from the palette onto a note. You can also select a note and click the character.
-2. **Choose** the rest in the popup. The arrows `‹` `›` move between its pages, and green marks what is already chosen. Click a green choice again to remove it.
-3. **Change** it later by selecting the character: the popup comes back.
+1. Drag a character from the palette onto a note. Selecting the note and clicking the character does the same.
+2. Choose the rest in the popup. `‹` and `›` turn its pages. Anything the character already has is green, and clicking it again takes it off.
+3. To change a character later, select it and the popup opens again.
 
-Try it with the [demo score](examples/jianzipu-demo.mscz), or read the [user guide](docs/usage.md).
+There's a [demo score](examples/jianzipu-demo.mscz) to try this on. Pinches, slides and keyboard use are explained in the [user guide](docs/usage.md).
 
 ### Reading a character
 
-One character tells the player which string to pluck, how, and where the left hand stops it.
+Each character tells the player which string to pluck and how, and where the left hand stops it.
 
 <img src="docs/images/anatomy.svg" width="640" alt="The parts of one character: da is the left thumb, qi and liu are hui 7 and 6 tenths, gou is the middle finger pulling inward, san is string 3">
 
-The [character reference](docs/characters.md) shows every character with its name and meaning.
+The [character reference](docs/characters.md) lists every string, technique, position and sign with its name and meaning.
 
-## Documentation
+## Known limits
 
-| Page | What it covers |
-|---|---|
-| [Installation](docs/installation.md) | Installing, updating, removing, troubleshooting |
-| [User guide](docs/usage.md) | The palette, the popup, pinches, slides, keyboard |
-| [Character reference](docs/characters.md) | All strings, techniques, positions and signs |
-| [How it works](docs/how-it-works.md) | The parts, how characters are stored, MuseScore's quirks |
-| [Contributing](CONTRIBUTING.md) | Reporting problems, building, testing, releasing |
-| [Changelog](CHANGELOG.md) | What changed in each version |
+- Characters only go on notes. You can't put one on a rest.
+- 拂, 长锁, 急锁 and 蠲 aren't included yet.
+- 「, 。 and 从「再作 are only drawn. MuseScore won't play the repeat unless you add its own repeat barlines as well.
+- Changing the font size of a character with one of those signs moves it off centre. Take the signs off and put them back to centre it again.
+- In MuseScore 4.7.8 you can't drag anything out of the **More** panel, not even MuseScore's own items. Select a note and click the character there.
+- The row of text items at the top of **More** is MuseScore's. It appears in every custom palette.
+- I've only checked the popup with MuseScore's dark theme. It takes its colours from the theme, so the light one should work too.
 
-## Compatibility
+If you run into anything else, or a character is wrong or missing, please [open an issue](https://github.com/Brinsleym/jianzipu-musescore4-plugin/issues/new/choose). A photo or scan of the printed notation helps a lot.
 
-| | Status |
-|---|---|
-| MuseScore Studio 4.7.8 on Windows 10 | Tested |
-| Other 4.7 versions, Windows 11 | Should work, not tested |
-| macOS and Linux | Manual installation, not tested |
-| MuseScore Studio 4.6 and earlier, MuseScore 3 | Not supported |
+## Development
 
-**Known limits**
-
-- Characters go on notes, not on rests.
-- 拂, 长锁, 急锁 and 蠲 are not included yet.
-- The signs 「, 。 and 从「再作 are only drawn. For playback, add MuseScore's own repeat barlines.
-- If you change the font size of a character with such signs, take the signs off and put them back to centre it again.
-- Dragging out of the **More** panel does nothing in MuseScore 4.7.8, even for MuseScore's own items. Select a note and click the character there instead.
-- MuseScore shows a row of its own text items at the top of **More** for every custom palette.
-- The popup has been checked with MuseScore's dark theme only. It takes its colours from the theme, so the light one should work too.
-
-Found something else? [Open an issue](https://github.com/Brinsleym/jianzipu-musescore4-plugin/issues/new/choose).
+[How it works](docs/how-it-works.md) describes the parts of the plugin, how characters are stored in a score, and the MuseScore quirks it has to work around. Building, testing and releasing are covered in [CONTRIBUTING.md](CONTRIBUTING.md), and changes are listed in the [changelog](CHANGELOG.md).
 
 ## Credits
 
 - [Frank Leng](https://github.com/franklenglw/Guqin) made the original Guqin JianZiPu Editor for MuseScore 3 and the ShanZiJianZiPu font.
 - [Yijun Hu](https://github.com/Adrakaris/guqin-jianzipu-font) made the Noto Qin Jianzipu font and the spellings that this project still uses.
-- [TW-Kai](https://data.gov.tw/dataset/5961) (全字庫正楷體) by Taiwan's Ministry of Digital Affairs provides the brush strokes that the characters of this project's font, Jianzipu Kai, are drawn from.
-- [LXGW WenKai](https://github.com/lxgw/LxgwWenKai), based on [Klee](https://github.com/fontworks-fonts/Klee), provides that font's Latin letters. Its shapes were also used to work out where each part goes.
-- [MuseScore Studio](https://github.com/musescore/MuseScore) provides the palette and the controls used in the popup.
+- The brush strokes in Jianzipu Kai, this project's font, are from [TW-Kai](https://data.gov.tw/dataset/5961) (全字庫正楷體) by Taiwan's Ministry of Digital Affairs.
+- Its Latin letters are from [LXGW WenKai](https://github.com/lxgw/LxgwWenKai), which is based on [Klee](https://github.com/fontworks-fonts/Klee). LXGW WenKai's shapes were also used to work out where each part goes.
+- The palette and the popup's controls are part of [MuseScore Studio](https://github.com/musescore/MuseScore).
 
-This is an independent project. It is not affiliated with or endorsed by MuseScore.
+This is an independent project, not affiliated with or endorsed by MuseScore.
 
 ## License
 
-The code is licensed under the [GNU General Public License v3.0](LICENSE). The fonts are licensed separately under the [SIL Open Font License 1.1](plugin/Guqin/fonts/OFL.txt).
+The code is licensed under the [GNU General Public License v3.0](LICENSE) and the fonts under the [SIL Open Font License 1.1](plugin/Guqin/fonts/OFL.txt).
