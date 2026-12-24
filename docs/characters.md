@@ -118,4 +118,3 @@ Left-hand ornaments and other signs that stand between the notes.
 | <img src="images/characters/singles-li.svg" width="48" height="48" alt="历 li"> | 历 li | Brush quickly across neighbouring strings |
 | <img src="images/characters/singles-sr1.svg" width="48" height="48" alt="散如一 san ru yi"> | 散如一 san ru yi | Sound the open string together with the stopped one |
 | <img src="images/characters/singles-tc3s.svg" width="48" height="48" alt="掐撮三声 qia cuo san sheng"> | 掐撮三声 qia cuo san sheng | Pinch and left-hand pluck, three sounds |
-| <img src="images/characters/singles-fancuo.svg" width="48" height="48" alt="反撮 fan cuo"> | 反撮 fan cuo | Reversed pinch |

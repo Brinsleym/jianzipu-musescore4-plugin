@@ -77,8 +77,7 @@ var SINGLES = [
     { value: "fanz", name: "泛止 fan zhi", hint: "Harmonics end", box: [209, -197, 717, 440] },
     { value: "li", name: "历 li", hint: "Brush quickly across neighbouring strings", box: [39, -266, 735, 642] },
     { value: "sr1", name: "散如一 san ru yi", hint: "Sound the open string together with the stopped one", box: [208, -374, 695, 716] },
-    { value: "tc3s", name: "掐撮三声 qia cuo san sheng", hint: "Pinch and left-hand pluck, three sounds", box: [43, -309, 1364, 1188] },
-    { value: "|f", name: "反撮 fan cuo", hint: "Reversed pinch", box: [92, -271, 819, 1403] }
+    { value: "tc3s", name: "掐撮三声 qia cuo san sheng", hint: "Pinch and left-hand pluck, three sounds", box: [43, -309, 1364, 1188] }
 ]
 
 function find(list, value) {
@@ -109,7 +108,7 @@ function parsePart(text) {
         part.string = head[1] || ""
         part.stroke = head[2] || ""
     } else {
-        head = /^\\(tc3s|fanz|fan|sr1|yin|nao|zhu|dou|jin|tui|fu|tan|tuo|dai|qia|tao|li|\|f)(?=[\/^-]|$)/.exec(text)
+        head = /^\\(tc3s|fanz|fan|sr1|yin|nao|zhu|dou|jin|tui|fu|tan|tuo|dai|qia|tao|li)(?=[\/^-]|$)/.exec(text)
         if (!head)
             return null
         part.single = head[1] === "tao" ? "qia" : head[1]   // two spellings of one character
@@ -170,36 +169,49 @@ function writePart(part) {
     return s
 }
 
-// A mark is one character, or two joined by a pinch. Returns null for
-// anything the fonts cannot draw as jianzipu.
+function isEmpty(part) {
+    return !part.single && !part.string && !part.stroke
+}
+
+// A mark is one character, or two joined by a pinch: parts[0] is drawn on the left
+// and parts[1] on the right. Either may still be empty. Returns null for anything
+// the fonts cannot draw as jianzipu.
 function parse(text) {
-    // The first character of a mark may itself be \|f
-    var at = -1, pinch = ""
-    for (var i = 2; i < text.length - 1 && at < 0; i++) {
-        var two = text.substr(i, 2)
-        if (two === "||" || two === "|f") {
-            at = i
-            pinch = two
-        }
+    if (text === "\\|f")            // how the fonts spell 反撮 on its own
+        text = "|f"
+    var at = text.search(/\|[|f]/)
+    if (at < 0) {
+        var only = parsePart(text)
+        return only && { parts: [only], pinch: "" }
     }
-    var first = parsePart(at < 0 ? text : text.substring(0, at))
-    var second = at < 0 ? null : parsePart(text.substring(at + 2))
-    if (!first || (at >= 0 && !second))
-        return null
-    return { parts: second ? [first, second] : [first], pinch: pinch }
+    var halves = [text.substring(0, at), text.substring(at + 2)].map(function(half) {
+        return half ? parsePart(half) : emptyPart()
+    })
+    return halves[0] && halves[1] ? { parts: halves, pinch: text.substr(at, 2) } : null
 }
 
 function write(mark) {
-    return mark.parts.map(writePart).join(mark.pinch)
+    var text = mark.parts.map(function(part) { return isEmpty(part) ? "" : writePart(part) }).join(mark.pinch)
+    return text === "|f" ? "\\|f" : text
+}
+
+function isPinch(text) {
+    var mark = parse(text)
+    return mark !== null && mark.pinch !== ""
+}
+
+// The part that the popup changes: with a pinch, half 0 is the left string and 1 the right one
+function partOf(mark, half) {
+    return mark.parts[Math.min(half || 0, mark.parts.length - 1)]
 }
 
 // ---- Changing a character ---------------------------------------------------
 
 // Returns the new spelling after choosing `value` for `field`. Choosing what is
-// already chosen takes it away again. With a pinch, the second character changes.
-function choose(text, field, value) {
+// already chosen takes it away again.
+function choose(text, field, value, half) {
     var mark = parse(text)
-    var part = mark.parts[mark.parts.length - 1]
+    var part = partOf(mark, half)
 
     function toggle(key) {
         part[key] = part[key] === value ? "" : value
@@ -215,8 +227,8 @@ function choose(text, field, value) {
             part.stroke = value
         break
     case "single":
-        mark = { parts: [emptyPart()], pinch: "" }
-        mark.parts[0].single = value
+        mark.parts[mark.parts.indexOf(part)] = emptyPart()
+        partOf(mark, half).single = value
         break
     case "inner0":
     case "inner1":
@@ -256,7 +268,9 @@ function choose(text, field, value) {
         break
     case "pinch":
         if (mark.pinch === value) {
-            mark = { parts: [mark.parts[0]], pinch: "" }
+            var left = mark.parts.filter(function(p) { return !isEmpty(p) })
+            if (left.length)
+                mark = { parts: [left[0]], pinch: "" }
         } else {
             if (!mark.pinch) {
                 var other = emptyPart()
@@ -271,10 +285,28 @@ function choose(text, field, value) {
     return write(mark)
 }
 
+// Which half and page the popup goes to when a choice turned `before` into `after`
+function next(before, after, half, page) {
+    var had = parse(before).parts, parts = parse(after).parts
+    if (parts.length > had.length)          // the right string was filled in for the user: offer to change it
+        return { half: 1, page: 0 }
+    if (parts.length < had.length)
+        return { half: 0, page: pageNamed(after, 0, "Combined") }
+    if (parts.length === 2 && isEmpty(had[half]) && isEmpty(parts[1 - half]))
+        return { half: 1 - half, page: 0 }
+    return { half: half, page: Math.min(page, pages(after, half).length - 1) }
+}
+
 // ---- What the popup shows ---------------------------------------------------
 
-function item(field, value, current, glyph, box, name, hint) {
-    return { field: field, value: value, checked: current === value, glyph: glyph, box: box, name: name, hint: hint || "" }
+// Numerals can be a string, a hui or a tenth. `unit` tells them apart: 七 is string 7, 七徽 hui 7
+function item(field, value, current, glyph, box, name, hint, unit) {
+    return { field: field, value: value, checked: current === value, glyph: glyph, box: box, name: name, hint: hint || "", unit: unit || "" }
+}
+
+// One kind of choice, in one row or two
+function page(title, items, columns) {
+    return { title: title, items: items, columns: columns || items.length }
 }
 
 function items(field, list, current, spell) {
@@ -283,107 +315,124 @@ function items(field, list, current, spell) {
     })
 }
 
-function numbers(field, from, to, current, prefix, box, name) {
+function numbers(field, to, current, prefix, box, name, unit) {
     var list = []
-    for (var i = from; i <= to; i++)
-        list.push(item(field, String(i), current, prefix + i, box, name(NUMERALS[i], i)))
+    for (var i = 1; i <= to; i++)
+        list.push(item(field, String(i), current, prefix + i, box, name(NUMERALS[i], i), "", unit))
     return list
 }
 
-function stringPage(field, current, prefix, box, label) {
-    return numbers(field, 1, 7, current, prefix, box, function(c, i) { return c + " · " + label + " " + i })
+function stringPage(title, field, current, prefix, box) {
+    return page(title, numbers(field, 7, current, prefix, box, function(c, i) { return c + " · " + title + " " + i }))
 }
 
-// Two pages of hui. Once one is chosen, its tenths follow right after its page.
-function huiPages(field, hui, tenth, spelling, name) {
-    var pages = [
-        numbers(field, 1, 7, hui, spelling.hui, spelling.huiBox, function(c, i) { return c + "徽 · " + name + " " + i }),
-        numbers(field, 8, 13, hui, spelling.hui, spelling.huiBox, function(c, i) { return c + "徽 · " + name + " " + i })
-            .concat([spelling.outside])
-    ]
-    if (Number(hui)) {
-        var tenthName = function(c, i) { return c + "分 · " + i + "/10 past the hui" }
-        pages.splice(Number(hui) <= 7 ? 1 : 2, 0,
-            numbers(spelling.tenthField, 1, 5, tenth, spelling.tenth, spelling.tenthBox, tenthName),
-            numbers(spelling.tenthField, 6, 9, tenth, spelling.tenth, spelling.tenthBox, tenthName).concat([spelling.half]))
-    }
+// All hui on one page. Once one is chosen, its tenths follow
+function huiPages(field, hui, tenth, spelling) {
+    var pages = [page(spelling.title, numbers(field, 13, hui, spelling.hui, spelling.huiBox, function(c, i) {
+        return c + "徽 · " + spelling.name + " " + i
+    }, "徽").concat([spelling.outside]), 7)]
+    if (Number(hui))
+        pages.push(page(spelling.tenthTitle, numbers(spelling.tenthField, 9, tenth, spelling.tenth, spelling.tenthBox, function(c, i) {
+            return c + "分 · " + i + "/10 past the hui"
+        }, "分").concat([spelling.half]), 5))
     return pages
 }
 
 function positionPages(part) {
     return huiPages("hui", part.hui, part.tenth, {
-        hui: "^", huiBox: [-397, 717, -148, 865],
+        title: "Hui", name: "Hui", hui: "^", huiBox: [-397, 717, -148, 865],
         outside: item("hui", "wai", part.hui, "/wai", [-349, 560, -191, 797], "外 wai", "Beyond hui 13"),
-        tenthField: "tenth", tenth: "/", tenthBox: [-397, 556, -148, 714],
+        tenthTitle: "Tenths past the hui", tenthField: "tenth", tenth: "/", tenthBox: [-397, 556, -148, 714],
         half: item("tenth", "b", part.tenth, "/b", [-384, 556, -149, 708], "半 ban", "Halfway to the next hui")
-    }, "Hui")
+    })
 }
 
 function slidePages(part) {
     if (!part.slide)
         return []
     return huiPages("slideHui", part.slideHui, part.slideTenth, {
-        hui: "-z", huiBox: [-690, 0, -210, 400],
+        title: "Slide to hui", name: "Slide to hui", hui: "-z", huiBox: [-690, 0, -210, 400],
         outside: item("slideHui", "w", part.slideHui, "-w", [-496, -139, -227, 404], "外 wai", "Slide beyond hui 13"),
-        tenthField: "slideTenth", tenth: "-", tenthBox: [-690, -290, -210, 90],
+        tenthTitle: "Slide to tenths past the hui", tenthField: "slideTenth", tenth: "-", tenthBox: [-690, -290, -210, 90],
         half: item("slideTenth", "b", part.slideTenth, "-b", [-677, -290, -214, 98], "半 ban", "Halfway to the next hui")
-    }, "Slide to hui")
+    })
 }
 
 function handPage(part) {
     var spell = function(v) { return "/" + v }
-    return items("place", [OPEN], part.place, spell)
+    return page("Left hand", items("place", [OPEN], part.place, spell)
         .concat(items("finger", FINGERS, part.finger, spell))
-        .concat(items("place", [STAY], part.place, spell))
+        .concat(items("place", [STAY], part.place, spell)))
 }
 
-function singlePages(part) {
-    var all = items("single", SINGLES, part.single, function(v) { return "\\" + v })
-    return [all.slice(0, 7), all.slice(7, 13), all.slice(13)]
+function signPage(part) {
+    return page("Signs", items("single", SINGLES, part.single, function(v) { return "\\" + v }), 8)
 }
 
 // Pages of buttons for the character `text`, most useful first
-function pages(text) {
+function pages(text, half) {
     var mark = parse(text)
     if (!mark)
         return []
-    var part = mark.parts[mark.parts.length - 1]
-    var figure = [140, -120, 772, 494]
+    var part = partOf(mark, half)
+    var middle = [-695, -8, -207, 389]
 
     if (part.single === "li") {
-        return [stringPage("inner0", part.inner[0], "-z", [-695, -8, -207, 389], "First string"),
-                stringPage("inner1", part.inner[1], "-", [-695, -300, -210, 99], "Last string"),
-                handPage(part)].concat(positionPages(part), singlePages(part))
+        return [stringPage("First string", "inner0", part.inner[0], "-z", middle),
+                stringPage("Last string", "inner1", part.inner[1], "-", [-695, -300, -210, 99]),
+                handPage(part)].concat(positionPages(part), [signPage(part)])
     }
     if (part.single === "sr1")
-        return [stringPage("inner0", part.inner[0], "-z", [-695, -8, -207, 389], "String")].concat(singlePages(part))
+        return [stringPage("String", "inner0", part.inner[0], "-z", middle), signPage(part)]
     if (part.single)
-        return singlePages(part)
+        return [signPage(part)]
 
-    var strings = stringPage("string", part.string, "\\", figure, "String")
-    var strokes = items("stroke", STROKES, part.stroke, function(v) { return "\\" + part.string + v })
+    var strings = stringPage("String", "string", part.string, "\\", [140, -120, 772, 494])
+    var pinches = items("pinch", PINCHES, mark.pinch, function(v) { return v })
+    if (isEmpty(part))          // half of a pinch that has no string yet
+        return [strings, page("Pinch", pinches)]
+
+    var spell = function(v) { return "\\" + part.string + v }
+    var strokes = page("Right hand", items("stroke", STROKES, part.stroke, spell))
     var hand = [handPage(part)].concat(positionPages(part),
-        [items("tone", TONES, part.tone, function(v) { return "/" + v })
-            .concat(items("slide", SLIDES, part.slide, function(v) { return "-" + v }))],
+        [page("Tone and slide", items("tone", TONES, part.tone, function(v) { return "/" + v })
+            .concat(items("slide", SLIDES, part.slide, function(v) { return "-" + v })))],
         slidePages(part))
     if (!part.string)
         return [strings, strokes].concat(hand)
 
-    var doubles = items("stroke", DOUBLE_STROKES, part.stroke, function(v) { return "\\" + part.string + v })
-    var pinches = items("pinch", PINCHES, mark.pinch, function(v) { return v })
-    if (mark.pinch)     // the second string was filled in for the user: offer to change it first
-        return [strings, strokes, doubles.concat(pinches)].concat(hand)
-    return [strokes, doubles.concat(pinches)].concat(hand, [strings])
+    var combined = page("Combined", items("stroke", DOUBLE_STROKES, part.stroke, spell).concat(pinches))
+    if (mark.pinch)
+        return [strings, strokes, combined].concat(hand)
+    return [strokes, combined].concat(hand, [strings])
+}
+
+// The page with this title, or the first one
+function pageNamed(text, half, title) {
+    var titles = pages(text, half).map(function(p) { return p.title })
+    return Math.max(0, titles.indexOf(title))
 }
 
 // The page to open on: the first kind of choice, where its current value is
-function firstPage(text) {
-    var list = pages(text)
+function firstPage(text, half) {
+    var list = pages(text, half)
     for (var i = 0; i < list.length; i++)
-        for (var j = 0; j < list[i].length; j++)
-            if (list[i][j].checked && list[i][j].field === list[0][0].field)
+        for (var j = 0; j < list[i].items.length; j++)
+            if (list[i].items[j].checked && list[i].items[j].field === list[0].items[0].field)
                 return i
     return 0
+}
+
+// ---- Lyrics lines -----------------------------------------------------------
+
+// The lyrics line for a character that was just added. `here` holds the lines its note
+// already uses, `words` those with sung words, `marks` those with other jianzipu.
+function lineFor(here, words, marks) {
+    var first = marks.length ? Math.min.apply(null, marks) : words.length ? Math.max.apply(null, words) + 1 : 0
+    var line = first
+    while (here.indexOf(line) >= 0 || (line !== first && words.indexOf(line) >= 0))
+        line++
+    return line
 }
 
 // ---- What the palette holds -------------------------------------------------
@@ -404,7 +453,9 @@ function paletteCells() {
     for (var i = 1; i <= 7; i++)
         add(common, "\\" + i, NUMERALS[i] + ": String " + i)
     STROKES.forEach(function(s) { add(common, "\\" + s.value, s.name + ": " + s.hint) })
-    addSingles(["li", "|f", "tc3s", "sr1", "fan", "fanz"])
+    addSingles(["li"])
+    PINCHES.forEach(function(p) { add(common, write({ parts: [emptyPart(), emptyPart()], pinch: p.value }), p.name + ": " + p.hint) })
+    addSingles(["tc3s", "sr1", "fan", "fanz"])
     addSingles(["yin", "nao", "zhu", "dou", "jin", "tui", "fu", "tan", "tuo", "dai", "qia"])
 
     STROKES.concat(DOUBLE_STROKES).forEach(function(s) {

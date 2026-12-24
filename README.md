@@ -21,7 +21,8 @@
 ## Features
 
 - **A real MuseScore palette.** Strings 一 to 七 come first, then the common techniques and signs. 77 ready-made string and technique characters wait under **More**.
-- **A popup like the one for dynamics.** It opens under the selected character and offers technique, left-hand finger, hui position, tone, slide and string.
+- **A popup like the one for dynamics.** It opens under the selected character and offers technique, left-hand finger, hui position, tone, slide and string, for both strings of a pinch.
+- **Tidy lines.** All characters of a system stand on one line, and bars widen when they need more room.
 - **What you see is what you get.** The palette, the popup and the page all show the finished characters. You never type or read codes.
 - **At home in MuseScore.** It uses MuseScore's own controls, colours, tooltips and keyboard navigation, and undo works as usual.
 - **Keeps older scores working.** Characters made with the [Guqin JianZiPu Editor](https://github.com/franklenglw/Guqin) can be edited too.
@@ -76,6 +77,7 @@ The [character reference](docs/characters.md) shows every character with its nam
 
 **Known limits**
 
+- Characters go on notes, not on rests.
 - Dragging out of the **More** panel does nothing in MuseScore 4.7.8, even for MuseScore's own items. Select a note and click the character there instead.
 - MuseScore shows a row of its own text items at the top of **More** for every custom palette.
 - The popup has been checked with MuseScore's dark theme only. It takes its colours from the theme, so the light one should work too.

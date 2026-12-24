@@ -5,20 +5,23 @@ import Muse.Ui
 import Muse.UiComponents
 import "jianzipu.js" as Jianzipu
 
-// Same look and behaviour as the dynamics popup: pages of characters between two arrows
+// Same look and behaviour as the dynamics popup: pages of characters between two arrows.
+// A title says what the page is for, and a pinch has a button for each of its strings
 StyledPopupView {
     id: root
 
     property string code: ""            // the character being edited
     property string face: ""            // the font it is drawn in
+    property int half: 0                // the string of a pinch being edited: 0 is left, 1 is right
     property bool placeAbove: false
     property NavigationSection scoreNavigationSection: null
     property int scoreNavigationOrder: 0
 
     readonly property bool containsMouse: hoverHandler.hovered
 
-    property var pages: Jianzipu.pages(code)
+    property var pages: Jianzipu.pages(code, half)
     property int currentPage: 0
+    readonly property var page: pages[Math.min(currentPage, pages.length - 1)]
 
     signal chosen(string field, string value)
 
@@ -27,14 +30,19 @@ StyledPopupView {
         Qt.callLater(focusButton, buttonIndex)
     }
 
+    // Stays with the same kind of choice
+    function goToHalf(index) {
+        var title = page.title
+        half = index
+        currentPage = Jianzipu.pageNamed(code, half, title)
+    }
+
     function focusButton(index) {
         var button = buttons.itemAt(index < 0 ? buttons.count - 1 : index)
         if (button) {
             button.navigation.requestActive()
         }
     }
-
-    onPagesChanged: currentPage = Math.max(0, Math.min(currentPage, pages.length - 1))
 
     margins: 4
     contentWidth: content.width
@@ -51,118 +59,187 @@ StyledPopupView {
         parent: root.contentItem
     }
 
-    RowLayout {
+    component PopupPanel: NavigationPanel {
+        direction: NavigationPanel.Horizontal
+        section: root.scoreNavigationSection
+        onNavigationEvent: function(event) {
+            if (event.type === NavigationEvent.Escape) {
+                root.close()
+            }
+        }
+    }
+
+    component Arrow: FlatButton {
+        property int step: 1
+
+        implicitWidth: 16
+        Layout.fillHeight: true
+        visible: root.pages.length > 1
+        transparent: true
+
+        contentItem: StyledIconLabel {
+            iconCode: step < 0 ? IconCode.CHEVRON_LEFT : IconCode.CHEVRON_RIGHT
+            font.pixelSize: 16
+        }
+
+        onClicked: root.goToPage(root.currentPage + step, step < 0 ? -1 : 0)
+    }
+
+    ColumnLayout {
         id: content
 
-        width: 292
-        height: 36
-        spacing: 1
+        width: 316
+        spacing: 2
 
-        NavigationPanel {
+        PopupPanel {
+            id: halfPanel
+            name: "JianzipuPopupStrings"
+            order: root.scoreNavigationOrder
+            enabled: halves.visible
+            accessible.name: "Strings of the pinch"
+        }
+
+        PopupPanel {
             id: navPanel
             name: "JianzipuPopup"
-            direction: NavigationPanel.Horizontal
-            section: root.scoreNavigationSection
-            order: root.scoreNavigationOrder
+            order: root.scoreNavigationOrder + 1
             accessible.name: "Jianzipu popup"
+        }
 
-            onNavigationEvent: function(event) {
-                if (event.type === NavigationEvent.Escape) {
-                    root.close()
+        RowLayout {
+            id: halves
+
+            visible: Jianzipu.isPinch(root.code)
+            spacing: 4
+
+            Repeater {
+                model: ["Left string", "Right string"]
+
+                delegate: FlatButton {
+                    required property string modelData
+                    required property int index
+
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1        // equal shares
+                    Layout.preferredHeight: 24
+
+                    text: modelData
+                    accentButton: root.half === index
+
+                    navigation.panel: halfPanel
+                    navigation.order: index
+
+                    onClicked: root.goToHalf(index)
                 }
             }
         }
 
-        FlatButton {
-            implicitWidth: 16
-            Layout.fillHeight: true
-            transparent: true
-
-            contentItem: StyledIconLabel {
-                iconCode: IconCode.CHEVRON_LEFT
-                font.pixelSize: 16
-            }
-
-            onClicked: root.goToPage(root.currentPage - 1, -1)
+        StyledTextLabel {
+            Layout.alignment: Qt.AlignHCenter
+            text: root.page.title
+            opacity: 0.8
         }
 
-        Item { Layout.fillWidth: true }
+        RowLayout {
+            spacing: 1
 
-        Repeater {
-            id: buttons
+            Arrow { step: -1 }
 
-            model: root.pages[root.currentPage]
+            Item { Layout.fillWidth: true }
 
-            delegate: FlatButton {
-                id: button
+            GridLayout {
+                columns: root.page.columns
+                rowSpacing: 0
+                columnSpacing: 1
 
-                required property var modelData
-                required property int index
+                Repeater {
+                    id: buttons
 
-                implicitWidth: 31
-                Layout.fillHeight: true
+                    model: root.page.items
 
-                transparent: !modelData.checked
-                accentButton: modelData.checked
+                    delegate: FlatButton {
+                        id: button
 
-                toolTipTitle: modelData.name
-                toolTipDescription: modelData.hint
+                        required property var modelData
+                        required property int index
 
-                navigation.panel: navPanel
-                navigation.order: index
-                navigation.onNavigationEvent: function(event) {
-                    var back = event.type === NavigationEvent.Up || event.type === NavigationEvent.Left
-                    var forward = event.type === NavigationEvent.Down || event.type === NavigationEvent.Right
-                    if (back && button.index === 0) {
-                        root.goToPage(root.currentPage - 1, -1)
-                        event.accepted = true
-                    } else if (forward && button.index === buttons.count - 1) {
-                        root.goToPage(root.currentPage + 1, 0)
-                        event.accepted = true
+                        // Hui and tenths have their number below, so they don't look like strings
+                        readonly property string caption: modelData.unit ? modelData.unit + " " + modelData.value : ""
+
+                        implicitWidth: root.page.items[0].unit ? 39 : 31
+                        implicitHeight: root.page.items[0].unit ? 44 : 36
+
+                        transparent: !modelData.checked
+                        accentButton: modelData.checked
+
+                        toolTipTitle: modelData.name
+                        toolTipDescription: modelData.hint
+
+                        navigation.panel: navPanel
+                        navigation.order: index
+                        navigation.onNavigationEvent: function(event) {
+                            var up = event.type === NavigationEvent.Up
+                            var down = event.type === NavigationEvent.Down
+                            var columns = root.page.columns
+                            if ((up || down) && buttons.count > columns) {      // two rows
+                                var other = button.index + (up ? -columns : columns)
+                                if (other >= 0 && other < buttons.count) {
+                                    root.focusButton(other)
+                                }
+                                event.accepted = true
+                            } else if ((up || event.type === NavigationEvent.Left) && button.index === 0) {
+                                root.goToPage(root.currentPage - 1, -1)
+                                event.accepted = true
+                            } else if ((down || event.type === NavigationEvent.Right) && button.index === buttons.count - 1) {
+                                root.goToPage(root.currentPage + 1, 0)
+                                event.accepted = true
+                            }
+                        }
+
+                        // The font draws small parts such as 大 far from where text starts,
+                        // so scale each glyph to the button and centre its ink. Those parts also
+                        // have no width, and Qt Quick skips text without any: the space adds some
+                        contentItem: Column {
+                            Item {
+                                id: glyph
+
+                                implicitWidth: button.caption ? 33 : 25
+                                implicitHeight: button.caption ? 20 : 26
+
+                                Text {
+                                    readonly property var box: button.modelData.box
+                                    readonly property real unit: font.pixelSize / 1024
+                                    readonly property int space: 260        // its width, in font units
+
+                                    text: " " + button.modelData.glyph
+                                    textFormat: Text.PlainText
+                                    renderType: Text.CurveRendering     // small parts are blurry otherwise
+                                    color: ui.theme.fontPrimaryColor
+                                    font.family: root.face
+                                    font.pixelSize: Math.min(button.caption ? 140 : 80, Math.floor(1024 * Math.min(glyph.width / (box[2] - box[0]),
+                                                                                             glyph.height / (box[3] - box[1]))))
+
+                                    x: glyph.width / 2 - ((box[0] + box[2]) / 2 + space) * unit
+                                    y: glyph.height / 2 - baselineOffset + (box[1] + box[3]) / 2 * unit
+                                }
+                            }
+
+                            StyledTextLabel {
+                                width: glyph.width
+                                visible: text !== ""
+                                text: button.caption
+                                font.pixelSize: 11
+                            }
+                        }
+
+                        onClicked: root.chosen(modelData.field, modelData.value)
                     }
                 }
-
-                // The font draws small parts such as 大 far from where text starts,
-                // so scale each glyph to the button and centre its ink. Those parts also
-                // have no width, and Qt Quick skips text without any: the space adds some
-                contentItem: Item {
-                    implicitWidth: 25
-                    implicitHeight: 26
-
-                    Text {
-                        readonly property var box: button.modelData.box
-                        readonly property real unit: font.pixelSize / 1024
-
-                        readonly property int space: 260        // its width, in font units
-
-                        text: " " + button.modelData.glyph
-                        textFormat: Text.PlainText
-                        color: ui.theme.fontPrimaryColor
-                        font.family: root.face
-                        font.pixelSize: Math.min(80, Math.floor(Math.min(25 / (box[2] - box[0]), 26 / (box[3] - box[1])) * 1024))
-
-                        x: parent.implicitWidth / 2 - ((box[0] + box[2]) / 2 + space) * unit
-                        y: parent.implicitHeight / 2 - baselineOffset + (box[1] + box[3]) / 2 * unit
-                    }
-                }
-
-                onClicked: root.chosen(modelData.field, modelData.value)
-            }
-        }
-
-        Item { Layout.fillWidth: true }
-
-        FlatButton {
-            implicitWidth: 16
-            Layout.fillHeight: true
-            transparent: true
-
-            contentItem: StyledIconLabel {
-                iconCode: IconCode.CHEVRON_RIGHT
-                font.pixelSize: 16
             }
 
-            onClicked: root.goToPage(root.currentPage + 1, 0)
+            Item { Layout.fillWidth: true }
+
+            Arrow { step: 1 }
         }
     }
 }

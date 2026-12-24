@@ -4,13 +4,13 @@ Three parts work together.
 
 | Part | Files | Job |
 |---|---|---|
-| Palette | [`Jianzipu notation.mpal`](../plugin/Guqin) | A normal MuseScore palette. Each cell is a staff text in the guqin font |
+| Palette | [`Jianzipu notation.mpal`](../plugin/Guqin) | A normal MuseScore palette. Each cell is a lyric in the guqin font |
 | Popup | [`Jianzipu-Notation.qml`](../plugin/Guqin/Jianzipu-Notation.qml), [`JianzipuPopup.qml`](../plugin/Guqin/JianzipuPopup.qml), [`jianzipu.js`](../plugin/Guqin/jianzipu.js) | A plugin without a window. It watches the selection and shows the popup |
 | Auto-start | [`extension/jianzipu-autostart`](../extension/jianzipu-autostart) | Starts the plugin when a score opens |
 
 ## How characters are stored
 
-A character in a score is a staff text. The guqin fonts replace a short spelling with one drawn character through ligatures, so MuseScore can edit, export and print it like any other text. Users never see the spelling, except in the status bar and in the text editor.
+A character in a score is a lyric. The guqin fonts replace a short spelling with one drawn character through ligatures, so MuseScore can edit, export and print it like any other text. Users never see the spelling, except in the status bar and in the text editor.
 
 | Spelling | Meaning |
 |---|---|
@@ -24,6 +24,17 @@ A character in a score is a staff text. The guqin fonts replace a short spelling
 | `\yin` | The sign 吟 |
 
 [`jianzipu.js`](../plugin/Guqin/jianzipu.js) reads and writes these spellings. It also decides which pages the popup shows and what the palette holds. It has no user interface, so the tests can run it in Node.js.
+
+## Why lyrics
+
+MuseScore places staff texts one by one, each below its own note, and ignores them when it spaces a bar. Lyrics share one line per system and make bars wider. That is what tablature needs, but it takes some care:
+
+- **Centring.** MuseScore takes everything before the first letter for a verse number, such as the `\3` of `\3g`, and shifts the lyric. The plugin turns off the score's `lyricsAlignVerseNumber` setting.
+- **Height.** MuseScore measures the letters of the spelling, not the drawn character. Pinches are taller, so the plugin sets `lyricsMinTopDistance` to at least 2.5.
+- **Verses.** Everything dropped on a note arrives in verse 1. The plugin moves a character to the next free verse if there are words or another character. It replaces the lyric for this, because changing the verse resets the font.
+- **Older scores.** Up to version 1.0, characters were staff texts. Selecting one turns all of them into lyrics, in one step that can be undone.
+
+The plugin does this once for each new character, when it is selected. It leaves a character alone afterwards, so undo and redo keep working.
 
 ## The popup
 
