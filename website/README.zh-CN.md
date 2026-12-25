@@ -37,7 +37,7 @@ python website/tools/assets.py
 
 版本号和下载链接取自插件本身。`src/text` 里的安装步骤和已知限制是手写的，发布新版本之前请对照一下 README。
 
-这个网站是 [brinsleymorrison.com](https://www.brinsleymorrison.com) 的一部分。每一页的顶上都有那边的菜单，页脚的布局和链接也跟那边一样。那边的菜单、社交账号或隐私政策的地址改了，这里的 `src/layout.mjs` 和 `src/text` 里的 `brinsley` 也要跟着改。
+这个网站是 [brinsleymorrison.com](https://www.brinsleymorrison.com) 的一部分。页眉有一个返回那边的小链接，页脚的布局和链接也跟那边一样。那边的菜单、社交账号或隐私政策的地址改了，这里的 `src/layout.mjs` 和 `src/text` 里的 `brinsley` 也要跟着改。
 
 ## 图片
 

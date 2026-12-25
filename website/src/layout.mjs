@@ -35,7 +35,7 @@ export function picture(context, name, widths, { alt, width, height, sizes = "10
 
 const icon = path => `<svg viewBox="0 0 512 512" aria-hidden="true"><path d="${path}"/></svg>`
 
-// The way back to brinsleymorrison.com and its menu, at the top and at the bottom of every page
+// The way back to brinsleymorrison.com and its menu, at the bottom of every page
 function menu(t, lang) {
     const { back, compositions, blog, about } = t.brinsley
     return [[back, brinsley(lang)], [compositions, brinsley(lang, "compositions/")], [blog, brinsley(lang, "blog/")], [about, brinsley(lang, "about/")]]
@@ -79,19 +79,18 @@ ${[["Alegreya Sans", "AlegreyaSans-400", 400], ["Alegreya Sans", "AlegreyaSans-5
 </head>
 <body class="${page.name}">
 <a class="skip" href="#main">${t.skip}</a>
-<header>
-<nav class="site" aria-label="${t.brinsley.menu}">
-${menu(t, lang).map(([text, href], i) => `<a href="${href}">${i ? "" : arrow}${text}</a>`).join("\n")}
-</nav>
-<div class="top">
-<a class="name" href="${home(lang)}"><img src="${stamp("img/logo.svg")}" width="36" height="36" alt="">Jianzipu Notation</a>
+<header class="top">
+<div class="brand">
+<a class="mark" href="${home(lang)}" tabindex="-1" aria-hidden="true"><img src="${stamp("img/logo.svg")}" width="36" height="36" alt=""></a>
+<a class="name" href="${home(lang)}">Jianzipu Notation</a>
+<a class="back" href="${brinsley(lang)}" aria-label="${t.brinsley.back}">${arrow}brinsleymorrison.com</a>
+</div>
 <nav aria-label="${t.menu}">
 <a href="${font(lang)}"${page.name === "font" ? " aria-current=\"page\"" : ""}>${t.nav.font}</a>
 <a href="${doc(lang, "usage")}">${t.nav.guide}</a>
 <a href="${REPO}">GitHub</a>
 <a href="${twin}" hreflang="${other === "zh" ? "zh-Hans" : "en"}" lang="${other === "zh" ? "zh-Hans" : "en"}">${t.nav.language}</a>
 </nav>
-</div>
 </header>
 <main id="main">
 ${body}

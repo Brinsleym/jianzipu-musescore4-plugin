@@ -37,7 +37,7 @@ After new Chinese text, the fonts need the new characters. `website/tools/fonts.
 
 The version number and the download link come from the plugin itself. The install steps and the known limits in `src/text` are written by hand, so compare them with the README before a release.
 
-The website belongs to [brinsleymorrison.com](https://www.brinsleymorrison.com). Every page has that website's menu at the top, and its footer has the same layout and links. If the menu, the social links or the privacy page change there, change them in `src/layout.mjs` and under `brinsley` in `src/text` as well.
+The website belongs to [brinsleymorrison.com](https://www.brinsleymorrison.com). The header has a small link back to it, and the footer has the same layout and links as the one there. If the menu, the social links or the privacy page change there, change them in `src/layout.mjs` and under `brinsley` in `src/text` as well.
 
 ## Pictures
 

@@ -68,14 +68,14 @@ h2 { font-size: clamp(2.1rem, 3.9vw, 3.75rem); line-height: 1 }
 .button.light:hover { background: #fff; color: var(--seal-dark) }
 
 /* ---- Top ---- */
-.site { display: flex; align-items: center; gap: 0 clamp(18px, 2.4vw, 36px); max-width: 1480px; margin-inline: auto; padding: 4px var(--side); box-shadow: 0 1px var(--rule), 50vw 1px var(--rule), -50vw 1px var(--rule); font-size: 1rem }
-.site a { display: inline-flex; align-items: center; gap: .55em; min-height: 40px; color: var(--muted); font-weight: 500; text-decoration: none; white-space: nowrap }
-.site a:first-child { margin-right: auto; color: var(--ink); font-weight: 700 }
-.site a:hover { color: var(--seal) }
-.site svg { width: 14px; fill: none; stroke: var(--seal); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; max-width: 1480px; margin-inline: auto; padding: 18px var(--side) }
 .top a { text-decoration: none }
-.top .name { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 700; white-space: nowrap }
+.brand { display: grid; grid-template-columns: auto auto; column-gap: 12px; align-items: center; line-height: 1.2; white-space: nowrap }
+.brand .mark { grid-row: 1 / 3 }
+.brand .name { align-self: end; padding-top: 4px; font-weight: 700 }
+.brand .back { display: inline-flex; align-items: center; gap: .4em; padding-block: 3px 6px; color: var(--muted); font-size: .9375rem }
+.brand .back:hover { color: var(--seal) }
+.brand .back svg { width: 11px; fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
 .top nav { display: flex; gap: clamp(14px, 2.4vw, 36px) }
 .top nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500 }
 .top nav a:hover, .top [aria-current] { text-decoration: underline; text-decoration-color: var(--seal); text-decoration-thickness: 2px; text-underline-offset: .35em }
@@ -365,7 +365,6 @@ pre code { overflow-wrap: normal }
 }
 
 @media (max-width: 620px) {
-    .site a + a { display: none }           /* they are at the bottom of the page */
     .bottom p { font-size: .9375rem }
     .top { flex-wrap: wrap; padding-top: 12px }
     .top nav { flex: 1 0 100%; justify-content: space-between; border-top: 1px solid var(--rule) }
