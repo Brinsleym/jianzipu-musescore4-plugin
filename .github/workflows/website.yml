@@ -1,0 +1,67 @@
+name: Website
+
+# Cloudflare can't read this repository by itself, because it uses SHA-256 for its commits:
+# https://developers.cloudflare.com/pages/platform/known-issues/#git-configuration
+# So the website is built here and uploaded.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - "plugin/Guqin/*.js"
+      - "plugin/Guqin/Jianzipu-Notation.qml"
+      - "tools/zh-CN.json"
+      - ".github/workflows/website.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website
+
+jobs:
+  publish:
+    name: Publish on Cloudflare Pages
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://jianzipu.brinsleymorrison.com
+      PROJECT: jianzipu-notation
+      WRANGLER: wrangler@4.177.0
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Build and test
+        run: |
+          node website/build.mjs
+          node tests/test-website.mjs
+      - name: Find the Cloudflare account and project
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          api=https://api.cloudflare.com/client/v4
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::The repository has no secret CLOUDFLARE_API_TOKEN, see website/README.md"
+            exit 1
+          fi
+          accounts=$(curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api/accounts")
+          if [ "$(jq '.result | length' <<< "$accounts")" != 1 ]; then
+            echo "::error::The token must be valid and belong to exactly one account, see website/README.md"
+            jq -c '.errors' <<< "$accounts"
+            exit 1
+          fi
+          account=$(jq -r '.result[0].id' <<< "$accounts")
+          echo "::add-mask::$account"
+          echo "CLOUDFLARE_ACCOUNT_ID=$account" >> "$GITHUB_ENV"
+          found=$(curl -sS -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api/accounts/$account/pages/projects/$PROJECT")
+          if [ "$found" = 404 ]; then
+            CLOUDFLARE_ACCOUNT_ID=$account npx --yes "$WRANGLER" pages project create "$PROJECT" --production-branch main --compatibility-date 2026-12-01
+          fi
+      - name: Upload
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes "$WRANGLER" pages deploy website/dist --project-name "$PROJECT" --branch main
