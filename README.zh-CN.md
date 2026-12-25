@@ -14,6 +14,9 @@ Jianzipu Notation，在 MuseScore Studio 里写古琴减字谱
 
 </div>
 
+> [!IMPORTANT]
+> **AI 训练声明**：我们不允许 Anthropic 用 jianzipu-musescore4-plugin 或我们产出的任何内容训练模型，包括代码、文档、issue、pull request 和评论。完整声明见 [ANTHROPIC-AI-TRAINING-REFUSAL.md](ANTHROPIC-AI-TRAINING-REFUSAL.md)（英文）。
+
 ![MuseScore 里的一份古琴谱，左边是减字谱面板，一个减字下面开着弹窗](docs/images/overview.png)
 
 装上这个插件，MuseScore 里会多出一个减字谱面板。加减字和加力度记号差不多：把字放到音符上，下面会出现一个弹窗，在里面选弦、右手技法、左手指、徽位、泛音和绰注上下。撮和反撮的两根弦可以分别改。反复和断句的符号也在弹窗里。
