@@ -106,7 +106,7 @@ ${t.credits(context)}
 ${SOCIAL.map(([name, href, path]) => `<li><a href="${href}" aria-label="${name}">${icon(path)}</a></li>`).join("\n")}
 </ul>
 <nav aria-label="${t.brinsley.menu}">
-${menu(t, lang).map(([text, href]) => `<a href="${href}">${text}</a>`).join("\n")}
+${menu(t, lang).map(([text, href], i) => i ? `<a href="${href}">${text}</a>` : `<a class="back" href="${href}">${arrow}${text}</a>`).join("\n")}
 </nav>
 <p>Copyright © ${new Date().getUTCFullYear()} Brinsley Morrison | <a href="${brinsley(lang, "privacypolicy/")}">${t.brinsley.privacy}</a></p>
 </footer>
