@@ -42,7 +42,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     if (folder / "player.png").exists():
         # The strip with the hand and the incense burner, without the mark in the corner below it
-        save(Image.open(folder / "player.png").convert("RGB").crop((0, 230, 1920, 1190)), "player", (1920, 1280, 800), quality=84)
+        save(Image.open(folder / "player.png").convert("RGB").crop((0, 278, 1920, 1190)), "player", (1920, 1280, 800), quality=84)
     if (folder / "book.png").exists():
         save(Image.open(folder / "book.png").convert("RGB"), "book", (2400, 1600, 960), quality=84)
     images = ROOT / "docs/images"

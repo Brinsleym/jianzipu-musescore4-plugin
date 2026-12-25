@@ -56,7 +56,7 @@ ${h.parts.list.map(([letters, term, text]) => `<li>${part(tiao.strokes, letters)
 </section>
 
 <section class="piece">
-${picture(context, "player", [1280, 800, 1920], { alt: h.piece.player, width: 1920, height: 960, className: "player" })}
+${picture(context, "player", [1280, 800, 1920], { alt: h.piece.player, width: 1920, height: 912, className: "player" })}
 <div class="wrap intro">
 <h2>${h.piece.heading}</h2>
 <div class="prose">${h.piece.text}</div>
