@@ -11,7 +11,7 @@ MuseScore {
 
     title: "Jianzipu Notation"
     description: "Popup for building guqin jianzipu characters (古琴减字谱). Use it with the “Jianzipu notation” palette."
-    version: "1.2.0"
+    version: "1.3.0"
     categoryCode: "composing-arranging-tools"
 
     property Item view: null            // the score view

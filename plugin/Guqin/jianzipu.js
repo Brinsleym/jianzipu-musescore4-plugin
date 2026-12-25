@@ -25,6 +25,14 @@ var STROKES = [
     { value: "z", name: "摘 zhai", hint: "Ring finger, outward" }
 ]
 
+// Several sounds in one character. `alone`: no 绰 or 注, and not in a pinch
+var SERIES = [
+    { value: "f", name: "拂 fu", hint: "Index finger, inward across several strings in a row" },
+    { value: "j", name: "蠲 juan", hint: "抹 then 勾, quickly on the same string" },
+    { value: "csuo", name: "长锁 chang suo", hint: "A long chain of sounds on one string, often seven", alone: true },
+    { value: "jsuo", name: "急锁 ji suo", hint: "锁 played fast, three sounds on one string", alone: true }
+]
+
 // The font only has these together with a string number
 var DOUBLE_STROKES = [
     { value: "mt", name: "抹挑 mo tiao", hint: "Index finger, inward then outward" },
@@ -76,7 +84,8 @@ var SINGLES = [
     { value: "fanz", name: "泛止 fan zhi", hint: "Harmonics end" },
     { value: "li", name: "历 li", hint: "Brush quickly across neighbouring strings" },
     { value: "sr1", name: "散如一 san ru yi", hint: "Sound the open string together with the stopped one" },
-    { value: "tc3s", name: "掐撮三声 qia cuo san sheng", hint: "Pinch and left-hand pluck, three sounds" }
+    { value: "tc3s", name: "掐撮三声 qia cuo san sheng", hint: "Pinch and left-hand pluck, three sounds" },
+    { value: "zhi", name: "至 zhi", hint: "Up to this string, after 拂" }
 ]
 
 // Marks beside a character. The font draws each on its own, so they go with every character
@@ -99,7 +108,8 @@ function emptyPart() {
     return {
         single: "",                 // one of SINGLES, or "" for a string and/or stroke
         string: "", stroke: "",
-        inner: ["", ""],            // string numbers inside 历 and 散如一
+        inner: ["", ""],            // string numbers inside 历, 散如一 and 至; inner[1] is also the second string of 蠲
+        until: "",                  // the string where 拂 ends
         place: "", finger: "",      // place: open string or stay
         hui: "", tenth: "",         // position 7.6 is hui 7, tenth 6
         tone: "",
@@ -109,19 +119,19 @@ function emptyPart() {
 
 function parsePart(text) {
     var part = emptyPart()
-    var head = /^\\([1-7])?(mt|mg|gi|[gtmbiudz])?(?=[\/^-]|$)/.exec(text)
-    if (head && (head[1] || (head[2] && head[2].length === 1))) {
+    var head = /^\\([1-7])?(mt|mg|gi|csuo|jsuo|[gtmbiudzfj])?(?=[\/^-]|$)/.exec(text)
+    if (head && (head[1] || (head[2] && !find(DOUBLE_STROKES, head[2])))) {
         part.string = head[1] || ""
         part.stroke = head[2] || ""
     } else {
-        head = /^\\(tc3s|fanz|fan|sr1|yin|nao|zhua|zhu|dou|jin|tui|fu|tan|tuo|dai|qia|tao|li)(?=[\/^-]|$)/.exec(text)
+        head = /^\\(tc3s|fanz|fan|sr1|yin|nao|zhua|zhu|dou|jin|tui|fu|tan|tuo|dai|qia|tao|li|zhi)(?=[\/^-]|$)/.exec(text)
         if (!head)
             return null
         part.single = head[1] === "tao" ? "qia" : head[1]   // two spellings of one character
     }
 
     var rest = text.substring(head[0].length)
-    var token = /^(?:\/(jiu|wai|zhu|ch|da|fa|mi|sh|zh|1[0-3]|[1-9]|b|s)|\^(1[0-3]|[1-9])|-z(1[0-3]|[1-9])|-([1-9bwsx]))/
+    var token = /^(?:\/(jiu|wai|zhu|ch|da|fa|mi|sh|zh|1[0-3]|[1-9]|b|s)|\^(1[0-3]|[1-9])|-z(1[0-3]|[1-9])|-([1-9bwsx])|-zhi-([1-7]))/
     var upper = "", lower = ""
     while (rest) {
         var m = token.exec(rest)
@@ -136,6 +146,8 @@ function parsePart(text) {
             else lower = m[1]
         } else if (m[2]) {
             upper = m[2]
+        } else if (m[5]) {
+            part.until = m[5]
         } else if (m[3]) {
             if (part.slide) part.slideHui = m[3]
             else part.inner[0] = m[3]
@@ -155,7 +167,28 @@ function parsePart(text) {
     }
     part.hui = upper
     part.tenth = lower
-    return part
+    return isDrawn(part) ? part : null
+}
+
+// Whether the font draws the parts of 拂, 蠲, 长锁, 急锁 and 至 together
+function isDrawn(part) {
+    var series = find(SERIES, part.stroke)
+    if (part.until && !(part.stroke === "f" && part.string))
+        return false
+    if (part.single === "zhi")
+        return !part.inner[0] && Number(part.inner[1] || 1) <= 7
+            && !(part.place || part.finger || part.hui || part.tenth || part.tone || part.slide)
+    if (!series)
+        return true
+    if (part.inner[0] || (part.inner[1] && !(part.stroke === "j" && part.string && Number(part.inner[1]) <= 7)))
+        return false
+    return !(series.alone && (part.tone === "ch" || part.tone === "zhu"))
+}
+
+// 长锁, 急锁, 蠲 on two strings and 拂 with its last string fill the whole character
+function canPinch(part) {
+    var series = find(SERIES, part.stroke)
+    return part.single !== "zhi" && !(series && (series.alone || part.inner[1] || part.until))
 }
 
 function writePart(part) {
@@ -167,6 +200,7 @@ function writePart(part) {
     if (part.hui) s += part.hui === "wai" ? "/wai" : "^" + part.hui
     if (part.tenth) s += "/" + part.tenth
     if (part.tone) s += "/" + part.tone
+    if (part.until) s += "-zhi-" + part.until
     if (part.slide) {
         s += "-" + part.slide
         if (part.slideHui) s += part.slideHui === "w" ? "-w" : "-z" + part.slideHui
@@ -193,7 +227,7 @@ function parse(text) {
     var parts = (at < 0 ? [text] : [text.substring(0, at), text.substring(at + 2)]).map(function(part) {
         return part ? parsePart(part) : emptyPart()
     })
-    return parts.indexOf(null) >= 0 ? null : {
+    return parts.indexOf(null) >= 0 || (at >= 0 && !parts.every(canPinch)) ? null : {
         parts: parts, pinch: at < 0 ? "" : text.substr(at, 2),
         start: around[1] !== "", stop: around[3] !== "", end: around[4] !== ""
     }
@@ -273,6 +307,10 @@ function choose(text, field, value, half) {
         toggle("stroke")
         if (!part.string && !part.stroke)
             part.stroke = value
+        part.until = ""
+        part.inner = ["", ""]
+        if ((find(SERIES, part.stroke) || {}).alone && part.tone !== "fa")
+            part.tone = ""
         break
     case "single":
         mark.parts[mark.parts.indexOf(part)] = emptyPart()
@@ -282,6 +320,9 @@ function choose(text, field, value, half) {
     case "inner1":
         var n = field === "inner0" ? 0 : 1
         part.inner[n] = part.inner[n] === value ? "" : value
+        break
+    case "until":
+        toggle("until")
         break
     case "place":
         toggle("place")
@@ -447,6 +488,8 @@ function characterPages(mark, part) {
     }
     if (part.single === "sr1")
         return [stringPage("String", "inner0", part.inner[0], "-z"), signPage(part)]
+    if (part.single === "zhi")
+        return [stringPage("Last string", "inner1", part.inner[1], "-zhi-"), signPage(part)]
     if (part.single === "qia")      // the finger that holds, and where
         return [signPage(part), page("Left hand", items("finger", FINGERS, part.finger, function(v) { return "/" + v }))]
             .concat(positionPages(part))
@@ -459,18 +502,25 @@ function characterPages(mark, part) {
         return [strings, page("Pinch", pinches)]
 
     var spell = function(v) { return "\\" + part.string + v }
-    var strokes = page("Right hand", items("stroke", STROKES, part.stroke, spell))
+    var series = find(SERIES, part.stroke) || {}
+    var strokes = [page("Right hand", items("stroke", STROKES.concat(SERIES.filter(function(s) {
+        return !(mark.pinch && s.alone)
+    })), part.stroke, spell), 8)]
+    if (part.string && !mark.pinch && part.stroke === "f")
+        strokes.push(stringPage("Last string", "until", part.until, "-zhi-"))
+    if (part.string && !mark.pinch && part.stroke === "j")
+        strokes.push(stringPage("Second string", "inner1", part.inner[1], "-"))
     var hand = [handPage(part)].concat(positionPages(part),
-        [page("Tone and slide", items("tone", TONES, part.tone, function(v) { return "/" + v })
+        [page("Tone and slide", items("tone", series.alone ? TONES.slice(0, 1) : TONES, part.tone, function(v) { return "/" + v })
             .concat(items("slide", SLIDES, part.slide, function(v) { return "-" + v })))],
         slidePages(part))
     if (!part.string)
-        return [strings, strokes].concat(hand)
+        return [strings].concat(strokes, hand)
 
-    var combined = page("Combined", items("stroke", DOUBLE_STROKES, part.stroke, spell).concat(pinches))
+    var combined = page("Combined", items("stroke", DOUBLE_STROKES, part.stroke, spell).concat(canPinch(part) ? pinches : []))
     if (mark.pinch)
-        return [strings, strokes, combined].concat(hand)
-    return [strokes, combined].concat(hand, [strings])
+        return [strings].concat(strokes, [combined], hand)
+    return strokes.concat([combined], hand, [strings])
 }
 
 // The page with this title, or the first one
@@ -519,13 +569,14 @@ function paletteCells() {
     for (var i = 1; i <= 7; i++)
         add(common, "\\" + i, NUMERALS[i] + ": String " + i)
     STROKES.forEach(function(s) { add(common, "\\" + s.value, s.name + ": " + s.hint) })
-    addSingles(["li"])
+    SERIES.forEach(function(s) { add(common, "\\" + s.value, s.name + ": " + s.hint) })
+    addSingles(["zhi", "li"])
     PINCHES.forEach(function(p) { add(common, write({ parts: [emptyPart(), emptyPart()], pinch: p.value }), p.name + ": " + p.hint) })
     addSingles(["tc3s", "sr1", "fan", "fanz"])
     addSingles(["yin", "nao", "zhu", "dou", "jin", "tui", "fu", "tan", "tuo", "dai", "qia", "zhua"])
     MARKS.forEach(function(m) { add(common, m.glyph, m.name + ": " + m.hint) })
 
-    STROKES.concat(DOUBLE_STROKES).forEach(function(s) {
+    STROKES.concat(DOUBLE_STROKES, SERIES).forEach(function(s) {
         for (var i = 1; i <= 7; i++)
             add(more, "\\" + i + s.value, s.name + ", string " + i + ": " + s.hint)
     })

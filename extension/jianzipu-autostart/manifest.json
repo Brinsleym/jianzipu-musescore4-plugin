@@ -4,7 +4,7 @@
     "title": "Jianzipu Notation (automatic start)",
     "description": "Starts the Jianzipu Notation popup whenever a score is opened.",
     "category": "composing-arranging-tools",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "apiversion": 1,
 
     "actions": [

@@ -20,6 +20,12 @@ These are the first ten bars of *Jiu Kuang* (酒狂), in columns from right to l
 
 ![A table of the eight right-hand techniques with each of the seven strings](images/font/strings-and-techniques.svg)
 
+## Several sounds
+
+拂, 蠲, 长锁 and 急锁 each stand for several sounds. They are in the first four rows, again with the seven strings. The last row has 拂 from string 1 to string 3, 蠲 on two strings, 长锁 and 急锁 under a position and as small signs, and the sign 至 with a string.
+
+![拂, 蠲, 长锁 and 急锁 with each of the seven strings, and seven longer forms](images/font/series.svg)
+
 ## Fingers and positions
 
 大 is the left thumb, 亻 the index finger, 中 the middle finger and 夕 the ring finger. The upper four rows go from hui 1 to hui 13. The lower four add tenths: 六 (6), 三 (3), 半 (a half) and 八 (8).
@@ -36,15 +42,15 @@ A pinch is only a little wider than a single character, but it can hold two stri
 
 These stand between the notes, such as 吟, 猱 and 撞. The last one is 从「再作, which sends the player back to the 「. Their names and meanings are in the [character reference](characters.md#signs-of-their-own).
 
-![The seventeen signs that stand alone, and the sign for a repeat](images/font/signs.svg)
+![The eighteen signs that stand alone, and the sign for a repeat](images/font/signs.svg)
 
 ## How a character is made
 
-Most characters are two drawings, one for the finger and its position and one for the technique with its string. A pinch usually has five. The font contains 3,957 drawings and picks the ones that fit together. The project's tests go through more than 430,000 characters to check that none of them is missing a part.
+Most characters are two drawings, one for the finger and its position and one for the technique with its string. A pinch usually has five. The font contains 4,758 drawings and picks the ones that fit together. The project's tests go through more than 830,000 characters to check that none of them is missing a part.
 
 ![The upper and the lower drawing of one character, the two together, and a pinch with its five drawings in different colours](images/font/assembled.svg)
 
-The strokes are from TW-Kai, a Kaiti font published by Taiwan's Ministry of Digital Affairs. 56 of its letters were taken apart into 195 single strokes, and each stroke was given a line that the brush follows, drawn in red below.
+The strokes are from TW-Kai, a Kaiti font published by Taiwan's Ministry of Digital Affairs. 61 of its letters were taken apart into 217 single strokes, and each stroke was given a line that the brush follows, drawn in red below.
 
 ![The three strokes of da, each with a red line along its middle, and the finished letter](images/font/strokes.svg)
 

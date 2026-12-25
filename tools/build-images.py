@@ -23,10 +23,10 @@ DATA = json.loads(subprocess.run(
         const J = require("./tools/jianzipu-node.js")
         const pick = list => list.map(e => ({ value: e.value, name: e.name, hint: e.hint }))
         console.log(JSON.stringify({
-            strokes: pick(J.STROKES), doubles: pick(J.DOUBLE_STROKES), pinches: pick(J.PINCHES),
+            strokes: pick(J.STROKES), doubles: pick(J.DOUBLE_STROKES), series: pick(J.SERIES), pinches: pick(J.PINCHES),
             fingers: pick([J.OPEN, ...J.FINGERS, J.STAY]), tones: pick(J.TONES), slides: pick(J.SLIDES),
             singles: pick(J.SINGLES), marks: J.MARKS, numerals: J.NUMERALS,
-            popup: [...new Set(["\\\\li", "||"].concat(["\\\\g", ...[1, 2, 3, 4, 5, 6, 7].map(i => "\\\\" + i)].map(t => t + "/da^7-s-z7"))
+            popup: [...new Set(["\\\\li", "||", "\\\\1f", "\\\\2j", "\\\\zhi"].concat(["\\\\g", ...[1, 2, 3, 4, 5, 6, 7].map(i => "\\\\" + i)].map(t => t + "/da^7-s-z7"))
                 .flatMap(t => J.pages(t)).flatMap(p => p.items).map(i => i.glyph))] }))"""],
     cwd=ROOT, check=True, capture_output=True, encoding="utf-8").stdout)
 
@@ -121,6 +121,11 @@ def reference(say, other):
     table("Right-hand techniques", "How the string is plucked.", rows("strokes", lambda v: "\\" + v))
     table("Combined techniques", "Two strokes in one character. They always need a string.",
           rows("doubles", lambda v: "\\3" + v))
+    table("Several sounds", "A run or a figure in one character.",
+          rows("series", lambda v: "\\3" + v)
+          + [("series-f-to", "\\1f/s-zhi-3", "散拂一至三", "拂 from string 1 to string 3, all open"),
+             ("series-j-two", "\\2j-3/s", "散蠲二三", "蠲 on strings 2 and 3, both open"),
+             ("series-csuo-small", "\\csuo", "长锁", "Without a string it is a small sign")])
     table("Pinches", "Two strings at once, here 6 and 1.", rows("pinches", lambda v: "\\6g" + v + "\\1"))
     table("Left hand", "Which finger stops the string, or none.", rows("fingers", lambda v: "\\3g/" + v))
     table("Positions",

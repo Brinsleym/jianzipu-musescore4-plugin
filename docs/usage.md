@@ -5,6 +5,7 @@
 - [The palette](#the-palette)
 - [The popup](#the-popup)
 - [Pinches](#pinches)
+- [Fu, juan, chang suo and ji suo](#fu-juan-chang-suo-and-ji-suo)
 - [Slides](#slides)
 - [Repeats and phrases](#repeats-and-phrases)
 - [Li and san ru yi](#li-and-san-ru-yi)
@@ -30,7 +31,7 @@ There are two ways to add a character:
 - **Drag** it onto a note.
 - **Select** a note, then **click** the character.
 
-Click **More** for 77 ready-made characters: every technique, single and combined, on every string. Select a note first and then click one of them.
+Click **More** for 105 ready-made characters: every technique, single and combined, on every string. Select a note first and then click one of them.
 
 <img src="images/more.png" width="560" alt="The More panel with every technique on every string">
 
@@ -44,7 +45,7 @@ The title says what a page is for. For a character on a string, the arrows go th
 
 | Page | Choices |
 |---|---|
-| Right hand | 勾 挑 抹 剔 擘 托 打 摘 |
+| Right hand | 勾 挑 抹 剔 擘 托 打 摘, then 拂 蠲 长锁 急锁 |
 | Combined | 抹挑, 抹勾, 勾剔, and the pinches 撮 and 反撮 |
 | Left hand | 散 (open), 大, 食, 中, 名, 就 (stay) |
 | Hui | 徽 1 to 徽 13, and 外 |
@@ -70,6 +71,20 @@ You can also start with 撮 or 反撮 from the palette. Choose the left string, 
 **Left string** and **Right string** at the top of the popup choose which half you change. Each half has its own string, technique, finger, hui, tenths, tone and slide.
 
 Choose the green pinch again to go back to one string.
+
+## Fu, juan, chang suo and ji suo
+
+These four stand for several sounds. Choose them on the **Right hand** page or start with one from the palette.
+
+| Technique | What it can have |
+|---|---|
+| 拂 | One string, or a run of strings such as 拂一至三. Choose the string where it starts, then go to the next page, **Last string** |
+| 蠲 | One string or two. Choose the first string, then go to the next page, **Second string** |
+| 长锁 and 急锁 | No string, or one. Without a string they are small signs. With a string they fill the whole character |
+
+All of them can have a finger, a hui, 泛 and a slide. 拂 and 蠲 can also have 绰 and 注, and either of them can be one half of a pinch, but then only with one string.
+
+Some scores write 至 and the last string of a 拂 under a later note. For that, take 至 from the palette and choose its string.
 
 ## Slides
 

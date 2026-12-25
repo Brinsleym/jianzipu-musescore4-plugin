@@ -4,6 +4,27 @@
 
 This project follows [Semantic Versioning](https://semver.org), and this file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.3.0] - Unreleased
+
+**After updating, [load the palette again](https://github.com/Brinsleym/jianzipu-musescore4-plugin/blob/main/docs/installation.md#update).** The old palette still works, but lacks the new characters.
+
+### Added
+
+- 拂 and 蠲, with all strings, fingers, positions and tones, and in pinches.
+- 拂 can name the string where it ends, as in 拂一至三. 至 with its string can also stand under a later note.
+- 蠲 can have two strings, as in 散蠲二三.
+- 长锁 and 急锁. Alone they are small signs. With a string they are a whole character that can have a position.
+- The popup's **Right hand** page has the four new techniques. A page for the last string follows 拂, and one for the second string follows 蠲.
+
+### Changed
+
+- 抹挑 and 抹勾 leave more height for the string number, so 四 is open and easy to read. The size of the characters is the same.
+
+### Known limits
+
+- 滚 and 短锁 are not included yet.
+- 长锁 and 急锁 cannot have 绰 or 注 or be part of a pinch. Neither can 拂 with its last string or 蠲 on two strings be part of a pinch.
+
 ## [1.2.0] - 2026-12-24
 
 **After updating, [load the palette again](https://github.com/Brinsleym/jianzipu-musescore4-plugin/blob/main/docs/installation.md#update).** The old palette still works, but shows the old characters and lacks the new ones.
@@ -70,6 +91,7 @@ First release, for MuseScore Studio 4.7.
 - Installer for Windows that needs no administrator rights.
 - Support for characters made with the Guqin JianZiPu Editor V5.26.
 
+[1.3.0]: https://github.com/Brinsleym/jianzipu-musescore4-plugin/compare/v1.2.0...main
 [1.2.0]: https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/tag/v1.2.0
 [1.1.0]: https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/tag/v1.0.0

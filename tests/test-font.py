@@ -18,7 +18,7 @@ FONT = hb.Font(FACE)
 SPELLINGS = json.loads(subprocess.run(
     ["node", "-e", r"""
         const J = require("./tools/jianzipu-node.js")
-        const values = list => ["", ...list.map(e => e.value)], upTo = n => ["", ...Array.from({ length: n }, (_, i) => String(i + 1))]
+        const alone = J.SERIES.filter(s => s.alone).map(s => s.value), values = list => ["", ...list.map(e => e.value)], upTo = n => ["", ...Array.from({ length: n }, (_, i) => String(i + 1))]
         const part = o => Object.assign(J.emptyPart(), o), all = new Set()
         const add = (...parts) => all.add(J.write({ parts, pinch: "" }))
         const hands = [{}, { place: "s" }, { place: "jiu" }]
@@ -29,20 +29,29 @@ SPELLINGS = json.loads(subprocess.run(
             for (const slideTenth of Number(slideHui) ? [...upTo(9), "b"] : [""]) slides.push({ slide, slideHui, slideTenth })
 
         const bases = []
-        for (const string of upTo(7)) for (const stroke of values(string ? J.STROKES.concat(J.DOUBLE_STROKES) : J.STROKES))
+        for (const string of upTo(7)) for (const stroke of values(string ? J.STROKES.concat(J.DOUBLE_STROKES, J.SERIES) : J.STROKES.concat(J.SERIES)))
             if (string || stroke) bases.push({ string, stroke })
-        for (const base of bases) for (const tone of values(J.TONES)) {
+        const tones = stroke => values(J.TONES).filter(t => !alone.includes(stroke) || !t || t === "fa")
+        for (const base of bases) for (const tone of tones(base.stroke)) {
             for (const hand of hands) add(part({ ...base, ...hand, tone }))
             for (const slide of slides) add(part({ ...base, ...hands[9], tone, ...slide }))
         }
+        // 蠲 on two strings, and 拂 with the string where it ends
+        for (const string of upTo(7).slice(1)) for (const other of upTo(7).slice(1)) for (const base of [
+            { string, stroke: "j", inner: [other, ""].reverse() }, { string, stroke: "f", until: other }]) for (const tone of values(J.TONES)) {
+            for (const hand of hands) add(part({ ...base, ...hand, tone }))
+            for (const slide of slides.slice(0, 40)) add(part({ ...base, ...hands[9], tone, ...slide }))
+        }
+        for (const last of upTo(7)) add(part({ single: "zhi", inner: ["", last] }))
         for (const { value } of J.SINGLES) add(part({ single: value }))
         for (const hand of hands.slice(3)) add(part({ single: "qia", ...hand }))
         for (const first of upTo(7)) {
             add(part({ single: "sr1", inner: [first, ""] }))
             for (const last of upTo(7)) for (const hand of hands) add(part({ single: "li", inner: [first, last], ...hand }))
         }
-        const some = [{}, ...bases.map(b => part({ ...b })), ...hands.map((h, i) => part({ ...bases[8 + i % 80], ...h })),
-            ...bases.flatMap(b => [1, 9].flatMap(h => ["fa", "ch", "zhu"].map(tone => part({ ...b, ...hands[h], tone })))),
+        const halves = bases.filter(b => !alone.includes(b.stroke))
+        const some = [{}, ...halves.map(b => part({ ...b })), ...hands.map((h, i) => part({ ...halves[8 + i % 90], ...h })),
+            ...halves.flatMap(b => [1, 9].flatMap(h => ["fa", "ch", "zhu"].map(tone => part({ ...b, ...hands[h], tone })))),
             ...slides.map(s => part({ string: "3", ...s }))]
         for (const { value: pinch } of J.PINCHES) some.forEach((p, i) => {
             const other = some[(i * 7 + 3) % some.length]

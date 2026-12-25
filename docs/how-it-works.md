@@ -23,6 +23,9 @@ A character in a score is a lyric. The font replaces a short spelling with one d
 | `\3g/da^7/6` | … at hui 7 and 6 tenths |
 | `\3g/da^7/6/ch` | … with 绰 |
 | `\3g/da^9-s-z7-6` | At hui 9, then sliding up to hui 7.6 |
+| `\1f/s-zhi-3` | 拂 from string 1 to string 3, all open |
+| `\2j-3/s` | 蠲 on strings 2 and 3, both open |
+| `\3csuo/da^9` | 长锁 on string 3 at hui 9. 急锁 is `jsuo` |
 | `\6g\|\|\1` | Strings 6 and 1 pinched together |
 | `\yin` | The sign 吟 |
 | `\qia/mi^10` | 掐起 while the ring finger holds hui 10 |
@@ -40,7 +43,7 @@ Printed jianzipu is not made of finished characters: there are millions of combi
 - **绰** and **注** change the lower block, because they need room beside it. **上** and **下** stand to the right.
 - **「**, **。** and **从「再作** are letters of their own. They stand beside any character without changing it.
 
-The drawings are made by scripts in [`tools/font`](../tools/font), from 195 single brush strokes of TW-Kai. Stretching a finished outline would flatten its brush ends. So only the line that the brush follows is stretched to fit its place. The mark of the brush around it, with its entry, shoulder, hook and taper, is scaled to the right weight and keeps its form. Numbers move and shrink until they keep their distance from the technique around them. The [font page](font.md) has pictures of all this, and the [guide to the scripts](../tools/font/README.md) has the details.
+The drawings are made by scripts in [`tools/font`](../tools/font), from 217 single brush strokes of TW-Kai. Stretching a finished outline would flatten its brush ends. So only the line that the brush follows is stretched to fit its place. The mark of the brush around it, with its entry, shoulder, hook and taper, is scaled to the right weight and keeps its form. Numbers move and shrink until they keep their distance from the technique around them. The [font page](font.md) has pictures of all this, and the [guide to the scripts](../tools/font/README.md) has the details.
 
 ## Why lyrics
 
