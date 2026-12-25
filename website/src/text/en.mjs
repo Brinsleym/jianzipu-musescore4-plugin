@@ -6,7 +6,7 @@ const number = n => n.toLocaleString("en")
 export default {
     skip: "Skip to the content",
     menu: "Main",
-    nav: { font: "The font", guide: "Guide", language: "中文" },
+    nav: { plugin: "The plugin", font: "The font", guide: "Guide", language: "中文" },
     brinsley: {
         menu: "Brinsley Morrison", back: "Back to brinsleymorrison.com", compositions: "Compositions", blog: "Blog", about: "About me",
         email: "Email", privacy: "Privacy Policy"

@@ -77,7 +77,7 @@ h2 { font-size: clamp(2.1rem, 3.9vw, 3.75rem); line-height: 1 }
 .back:hover svg, .back:focus-visible svg { transform: translateX(-4px) }
 .top nav { display: flex; gap: clamp(14px, 2.4vw, 36px) }
 .top nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500 }
-.top nav a:hover, .top [aria-current] { text-decoration: underline; text-decoration-color: var(--seal); text-decoration-thickness: 2px; text-underline-offset: .35em }
+.top nav a:hover { text-decoration: underline; text-decoration-color: var(--seal); text-decoration-thickness: 2px; text-underline-offset: .35em }
 
 /* ---- The opening ---- */
 .hero > .wrap { padding-top: clamp(20px, 4.5vh, 56px) }

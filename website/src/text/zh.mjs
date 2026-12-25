@@ -4,7 +4,7 @@ import { FONT_REPO, REPO, doc } from "../layout.mjs"
 export default {
     skip: "跳到正文",
     menu: "主菜单",
-    nav: { font: "字体", guide: "使用指南", language: "English" },
+    nav: { plugin: "插件", font: "字体", guide: "使用指南", language: "English" },
     brinsley: {
         menu: "布林斯利（Brinsley Morrison）", back: "返回 brinsleymorrison.com", compositions: "作品", blog: "博客", about: "关于我",
         email: "电子邮件", privacy: "隐私政策"

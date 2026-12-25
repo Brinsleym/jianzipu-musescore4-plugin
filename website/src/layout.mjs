@@ -80,12 +80,12 @@ ${[["Alegreya Sans", "AlegreyaSans-400", 400], ["Alegreya Sans", "AlegreyaSans-5
 <a class="skip" href="#main">${t.skip}</a>
 <header class="top">
 <div class="brand">
-<a class="mark" href="${home(lang)}" tabindex="-1" aria-hidden="true"><img src="${stamp("img/logo.svg")}" width="36" height="36" alt=""></a>
-<a class="name" href="${home(lang)}">Jianzipu Notation</a>
+<img class="mark" src="${stamp("img/logo.svg")}" width="36" height="36" alt="">
+<p class="name">Jianzipu Notation</p>
 <a class="back" href="${brinsley(lang)}" aria-label="${t.brinsley.back}">${arrow}brinsleymorrison.com</a>
 </div>
 <nav aria-label="${t.menu}">
-<a href="${font(lang)}"${page.name === "font" ? " aria-current=\"page\"" : ""}>${t.nav.font}</a>
+${page.name === "font" ? `<a href="${home(lang)}">${t.nav.plugin}</a>` : `<a href="${font(lang)}">${t.nav.font}</a>`}
 <a href="${doc(lang, "usage")}">${t.nav.guide}</a>
 <a href="${REPO}">GitHub</a>
 <a href="${twin}" hreflang="${other === "zh" ? "zh-Hans" : "en"}" lang="${other === "zh" ? "zh-Hans" : "en"}">${t.nav.language}</a>
