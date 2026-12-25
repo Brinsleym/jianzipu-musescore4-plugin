@@ -4,7 +4,7 @@
 
 版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)，格式参照 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
-## [1.3.0] - 尚未发布
+## [1.3.0] - 2026-12-25
 
 **更新以后请[重新加载面板](docs/installation.zh-CN.md#更新)**。旧面板还能用，不过没有新加的字。
 
@@ -98,7 +98,7 @@
 - Windows 安装程序，不需要管理员权限。
 - 可以修改用 Guqin JianZiPu Editor V5.26 写的减字。
 
-[1.3.0]: https://github.com/Brinsleym/jianzipu-musescore4-plugin/compare/v1.2.0...main
+[1.3.0]: https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/tag/v1.3.0
 [1.2.0]: https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/tag/v1.2.0
 [1.1.0]: https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/tag/v1.0.0
