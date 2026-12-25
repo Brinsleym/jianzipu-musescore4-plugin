@@ -21,7 +21,7 @@
 | Rows | Contents |
 |---|---|
 | 1 | Strings 一 to 七 |
-| 2 and 3 | The eight right-hand techniques, then 历, 撮, 反撮, 掐撮三声, 散如一, 泛起 and 泛止 |
+| 2 to 4 | The eight right-hand techniques, then 拂, 蠲, 长锁, 急锁 and 至, then 历, 撮, 反撮, 掐撮三声, 散如一, 泛起 and 泛止 |
 | 4 to 6 | Left-hand signs such as 吟, 猱, 进 and 退, then the signs for repeats and phrases: 「, 。 and 从「再作 |
 
 Rest the mouse on a character to see its name and meaning. The rows wrap differently if your panel is wider or narrower.
