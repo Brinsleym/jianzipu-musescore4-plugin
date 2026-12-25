@@ -1,0 +1,63 @@
+# 网站
+
+[English](README.md)
+
+项目的展示网站，一页讲插件，一页讲字体，都有英文和中文。网站只用 HTML、CSS 和 JavaScript，不依赖任何包，页面由一个小脚本拼出来：
+
+```shell
+node website/build.mjs --serve
+```
+
+运行以后打开 <http://localhost:4173>，每次刷新都会重新生成。不加 `--serve` 就只写出 `website/dist`。
+
+## 目录
+
+```text
+build.mjs           生成页面。它直接用 plugin/Guqin/jianzipu.js，所以网站上的弹窗和面板会跟着插件变
+src/text/           全部文字，每种语言一个文件
+src/pages/          页面结构
+src/js/、src/css/   弹窗、古琴和它的声音、会自己写的减字，还有样式
+src/data/           从字体里取出来的笔画，由 tools/assets.py 生成
+public/             图片和字体，原样复制
+tools/              生成 src/data 和 public 的脚本
+```
+
+两种语言的文字要一起改。
+
+## 改了东西以后
+
+改过字体，运行下面的命令，把结果也提交上去：
+
+```shell
+pip install -r website/tools/requirements.txt
+python website/tools/assets.py
+```
+
+加了新的中文，网页字体里也要补上新字，原字体从哪里下载写在 `website/tools/fonts.py` 开头。
+
+版本号和下载链接取自插件本身。`src/text` 里的安装步骤和已知限制是手写的，发布新版本之前请对照一下 README。
+
+## 图片
+
+古琴、琴弦近景和琴谱都是三维渲染的。`tools/guqin.py` 在 Blender 里搭出琴，`tools/pages.py` 排书页，`tools/images.py` 生成网站要用的几种尺寸：
+
+```shell
+pip install bpy pillow
+python website/tools/pages.py renders
+python website/tools/guqin.py top renders/top.png 3600 160
+python website/tools/guqin.py close renders/close.png 2560 110
+python website/tools/guqin.py book renders/book.png 2400 90 renders
+python website/tools/images.py renders
+```
+
+琴上的红色标记由 `src/js/strings.js` 画，尺寸和 `tools/guqin.py` 是对应的，要改就一起改。《酒狂》的乐谱和书页上的全文不在仓库里，这里只有做好的图片。
+
+`tools/share.mjs` 用来截取分享链接时显示的图片，需要 Playwright。
+
+## 托管
+
+根目录的 `vercel.json` 写好了 [Vercel](https://vercel.com) 需要的设置，在那边不用再填什么。别的服务也可以直接放 `website/dist`。生成的时候把 `SITE_URL` 设成网站的地址，搜索引擎和分享预览要用完整的地址。
+
+## 许可证
+
+代码和插件一样采用 GPL v3，字体采用 SIL 开放字体许可证 1.1，见 [OFL.txt](public/fonts/OFL.txt)。

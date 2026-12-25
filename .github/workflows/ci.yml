@@ -25,6 +25,8 @@ jobs:
         run: node tests/test.js
       - name: Check that the palette file is up to date
         run: node tools/build-palette.js --check
+      - name: Build the website
+        run: node website/build.mjs
       - name: Check that the character reference is up to date
         run: |
           pip install --quiet -r tools/requirements.txt
