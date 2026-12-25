@@ -1,0 +1,9 @@
+# Cloudflare sends these with the files of the website. Pages link to fonts and pictures with ?v= and
+# a new value for every change, so browsers can keep them.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+/fonts/*
+  Cache-Control: public, max-age=2592000
+/img/*
+  Cache-Control: public, max-age=2592000
