@@ -61,7 +61,7 @@ export default {
         palette: {
             heading: "面板里有什么",
             text: "最前面是七根弦，然后是右手技法、写在音与音之间的符号，最后是反复和断句的记号。指着或者点一下哪个字，就会显示它的意思。",
-            more: "展开 More（更多）里的 77 个字", less: "收起 More（更多）里的字",
+            more: "展开 More（更多）里的字", less: "收起 More（更多）里的字",
             string: "#弦", stop: "。"
         },
 
@@ -85,8 +85,9 @@ export default {
                 "关掉 MuseScore，双击 <b>Install.cmd</b>，不需要管理员权限。",
                 "打开一份乐谱，在 <b>Palettes</b>（符号面板）里右键点最上面那个面板的名字，选 <b>Load palette…</b>（加载面板…），打开 <code>Documents\\MuseScore4\\Plugins\\Guqin\\Jianzipu notation.mpal</code>。只要做一次。"
             ],
-            text: lang => `<p>需要 MuseScore Studio 4.7 以上。目前只在 Windows 10 的 4.7.8 上测试过。macOS 和 Linux 可以<a href="${doc(lang, "installation", "macos-和-linux")}">手动复制文件</a>，不过还没有人告诉我们结果。</p>
-<p>减字只能放在音符上，休止符上放不了。<span class="kai">拂</span>、<span class="kai">长锁</span>、<span class="kai">急锁</span>和<span class="kai">蠲</span>还没有做。碰到别的问题，可以先看<a href="${doc(lang, "installation", "常见问题")}">安装说明里的常见问题</a>。</p>`
+            text: (lang, coming) => `<p>需要 MuseScore Studio 4.7 以上。目前只在 Windows 10 的 4.7.8 上测试过。macOS 和 Linux 可以<a href="${doc(lang, "installation", "macos-和-linux")}">手动复制文件</a>，不过还没有人告诉我们结果。</p>
+<p>减字只能放在音符上，休止符上放不了。<span class="kai">滚</span>和<span class="kai">短锁</span>还没有做。碰到别的问题，可以先看<a href="${doc(lang, "installation", "常见问题")}">安装说明里的常见问题</a>。</p>${coming && `
+<p>这一页上的弹窗和面板已经是 ${coming} 版的，这一版还没有发布。下载的版本里缺哪些字，可以看<a href="${REPO}/blob/main/CHANGELOG.zh-CN.md">更新记录</a>。</p>`}`
         }
     },
 
@@ -132,7 +133,7 @@ export default {
         built: {
             heading: "一个撮，五个部件",
             text: facts => `<p>一般的减字由两个部件拼成，上面是左手指和徽位，下面是技法和弦数。撮通常有五个：中间的框架，还有左右两边各一个左手指法、一个弦数。字体里一共有 ${facts.drawings} 个部件，拼字的时候挑出放得下的那几个。</p>
-<p>项目的测试会检查 43 万多个字，确认哪个都没有少部件。</p>`,
+<p>项目的测试会检查 83 万多个字，确认哪个都没有少部件。</p>`,
             list: ["撮的框架，两根弦一起弹", "左手中指按在十徽八分", "七弦，挑", "左手大指按在十一徽六分", "二弦，勾"],
             label: "拆开看"
         },

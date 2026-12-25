@@ -10,6 +10,7 @@ on:
       - "website/**"
       - "plugin/Guqin/*.js"
       - "plugin/Guqin/Jianzipu-Notation.qml"
+      - "CHANGELOG.md"
       - "tools/zh-CN.json"
       - ".github/workflows/website.yml"
   workflow_dispatch:
@@ -39,6 +40,11 @@ jobs:
         run: |
           node website/build.mjs
           node tests/test-website.mjs
+      # The changelog gets its date shortly before the release is ready to download
+      - name: Check that the plugin can be downloaded
+        run: |
+          zip=$(grep -om1 'https://[^"]*/releases/download/[^"]*' website/dist/index.html)
+          curl -sSfL --range 0-0 --retry 20 --retry-delay 30 --retry-all-errors -o /dev/null "$zip"
       - name: Find the Cloudflare account and project
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

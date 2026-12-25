@@ -145,7 +145,8 @@ function cells(list, hidden) {
 
 const first = cells(common, false), rest = cells(more, true)
 sheet.append(...first, ...rest)
-pick(common[17], first[17])
+const large = common.findIndex(cell => cell.name.startsWith("反撮"))
+pick(common[large], first[large])
 const all = $("#more")
 all.addEventListener("click", () => {
     const open = all.getAttribute("aria-expanded") !== "true"

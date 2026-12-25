@@ -26,7 +26,7 @@ function score(context) {
 }
 
 export function render(t, context) {
-    const { chinese, lang, version, writing } = context
+    const { chinese, coming, lang, version, writing } = context
     const h = t.home, tiao = writing.tiao
     const meanings = lang === "zh" ? chinese : {}
     const used = Object.fromEntries(Object.entries(meanings).filter(([key]) => key.length < 90))
@@ -112,7 +112,7 @@ ${score(context)}
 <section class="install wrap" id="install">
 <h2>${h.install.heading}</h2>
 <ol>${h.install.steps(download).map(step => `<li>${step}</li>`).join("\n")}</ol>
-<div class="prose">${h.install.text(lang)}</div>
+<div class="prose">${h.install.text(lang, coming)}</div>
 </section>
 <script type="application/json" id="words">${JSON.stringify(words).replaceAll("<", "\\u003c")}</script>
 <script type="module" src="${context.stamp("js/home.js")}"></script>`

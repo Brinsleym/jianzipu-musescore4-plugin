@@ -56,7 +56,7 @@ def character(text):
 
 
 def letters():
-    """The 56 letters of TW-Kai that were taken apart, each stroke with its line."""
+    """The letters of TW-Kai that were taken apart, each stroke with its line."""
     out = {}
     for name, strokes in brush.DATA.items():
         found = []

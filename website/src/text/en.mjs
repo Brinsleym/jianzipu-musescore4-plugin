@@ -66,7 +66,7 @@ export default {
         palette: {
             heading: "What the palette holds",
             text: "The strings come first, then the right-hand techniques, the signs that stand between notes and the marks for repeats. Point at one or tap it to see what it means.",
-            more: "Show the 77 characters under More", less: "Hide the characters under More",
+            more: "Show the characters under More", less: "Hide the characters under More",
             string: "String #", stop: "."
         },
 
@@ -90,8 +90,9 @@ export default {
                 "Close MuseScore and double-click <b>Install.cmd</b>. It doesn't need administrator rights.",
                 "Open a score. In the <b>Palettes</b> panel, right-click the name of the top palette, choose <b>Load palette…</b> and open <code>Documents\\MuseScore4\\Plugins\\Guqin\\Jianzipu notation.mpal</code>. This is only needed once."
             ],
-            text: lang => `<p>You need MuseScore Studio 4.7 or later. The plugin has only been tested with 4.7.8 on Windows 10. On macOS and Linux you can <a href="${doc(lang, "installation", "macos-and-linux")}">copy the files by hand</a>, but nobody has reported back on that yet.</p>
-<p>Characters can only go on notes, not on rests, and <span class="kai">拂</span>, <span class="kai">长锁</span>, <span class="kai">急锁</span> and <span class="kai">蠲</span> are still missing. If something else goes wrong, the <a href="${doc(lang, "installation", "troubleshooting")}">installation page</a> has a list of fixes.</p>`
+            text: (lang, coming) => `<p>You need MuseScore Studio 4.7 or later. The plugin has only been tested with 4.7.8 on Windows 10. On macOS and Linux you can <a href="${doc(lang, "installation", "macos-and-linux")}">copy the files by hand</a>, but nobody has reported back on that yet.</p>
+<p>Characters can only go on notes, not on rests, and <span class="kai">滚</span> and <span class="kai">短锁</span> are still missing. If something else goes wrong, the <a href="${doc(lang, "installation", "troubleshooting")}">installation page</a> has a list of fixes.</p>${coming && `
+<p>The popup and the palette on this page are already from version ${coming}, which isn't out yet. The <a href="${REPO}/blob/main/CHANGELOG.md">changelog</a> lists what the download doesn't have.</p>`}`
         }
     },
 
@@ -137,7 +138,7 @@ export default {
         built: {
             heading: "One pinch, five drawings",
             text: facts => `<p>Most characters are two drawings, one for the finger and its position and one for the technique with its string. A pinch usually has five: the frame, and a finger and a string on either side of it. The font has ${number(facts.drawings)} drawings and picks the ones that fit together.</p>
-<p>The project's tests go through more than 430,000 characters to check that none is missing a part.</p>`,
+<p>The project's tests go through more than 830,000 characters to check that none is missing a part.</p>`,
             list: ["The frame of 撮, two strings at once", "Left middle finger at hui 10.8", "挑 on string 7", "Left thumb at hui 11.6", "勾 on string 2"],
             label: "Pull it apart"
         },

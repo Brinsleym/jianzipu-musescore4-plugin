@@ -285,10 +285,10 @@ label { display: block; font-weight: 700 }
 .stretch .size { max-width: 560px; margin: 28px auto 0; text-align: center }
 
 .letters { padding-top: var(--gap) }
-.sheet56 { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); min-height: 24vw; margin-top: clamp(28px, 3.5vw, 52px); border: solid var(--seal); border-width: 1.5px 0 0 1.5px }
-.sheet56 button { min-width: 0; padding: 0; aspect-ratio: 1; border: solid var(--seal); border-width: 0 1.5px 1.5px 0; background: none }
-.sheet56 button:hover { background: #fff }
-.sheet56 svg { width: 100% }
+.copybook { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); min-height: 24vw; margin-top: clamp(28px, 3.5vw, 52px); border: solid var(--seal); border-width: 1.5px 0 0 1.5px }
+.copybook button { min-width: 0; padding: 0; aspect-ratio: 1; border: solid var(--seal); border-width: 0 1.5px 1.5px 0; background: none }
+.copybook button:hover { background: #fff }
+.copybook svg { width: 100% }
 
 .built { margin-top: var(--gap); padding-block: clamp(48px, 6vw, 96px); background: var(--lacquer); color: #f3efe9 }
 .built .wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 32px clamp(32px, 6vw, 110px); align-items: center }
@@ -386,7 +386,7 @@ pre code { overflow-wrap: normal }
     .squares { grid-template-columns: repeat(2, minmax(0, 1fr)) }
     .squares button:last-child { display: none }
     .pair { gap: 12px }
-    .sheet56 { grid-template-columns: repeat(7, minmax(0, 1fr)) }
+    .copybook { grid-template-columns: repeat(7, minmax(0, 1fr)) }
     .table table { min-width: 0; table-layout: fixed }
     tbody th { width: 3.6em; font-size: .875rem }
     thead td { width: 3.15rem }

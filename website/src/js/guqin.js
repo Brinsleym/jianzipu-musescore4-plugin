@@ -40,7 +40,20 @@ export function sound(part) {
     return note
 }
 
-// The strings a whole character plucks, one after the other for 历 and at once for 撮
+const again = (string, times, pause) => Array.from({ length: times }, (_, i) => [string, i * pause])
+
+// Which strings 拂, 蠲, 长锁 and 急锁 pluck, and when. 拂 without its last string goes over three
+const SERIES = {
+    f({ string, until }) {
+        const from = Number(string), to = Number(until) || Math.min(7, from + 2), step = to < from ? -1 : 1
+        return Array.from({ length: Math.abs(to - from) + 1 }, (_, i) => [from + i * step, i * .11])
+    },
+    j: ({ string, inner }) => inner[1] ? [[string, 0], [inner[1], .13]] : again(string, 2, .13),
+    csuo: ({ string }) => again(string, 7, .22),
+    jsuo: ({ string }) => again(string, 3, .13)
+}
+
+// The strings a whole character plucks, one after the other for 历 and 拂, and at once for 撮
 export function sounds(mark) {
     const [first] = mark.parts
     if (first.single === "li") {
@@ -55,6 +68,9 @@ export function sounds(mark) {
                 return found
         }
     }
+    const series = !mark.pinch && first.string && SERIES[first.stroke]
+    if (series)
+        return series(first).map(([string, after]) => ({ ...sound({ ...first, string: String(string) }), after }))
     const strokes = { mt: 2, mg: 2, gi: 2 }[first.stroke]
     const found = mark.parts.map(sound).filter(Boolean)
     return strokes ? found.concat(found.map(note => ({ ...note, after: .24 }))) : found

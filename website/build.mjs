@@ -12,9 +12,14 @@ const SITE = dirname(fileURLToPath(import.meta.url))
 const REPO = dirname(SITE)
 const DIST = join(SITE, "dist")
 
-// Pages link to these; the version is the one of the plugin itself
-const qml = readFileSync(join(REPO, "plugin/Guqin/Jianzipu-Notation.qml"), "utf8")
-const VERSION = /version: "([\d.]+)"/.exec(qml)[1]
+// The version to download is the last one with a date in the changelog. The plugin itself may already be
+// further, and `coming` is its version then
+function versions() {
+    const read = path => readFileSync(join(REPO, path), "utf8")
+    const version = /^## \[([\d.]+)\] - \d{4}-/m.exec(read("CHANGELOG.md"))[1]
+    const own = /version: "([\d.]+)"/.exec(read("plugin/Guqin/Jianzipu-Notation.qml"))[1]
+    return { version, coming: own === version ? "" : own }
+}
 
 // The plugin's own scripts as a module, so the popup and the palette on the website are always the current ones
 function pluginModule() {
@@ -50,7 +55,7 @@ async function build() {
 
     // The address of the website. Search engines and link previews need whole addresses
     const host = process.env.SITE_URL || ""
-    const context = { host, facts: json("website/src/data/facts.json"), chinese: json("tools/zh-CN.json"), stamp, version: VERSION }
+    const context = { host, facts: json("website/src/data/facts.json"), chinese: json("tools/zh-CN.json"), stamp, ...versions() }
     for (const name of ["writing", "letters", "stretch"])
         context[name] = json(`website/src/data/${name}.json`)
 
