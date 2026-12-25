@@ -37,7 +37,7 @@ Click **More** for 112 ready-made characters: every technique, single and combin
 
 ## The popup
 
-<img src="images/popup.png" width="514" alt="The popup under a character, with the tooltip for tiao">
+<img src="images/popup.png" width="514" alt="The popup under a character, with the tooltip for zhai">
 
 The popup opens under a character when you add or select it. Green marks what the character already has. Click another choice to replace it, or click the green one again to remove it. The string always stays.
 
@@ -121,7 +121,7 @@ These signs are only drawn. For playback, add MuseScore's own repeat barlines.
 - **Change:** select the character and use the popup.
 - **Move:** drag it, as with any text in MuseScore.
 - **Delete:** select it and press <kbd>Delete</kbd>.
-- **Undo:** <kbd>Ctrl</kbd>+<kbd>Z</kbd> takes back one choice at a time. A sign from the palette that joined a character takes two.
+- **Undo:** <kbd>Ctrl</kbd>+<kbd>Z</kbd> takes back one choice at a time. A sign from the palette takes two if the note already had a character.
 
 Clicking a selected character again opens MuseScore's text editor, which shows its own toolbar. Press <kbd>Esc</kbd> to return to the popup.
 
