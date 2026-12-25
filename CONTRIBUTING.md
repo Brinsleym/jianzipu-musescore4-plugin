@@ -17,7 +17,7 @@ install.ps1         The Windows installer (Install.cmd starts it)
 docs/               Guides and images
 examples/           A demo score
 tests/              Tests for the characters, the font and the installer
-tools/              Scripts that build the palette, the character images and the reference page
+tools/              Scripts that build the palette, the character images, the reference page and the font pictures
 tools/font/         Scripts that draw the font
 ```
 
@@ -61,7 +61,7 @@ The [font's own guide](tools/font/README.md) explains how to draw and check it. 
 
 ## Change the documentation
 
-Every page exists in English and in Chinese, where the file name ends in `.zh-CN.md`. If you change one, please change the other too. The character reference is made by a script, as described above.
+Every page exists in English and in Chinese, where the file name ends in `.zh-CN.md`. If you change one, please change the other too. The character reference is made by a script, as described above. So are the pictures in `docs/font.md`, but its text is written by hand.
 
 ## Code style
 
