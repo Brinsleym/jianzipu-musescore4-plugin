@@ -44,6 +44,7 @@
 | <img src="images/characters/doubles-mt.svg" width="48" height="48" alt="抹挑"> | 抹挑 | 食指先向内、再向外 |
 | <img src="images/characters/doubles-mg.svg" width="48" height="48" alt="抹勾"> | 抹勾 | 食指向内，接着中指向内 |
 | <img src="images/characters/doubles-gi.svg" width="48" height="48" alt="勾剔"> | 勾剔 | 中指先向内、再向外 |
+| <img src="images/characters/doubles-dz.svg" width="48" height="48" alt="打摘"> | 打摘 | 名指先向内、再向外 |
 
 ## 连续几声的指法
 
@@ -79,6 +80,7 @@
 | <img src="images/characters/fingers-sh.svg" width="48" height="48" alt="食"> | 食 | 左手食指 |
 | <img src="images/characters/fingers-zh.svg" width="48" height="48" alt="中"> | 中 | 左手中指 |
 | <img src="images/characters/fingers-mi.svg" width="48" height="48" alt="名"> | 名 | 左手名指 |
+| <img src="images/characters/fingers-gui.svg" width="48" height="48" alt="跪"> | 跪 | 左手名指弯曲，用末节指背按弦 |
 | <img src="images/characters/fingers-jiu.svg" width="48" height="48" alt="就"> | 就 | 左手留在原来的位置 |
 
 ## 徽位
@@ -124,6 +126,8 @@
 | <img src="images/characters/singles-dou.svg" width="48" height="48" alt="逗"> | 逗 | 右手弹弦的同时，左手急上急回 |
 | <img src="images/characters/singles-jin.svg" width="48" height="48" alt="进"> | 进 | 往上走一位 |
 | <img src="images/characters/singles-tui.svg" width="48" height="48" alt="退"> | 退 | 往下走一位 |
+| <img src="images/characters/singles-s.svg" width="48" height="48" alt="上"> | 上 | 往上走，写在走到的那个音下面 |
+| <img src="images/characters/singles-x.svg" width="48" height="48" alt="下"> | 下 | 往下走，写在走到的那个音下面 |
 | <img src="images/characters/singles-fu.svg" width="48" height="48" alt="复"> | 复 | 回到原来的位置 |
 | <img src="images/characters/singles-tan.svg" width="48" height="48" alt="淌"> | 淌 | 慢慢往下滑 |
 | <img src="images/characters/singles-tuo.svg" width="48" height="48" alt="拖"> | 拖 | 手指按着弦拖过去 |
@@ -137,6 +141,8 @@
 | <img src="images/characters/singles-tc3s.svg" width="48" height="48" alt="掐撮三声"> | 掐撮三声 | 左手的掐和右手的撮交替，连成一组 |
 | <img src="images/characters/singles-zhi.svg" width="48" height="48" alt="至"> | 至 | 拂到这根弦为止 |
 | <img src="images/characters/singles-qia-at.svg" width="48" height="48" alt="名十掐起"> | 名十掐起 | 名指按住十徽，大指掐起 |
+| <img src="images/characters/singles-s-to.svg" width="48" height="48" alt="上七九"> | 上七九 | 往上走到七徽九分 |
+| <img src="images/characters/singles-s-ch.svg" width="48" height="48" alt="绰上五九"> | 绰上五九 | 同上，走到五徽九分，上面加绰 |
 
 ## 反复和断句
 

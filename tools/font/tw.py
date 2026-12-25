@@ -4,6 +4,7 @@ from draw import Font
 from jz import split
 F=Font('src/TW-Kai-98_1.ttf'); X=Font('src/TW-Kai-Ext-B-98_1.ttf')
 def contours(ch):
+    if ch=='⻊': return [c for c in contours('跪') if max(q[0] for q in c)<460]      # as it is written beside another part: the letter ⻊ itself has printed strokes
     f=F if ord(ch) in F.tt.getBestCmap() else X; return split(f.glyph(f.tt.getBestCmap()[ord(ch)]))
 def flat(c,step=4):
     'evenly spaced points along a contour'

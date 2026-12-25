@@ -31,6 +31,7 @@
     "Index finger, inward then outward": "食指先向内、再向外",
     "Index finger inward, then middle finger inward": "食指向内，接着中指向内",
     "Middle finger, inward then outward": "中指先向内、再向外",
+    "Ring finger, inward then outward": "名指先向内、再向外",
 
     "Several sounds": "连续几声的指法",
     "A run or a figure in one character.": "一个字代表连着的几声。",
@@ -54,6 +55,7 @@
     "Left index finger": "左手食指",
     "Left middle finger": "左手中指",
     "Left ring finger": "左手名指",
+    "Left ring finger, bent, pressing with the back of its last joint": "左手名指弯曲，用末节指背按弦",
     "Stay at the same position": "左手留在原来的位置",
 
     "Positions": "徽位",
@@ -87,6 +89,10 @@
     "Slow slide down": "慢慢往下滑",
     "Drag the finger along the string": "手指按着弦拖过去",
     "Pluck the open string with the left ring finger as it lifts": "名指离弦时把弦带响，得散音",
+    "Slide up, under the note that it reaches": "往上走，写在走到的那个音下面",
+    "Slide down, under the note that it reaches": "往下走，写在走到的那个音下面",
+    "Slide up to hui 7 and 9 tenths": "往上走到七徽九分",
+    "The same to hui 5 and 9 tenths, with 绰 above": "同上，走到五徽九分，上面加绰",
     "Pluck with the left thumb while another finger holds": "别的手指按住不动，左手大指把弦掐响",
     "Pluck the open string with the left thumb as it lifts": "左手大指离弦时把弦爪响，得散音",
     "Harmonics begin": "从这里开始弹泛音",

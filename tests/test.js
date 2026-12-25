@@ -14,7 +14,9 @@ for (const t of ["\\3g/da^9", "\\6g/mi^7/6", "\\3g/s", "\\5g/jiu", "\\5t/zh^9/fa
     "\\3g-x-w", "\\li-z7-6/mi^9", "\\sr1-z3", "\\6g/da^9||\\3/s", "\\4/da^10|f\\7/s", "\\1g/mi/wai", "\\5g/mi^7/b",
     "[", ".", "]", "[.]", "[\\3g/da^7/6.]", "[\\6g/da^9||\\3/s]", "[\\|f.", "\\yin.", "\\3g/da^9-s-z7-6.]",
     "||", "\\|f", "\\6||", "||\\1", "\\6|f", "|f\\1", "\\f", "\\1f/s-zhi-3", "\\1f/da^9/zhu-zhi-7-s-z7-6", "\\2j-3/s", "\\2j-3/da^9/ch-x",
-    "\\csuo", "\\3csuo/da^9", "\\4jsuo/fa", "\\6f/da^9||\\1j", "\\zhi", "\\zhi-3", "[\\2j-3/s.]"]) same(t)
+    "\\csuo", "\\3csuo/da^9", "\\4jsuo/fa", "\\6f/da^9||\\1j", "\\zhi", "\\zhi-3", "[\\2j-3/s.]",
+    "\\5dz", "\\5dz/gui^5/6", "\\3dz/s", "[\\7dz/mi^10/zhu-x||\\1dz.]", "\\3g/gui^6/4/ch-s-z5-9", "\\5mg/gui", "\\3g/gui/wai", "\\qia/gui^5/6", "\\6/gui^5/6||\\3/s", "\\6/s|f\\3/gui^13/b",
+    "\\s", "\\x", "\\s-w", "\\s-z10", "\\x-z7", "\\s-z7-9", "\\s/ch-z5-9", "[\\s-z7-9.]"]) same(t)
 
 // Spellings from the old plugin are understood
 eq(J.write(J.parse("\\4/da/10||\\7/s")), "\\4/da^10||\\7/s")
@@ -27,9 +29,10 @@ const old = require("./old-spellings.json")
 assert(old.length > 200)
 for (const t of old) assert(J.parse(t), "cannot read " + t)
 
-for (const t of ["", "pizz.", "3", "/2", "\\", "\\8", "\\mt", "\\3g/xx", "\\3g||x", "\\3q", "\\3g da", "3.", "[pizz.]", "\\3g].", ".\\3g", "][",
+for (const t of ["", "pizz.", "3", "/2", "\\", "\\8", "\\mt", "\\dz", "\\3g/xx", "\\3g||x", "\\3q", "\\3g da", "3.", "[pizz.]", "\\3g].", ".\\3g", "][",
     // the font has no drawing for these
-    "\\3csuo/ch", "\\3jsuo||\\1", "\\1f-zhi-3||\\2", "\\2j-3||\\1", "\\3g-zhi-5", "\\f-zhi-3", "\\j-3", "\\1f-3", "\\2j-9", "\\zhi-9", "\\zhi-3/s", "\\1f-zhi"]) eq(J.parse(t), null)
+    "\\3csuo/ch", "\\3jsuo||\\1", "\\1f-zhi-3||\\2", "\\2j-3||\\1", "\\3g-zhi-5", "\\f-zhi-3", "\\j-3", "\\1f-3", "\\2j-9", "\\zhi-9", "\\zhi-3/s", "\\1f-zhi",
+    "\\s/da", "\\s^7", "\\s/s", "\\s-s", "\\s/fa", "\\x/zhu", "\\s||\\3", "\\3||\\x", "\\3s"]) eq(J.parse(t), null)
 
 // The popup opens where the current technique is
 for (const [t, page] of [["\\5", 0], ["\\5t", 0], ["\\4mt", 1], ["\\g", 0], ["\\yin", 0], ["\\fan", 0], ["\\li", 0], ["\\6g||\\3", 0], ["||", 0]])
@@ -72,7 +75,7 @@ for (const pinch of ["||", "|f"]) for (const half of [0, 1]) {
     const values = field => offered.filter(i => i.field === field).map(i => i.value).join()
     eq(values("string"), "1,2,3,4,5,6,7")
     eq(offered.find(i => i.field === "string" && i.checked).value, half ? "5" : "2")
-    eq(values("finger"), "da,sh,zh,mi")
+    eq(values("finger"), "da,sh,zh,mi,gui")
     eq(values("hui"), "1,2,3,4,5,6,7,8,9,10,11,12,13,wai")
 }
 
@@ -133,6 +136,17 @@ eq(J.pages("\\qia").map(p => p.title).join(), "Signs,Left hand,Hui,Repeat and ph
 eq(J.pages("\\qia/mi^10").map(p => p.title).join(), "Signs,Left hand,Hui,Tenths past the hui,Repeat and phrase")
 eq(J.pages("\\zhua").map(p => p.title).join(), "Signs,Repeat and phrase")
 
+// 上 and 下 on their own say where they lead, and nothing else
+t = J.choose("\\jin", "single", "s"); eq(t, "\\s")
+t = J.choose(t, "slideHui", "7"); eq(t, "\\s-z7"); eq(J.next("\\s", t, 0, 1).page, 1)
+t = J.choose(t, "slideTenth", "9"); eq(t, "\\s-z7-9")
+t = J.choose(t, "tone", "ch"); eq(t, "\\s/ch-z7-9")
+t = J.choose(t, "single", "x"); eq(t, "\\x/ch-z7-9")
+eq(J.choose(t, "tone", "ch"), "\\x-z7-9"); eq(J.choose(t, "slideHui", "7"), "\\x/ch"); eq(J.choose(t, "slideHui", "w"), "\\x/ch-w")
+eq(J.choose(t, "single", "jin"), "\\jin"); eq(J.choose("\\s", "single", "s"), "\\s"); eq(J.choose("\\3g-s-z7", "slide", "x"), "\\3g-x-z7")
+eq(J.pages(t).map(p => p.title).join(), "Slide,Slide to hui,Slide to tenths past the hui,Signs,Repeat and phrase")
+assert(J.pages(t).flatMap(p => p.items).every(i => !["string", "stroke", "finger", "pinch"].includes(i.field)))
+
 // 拂 can say where it ends, 蠲 can have two strings. Both go away with the technique, and neither fits into a pinch
 const titles = (t, half) => J.pages(t, half).map(p => p.title), offers = (t, field) => J.pages(t).flatMap(p => p.items).filter(i => i.field === field).length
 t = J.choose("\\1/s", "stroke", "f"); eq(t, "\\1f/s"); eq(titles(t)[1], "Last string"); eq(offers(t, "pinch"), 2)
@@ -171,14 +185,14 @@ assert(J.shift("[\\3g") < 0 && J.shift("\\3g.") > 0 && J.shift("\\3g.]") > J.shi
 // this to seconds; it covers every two choices in a row and many longer series
 const LIMIT = 4000
 const ink = vm.runInNewContext(read("plugin/Guqin/ink.js").replace(".pragma library", "") + "; BOXES")
-const start = ["[", "\\6-s||\\1.", "\\3", "\\g", "\\yin", "\\qia", "\\li", "\\sr1", "||", "\\|f", "\\2/mi||\\5", "\\3g/da^9-s-z7", "\\1f/s-zhi-3", "\\2j-3/s", "\\csuo", "\\zhi"]
+const start = ["[", "\\6-s||\\1.", "\\3", "\\g", "\\yin", "\\qia", "\\li", "\\sr1", "||", "\\|f", "\\2/mi||\\5", "\\3g/da^9-s-z7", "\\1f/s-zhi-3", "\\2j-3/s", "\\csuo", "\\zhi", "\\s-z7"]
 const seen = new Map(start.map(t => [t, 0])), queue = [...start]
 let deepest = 0
 for (let s; (s = queue.shift()) !== undefined;) for (const half of J.parse(s).pinch ? [0, 1] : [0]) {
     const pages = J.pages(s, half)
     assert(pages.length > 0, "no pages for " + s)
     pages.forEach((p, page) => {
-        assert(p.columns <= 9 && p.items.length >= 1 && p.items.length <= 2 * p.columns, s)
+        assert(p.columns <= 9 && p.items.length >= 1 && p.items.length <= 3 * p.columns, s)
         for (const i of p.items) {
             assert(ink[i.glyph], "ink.js does not have " + i.glyph)
             const n = J.choose(s, i.field, i.value, half)

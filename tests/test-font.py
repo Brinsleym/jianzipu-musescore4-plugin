@@ -45,6 +45,7 @@ SPELLINGS = json.loads(subprocess.run(
         for (const last of upTo(7)) add(part({ single: "zhi", inner: ["", last] }))
         for (const { value } of J.SINGLES) add(part({ single: value }))
         for (const hand of hands.slice(3)) add(part({ single: "qia", ...hand }))
+        for (const { slide, ...to } of slides.slice(1)) for (const tone of ["", "ch"]) add(part({ single: slide, tone, ...to }))
         for (const first of upTo(7)) {
             add(part({ single: "sr1", inner: [first, ""] }))
             for (const last of upTo(7)) for (const hand of hands) add(part({ single: "li", inner: [first, last], ...hand }))

@@ -29,6 +29,8 @@ A character in a score is a lyric. The font replaces a short spelling with one d
 | `\6g\|\|\1` | Strings 6 and 1 pinched together |
 | `\yin` | The sign 吟 |
 | `\qia/mi^10` | 掐起 while the ring finger holds hui 10 |
+| `\3g/gui^5/6` | The bent ring finger, 跪, at hui 5.6 |
+| `\s-z7-9` | A slide on its own, up to hui 7.9. `\s/ch-z7-9` has 绰 above it |
 | `[\3g.]` | 「 before a character, 。 and 从「再作 after it. Each can also stand alone |
 
 [`jianzipu.js`](../plugin/Guqin/jianzipu.js) reads and writes these spellings. It also decides which pages the popup shows and what the palette holds. It has no user interface, so the tests can run it in Node.js.
@@ -43,7 +45,7 @@ Printed jianzipu is not made of finished characters: there are millions of combi
 - **绰** and **注** change the lower block, because they need room beside it. **上** and **下** stand to the right.
 - **「**, **。** and **从「再作** are letters of their own. They stand beside any character without changing it.
 
-The drawings are made by scripts in [`tools/font`](../tools/font), from 217 single brush strokes of TW-Kai. Stretching a finished outline would flatten its brush ends. So only the line that the brush follows is stretched to fit its place. The mark of the brush around it, with its entry, shoulder, hook and taper, is scaled to the right weight and keeps its form. Numbers move and shrink until they keep their distance from the technique around them. The [font page](font.md) has pictures of all this, and the [guide to the scripts](../tools/font/README.md) has the details.
+The drawings are made by scripts in [`tools/font`](../tools/font), from 224 single brush strokes of TW-Kai. Stretching a finished outline would flatten its brush ends. So only the line that the brush follows is stretched to fit its place. The mark of the brush around it, with its entry, shoulder, hook and taper, is scaled to the right weight and keeps its form. Numbers move and shrink until they keep their distance from the technique around them. The [font page](font.md) has pictures of all this, and the [guide to the scripts](../tools/font/README.md) has the details.
 
 ## Why lyrics
 

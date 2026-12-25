@@ -5,13 +5,13 @@ import { pages, parse, write } from "./plugin.js"
 const HAN = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三"]
 
 const EN = {
-    fingers: { da: "thumb", sh: "index finger", zh: "middle finger", mi: "ring finger" },
+    fingers: { da: "thumb", sh: "index finger", zh: "middle finger", mi: "ring finger", gui: "ring finger (bent)" },
     strokes: {
         g: "inward with the right middle finger", t: "outward with the right index finger", m: "inward with the right index finger",
         i: "outward with the right middle finger", b: "inward with the right thumb", u: "outward with the right thumb",
         d: "inward with the right ring finger", z: "outward with the right ring finger",
         mt: "inward and then outward with the right index finger", gi: "inward and then outward with the right middle finger",
-        mg: "inward with the right index finger and then with the middle finger",
+        mg: "inward with the right index finger and then with the middle finger", dz: "inward and then outward with the right ring finger",
         j: "inward twice, quickly, with the right index finger and then the middle finger",
         csuo: "in a long chain of sounds, often seven", jsuo: "three times, quickly"
     },
@@ -63,14 +63,19 @@ const EN = {
         return [`Brush quickly across ${from && to ? `strings ${from} to ${to}` : "neighbouring strings"}${hand ? `, with ${hand}` : part.place === "s" ? ", leaving them open" : ""}.`,
             ...this.extras(part)].join(" ")
     },
+    slide(part) {       // 上 or 下 on its own
+        const where = part.slideHui ? ` ${this.position(part.slideHui, part.slideTenth).replace(/^at/, "to")}` : ""
+        return `Slide ${part.single === "s" ? "up" : "down"}${where}${part.tone ? ", gently as in 绰" : ""}.`
+    },
     single: (hint, hand) => `${hint}.${hand ? ` It is ${hand}.` : ""}`
 }
 
 const ZH = {
-    fingers: { da: "大指", sh: "食指", zh: "中指", mi: "名指" },
+    fingers: { da: "大指", sh: "食指", zh: "中指", mi: "名指", gui: "跪指" },
     strokes: {
         g: "右手中指向内弹", t: "右手食指向外弹", m: "右手食指向内弹", i: "右手中指向外弹", b: "右手大指向内弹", u: "右手大指向外弹",
-        d: "右手名指向内弹", z: "右手名指向外弹", mt: "右手食指先向内再向外弹", gi: "右手中指先向内再向外弹", mg: "右手食指向内，接着中指向内弹"
+        d: "右手名指向内弹", z: "右手名指向外弹", mt: "右手食指先向内再向外弹", gi: "右手中指先向内再向外弹", mg: "右手食指向内，接着中指向内弹",
+        dz: "右手名指先向内再向外弹"
     },
     series: { j: "先抹后勾，快速连弹两声", csuo: "连着弹好几声，常见的是七声", jsuo: "快速连弹三声" },
     tones: { fa: "用泛音", ch: "左手从下方滑上来，到位得声", zhu: "左手从上方滑下来，到位得声" },
@@ -105,6 +110,9 @@ const ZH = {
         const [from, to] = part.inner, hand = this.left(part)
         return `${[from && to ? `从${HAN[from]}弦快速连着弹到${HAN[to]}弦` : "快速连着弹过相邻的几根弦", hand, ...this.extras(part)].filter(Boolean).join("，")}。`
     },
+    slide(part) {
+        return `${part.tone ? "带绰，" : ""}往${part.single === "s" ? "上" : "下"}走${part.slideHui ? `到${this.position(part.slideHui, part.slideTenth)}` : ""}。`
+    },
     single(hint, hand, part) {
         return `${hint}。${hand ? `${this.left(part)}。` : ""}`
     }
@@ -121,6 +129,8 @@ export function read(text, lang, meanings = {}) {
         said.push(words.li(first))
     else if (first.single === "zhi" && first.inner[1])
         said.push(lang === "zh" ? `拂到${HAN[first.inner[1]]}弦为止。` : `Up to string ${first.inner[1]}, after 拂.`)
+    else if (first.single === "s" || first.single === "x")
+        said.push(words.slide(first))
     else if (first.single) {
         const sign = pages(write({ ...mark, start: false, stop: false, end: false }), 0).flatMap(page => page.items).find(item => item.field === "single" && item.checked)
         const hand = EN.hand(first)
