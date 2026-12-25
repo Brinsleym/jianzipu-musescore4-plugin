@@ -68,6 +68,11 @@ h2 { font-size: clamp(2.1rem, 3.9vw, 3.75rem); line-height: 1 }
 .button.light:hover { background: #fff; color: var(--seal-dark) }
 
 /* ---- Top ---- */
+.site { display: flex; align-items: center; gap: 0 clamp(18px, 2.4vw, 36px); max-width: 1480px; margin-inline: auto; padding: 4px var(--side); box-shadow: 0 1px var(--rule), 50vw 1px var(--rule), -50vw 1px var(--rule); font-size: 1rem }
+.site a { display: inline-flex; align-items: center; gap: .55em; min-height: 40px; color: var(--muted); font-weight: 500; text-decoration: none; white-space: nowrap }
+.site a:first-child { margin-right: auto; color: var(--ink); font-weight: 700 }
+.site a:hover { color: var(--seal) }
+.site svg { width: 14px; fill: none; stroke: var(--seal); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; max-width: 1480px; margin-inline: auto; padding: 18px var(--side) }
 .top a { text-decoration: none }
 .top .name { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 700; white-space: nowrap }
@@ -204,14 +209,27 @@ h2 { font-size: clamp(2.1rem, 3.9vw, 3.75rem); line-height: 1 }
 .install .prose { grid-column: 2 }
 
 /* ---- Bottom ---- */
-.bottom { padding-block: clamp(48px, 6vw, 88px); background: var(--lacquer); color: #d8d3ce; font-size: 1.0625rem }
-:lang(zh) .bottom { font-size: 1rem }
-.bottom .wrap { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 36px clamp(36px, 8vw, 140px) }
-.bottom a:hover { color: #fff }
+.credits { padding-block: clamp(40px, 4.5vw, 68px); border-top: 1px solid var(--rule); font-size: 1.0625rem }
+:lang(zh) .credits { font-size: 1rem }
+.credits .wrap { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 36px clamp(36px, 8vw, 140px) }
+.credits ul { margin-top: -7px }
+.credits li a { display: inline-block; padding-block: 7px; text-decoration: none }
+.credits li a:hover { text-decoration: underline }
+
+/* Laid out like the footer of brinsleymorrison.com, with the same measures */
+.bottom { padding: 96px 20px 60px; background: var(--lacquer); color: #bdb7b1; font-size: 1.0625rem; line-height: 1.5; text-align: center }
+.bottom a { color: var(--paper); text-decoration: none }
+.bottom nav a:hover, .bottom p a:hover { text-decoration: underline; text-decoration-color: var(--seal); text-decoration-thickness: 2px; text-underline-offset: .35em }
 .bottom :focus-visible { outline-color: #fff }
-.bottom ul { margin-top: -7px }
-.bottom li a { display: inline-block; padding-block: 7px; text-decoration: none }
-.bottom li a:hover { text-decoration: underline }
+.social { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-bottom: 32px }
+.social a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--paper); transition: transform .25s }
+.social a:hover { transform: scale(.9) }
+.social svg { width: 16px; fill: var(--seal) }
+.bottom nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 48px }
+.bottom nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.125rem; font-weight: 700 }
+:lang(zh) .bottom, :lang(zh) .bottom nav a { font-size: 1rem }
+.bottom p { margin-top: 10px }
+.bottom p a { font-weight: 500 }
 
 .missing { min-height: 70vh; padding-block: 8vh var(--gap); line-height: 2.2 }
 .missing .jzp { font-size: 11rem; line-height: 1.2; color: var(--seal) }
@@ -319,7 +337,9 @@ pre code { overflow-wrap: normal }
 
 @media (max-width: 860px) {
     :root { --gap: 84px }
-    .hero > div.wrap, .opening .wrap:first-child, .intro, .split, .install, .use, .signs, .try, .built .wrap, .fontcall .wrap, .bottom .wrap, .sheet { grid-template-columns: minmax(0, 1fr) }
+    .bottom { padding-block: 60px }
+    .bottom nav { column-gap: 24px }
+    .hero > div.wrap, .opening .wrap:first-child, .intro, .split, .install, .use, .signs, .try, .built .wrap, .fontcall .wrap, .credits .wrap, .sheet { grid-template-columns: minmax(0, 1fr) }
     .install .prose { grid-column: 1 }
     .split .prose { padding-top: 0 }
     .hero h1 { max-width: 12em }
@@ -345,6 +365,8 @@ pre code { overflow-wrap: normal }
 }
 
 @media (max-width: 620px) {
+    .site a + a { display: none }           /* they are at the bottom of the page */
+    .bottom p { font-size: .9375rem }
     .top { flex-wrap: wrap; padding-top: 12px }
     .top nav { flex: 1 0 100%; justify-content: space-between; border-top: 1px solid var(--rule) }
     .written { grid-template-columns: 148px minmax(0, 1fr); gap: 18px }

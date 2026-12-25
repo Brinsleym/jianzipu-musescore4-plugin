@@ -7,6 +7,11 @@ export default {
     skip: "Skip to the content",
     menu: "Main",
     nav: { font: "The font", guide: "Guide", language: "中文" },
+    brinsley: {
+        menu: "Brinsley Morrison", back: "Back to brinsleymorrison.com", compositions: "Compositions", blog: "Blog", about: "About me",
+        email: "Email", privacy: "Privacy Policy"
+    },
+    about: "About this project",
     missing: {
         title: "Page not found", description: "This page does not exist.",
         heading: "This page doesn't exist", home: "The plugin", font: "The font"
@@ -158,7 +163,7 @@ export default {
         }
     },
 
-    footer: ({ lang }) => `<div class="prose">
+    credits: ({ lang }) => `<div class="prose">
 <p>Jianzipu Notation grew out of Frank Leng's <a href="https://github.com/franklenglw/Guqin">Guqin JianZiPu Editor</a> for MuseScore 3 and Yijun Hu's <a href="https://github.com/Adrakaris/guqin-jianzipu-font">Noto Qin Jianzipu</a> font. It is an independent project, not affiliated with or endorsed by MuseScore.</p>
 <p>The code is under the GNU GPL v3 and the font under the SIL Open Font License 1.1. Both were made with the help of AI, and so was this page. If a character or an explanation looks wrong, please <a href="${REPO}/issues/new/choose">open an issue</a>.</p>
 </div>

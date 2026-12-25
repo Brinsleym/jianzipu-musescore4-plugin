@@ -26,6 +26,11 @@ assert.equal(await visit("/", "CN", { "Sec-Fetch-Site": "same-origin" }), "page 
 assert.equal(await visit("/font", "CN", { "Referer": `${SITE}/zh/font` }), "page /font")
 assert.equal(await visit("/", "CN", { "Referer": "not an address" }), "/zh")
 
+// The English pages of brinsleymorrison.com link to the English pages here
+assert.equal(await visit("/", "CN", { "Sec-Fetch-Site": "same-site" }), "page /")
+assert.equal(await visit("/font", "CN", { "Referer": "https://www.brinsleymorrison.com/" }), "page /font")
+assert.equal(await visit("/", "CN", { "Referer": "https://www.brinsleymorrison.com.example.org/" }), "/zh")
+
 // Everybody else, and every other page
 for (const country of ["GB", "US", "TW", "HK", "SG", "T1", undefined])
     assert.equal(await visit("/", country), "page /")
