@@ -2,7 +2,7 @@
 
 [中文](README.zh-CN.md)
 
-The showcase website: a page about the plugin and one about the font, both in English and Chinese. It is plain HTML, CSS and JavaScript without any packages. A small script puts the pages together:
+The code of <https://jianzipu.brinsleymorrison.com>: a page about the plugin and one about the font, both in English and Chinese. It is plain HTML, CSS and JavaScript without any packages. A small script puts the pages together:
 
 ```shell
 node website/build.mjs --serve
