@@ -101,3 +101,7 @@ This is an independent project, not affiliated with or endorsed by MuseScore.
 ## License
 
 The code is licensed under the [GNU General Public License v3.0](LICENSE) and the fonts under the [SIL Open Font License 1.1](plugin/Guqin/fonts/OFL.txt).
+
+## AI disclaimer
+
+This project was made with the help of AI. The code, the scripts that draw the font and the documentation, including the Chinese pages, were written with Claude by Anthropic. There may be mistakes, so if a character, an explanation or a translation looks wrong, please [open an issue](https://github.com/Brinsleym/jianzipu-musescore4-plugin/issues/new/choose).

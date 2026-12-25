@@ -99,3 +99,7 @@ macOS 和 Linux 要手动复制文件，步骤写在[安装说明](docs/installa
 ## 许可证
 
 代码采用 [GNU 通用公共许可证 v3.0](LICENSE)，字体采用 [SIL 开放字体许可证 1.1](plugin/Guqin/fonts/OFL.txt)。
+
+## AI 使用说明
+
+这个项目是在 AI 协助下完成的。代码、画字体的脚本和文档（包括中文页面）都是用 Anthropic 的 Claude 协助写的。里面可能有错，如果觉得哪个减字、解释或译文不对，请[提一个 issue](https://github.com/Brinsleym/jianzipu-musescore4-plugin/issues/new/choose)。
