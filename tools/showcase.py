@@ -156,7 +156,7 @@ def series():
 def positions():
     """The left-hand fingers with every hui, and again with tenths."""
     rows = [[shape(f"\\3g/{finger}^{hui}{tenth}")[1:2] for hui in range(1, 14)]
-            for tenth in (0, 1) for finger, tenth in zip(("da", "sh", "zh", "mi"), ("/6", "/3", "/b", "/8") if tenth else [""] * 4)]
+            for tenth in (0, 1) for finger, tenth in zip(("da", "sh", "zh", "mi", "gui"), ("/6", "/3", "/b", "/8", "/4") if tenth else [""] * 5)]
     return grid(rows, 73, 56, .066, edge=14)
 
 
@@ -168,8 +168,8 @@ def pinches():
 
 def signs():
     """The characters that stand on their own, and the sign for a repeat."""
-    names = "yin nao zhu dou jin tui fu tan tuo dai qia zhua fan fanz li sr1 tc3s zhi".split()
-    rows = [["\\" + n for n in names[:10]], ["\\" + n for n in names[10:]] + ["]"]]
+    names = "yin nao zhu dou jin tui fu tan tuo dai qia zhua fan fanz li sr1 tc3s zhi s-z7-9 x-z10 s/ch-z5-9".split()
+    rows = [["\\" + n for n in names[:11]], ["\\" + n for n in names[11:]] + ["]"]]
     return grid(rows, 104, 118, .1)
 
 

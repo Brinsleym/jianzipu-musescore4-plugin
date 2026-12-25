@@ -9,7 +9,7 @@ def toned(b,st,s,t,tone,deep,roof=None,n=None,low=False):
         return P+[w]
     if tone=='ch' and st in('f','j'): return heap(st,s,b,t*LIGHT.get(st,1),aside=t*.84)
     if tone=='ch':
-        roof=roof or b.y1; k=min(.17*b.h+25,150); c=Box(b.x0,b.y0,b.x1,b.y1-k*{'g':.62,'m':.8,'mt':.8,'mg':.8,'z':.85}.get(st,1.02))
+        roof=roof or b.y1; k=min(.17*b.h+25,150); c=Box(b.x0,b.y0,b.x1,b.y1-k*{'g':.62,'m':.8,'mt':.8,'mg':.8,'z':.85,'dz':.85}.get(st,1.02))
         P=bottom(st,s,c,t*.96,n,deep=deep,low=low); F=field(union(*P)); tt=min(t*.84,.42*k)
         # as low as it can go, with its top at the roof
         x0,x1=(b.x0+.56*b.w,b.x0+.80*b.w) if st!='u' else (b.x0+.12*b.w,b.x0+.36*b.w)

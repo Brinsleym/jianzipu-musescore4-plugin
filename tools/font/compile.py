@@ -88,9 +88,11 @@ def glyph(cs,dx=0):
             else: off.append((x+dx,y))
         pen.closePath()
     return pen.glyph()
-def part(base,dx):
-    pen=TTGlyphPen({base:None}); pen.addComponent(base,(1,0,0,1,dx,0)); return pen.glyph()
-STS=['','g','t','m','i','b','u','d','z','mt','mg','gi','f','j','csuo','jsuo']; TONES=('ch','zhu')
+def part(*at):
+    'made of other letters: name, dx, dy; name, dx, dy ...'
+    if len(at)==2: at+=(0,)
+    B=[at[i:i+3] for i in range(0,len(at),3)]; pen=TTGlyphPen({b[0]:None for b in B}); [pen.addComponent(b,(1,0,0,1,x,y)) for b,x,y in B]; return pen.glyph()
+STS=['','g','t','m','i','b','u','d','z','mt','mg','gi','dz','f','j','csuo','jsuo']; TONES=('ch','zhu')
 SINGLE=['yin','nao','zhu','dou','jin','tui','fu','tan','tuo','fan','fanz','dai','qia','zhua','tc3s']
 MARK={'[':('m.start',LSB-20,35),'.':('m.stop',LSB+20,LSB),']':('m.end',LSB+15,LSB)}      # the marks beside a character: their letter, and the room before and after them
 def g(n): return n.replace('..','._.').replace('..','._.') .rstrip('.') if False else 'x'+n.replace('.','_')
@@ -146,6 +148,10 @@ def build(R,out):
             d,h,t=k[1:]; h='' if h=='0' else h; t='' if t=='0' else t
             lig[('-'+d if d else '')+('-w' if h=='w' else '-z'+h if h else '')+('-'+t if t else '')]=n
             if not d and h and h!='w' and not t and int(h)<10: lig['-'+h]=n
+            if d:                                        # 上 and 下 on their own, also with 绰 above
+                for c in('','/ch'):
+                    m=f'so{c[1:]}.{d}.{k[2]}.{k[3]}'; e=('-w' if h=='w' else '-z'+h if h else '')+('-'+t if t else ''); lig[f'\\{d}{c}{e}']=m
+                    if h and h!='w' and not t and int(h)<10: lig[f'\\{d}{c}-{h}']=m
     lig['||']='cuo'; lig['|f']='fcuo'; lig['\\|f']='fcuo'; lig['/fa']='fa.top'; lig['/ch']='t.ch'; lig['/zhu']='t.zhu'
     fea=['languagesystem DFLT dflt;','languagesystem latn dflt;','languagesystem hani dflt;','lookup make useExtension {']
     for s,n in sorted(lig.items(),key=lambda e:(e[0][0],-len(e[0]),e[0])): fea.append(f'  sub {U(s)} by {g(n)};')
@@ -193,6 +199,13 @@ def build(R,out):
       "  sub [@HANDL @HANDR] [xt_ch xt_zhu xfa_top]' lookup gone;","  sub @HL [xt_ch xt_zhu]' lookup gone;","  sub @HR [xt_ch xt_zhu]' lookup gone;",
       "  sub @DONE [xt_ch xt_zhu]' lookup gone;","  sub @DONE @ALLL [xt_ch xt_zhu]' lookup gone;","  sub @HFAL xfa_top' lookup fa_l;","  sub @HFAR xfa_top' lookup fa_r;","  sub @ALLL xfa_top' lookup fa_up;","} follow;"]
     for a in range(1,8): add(g(f'to.{a}'),part(g(f'zhi.{a}'),-LSB),300+120)      # beside 拂, where a slide stands
+    # a slide on its own is the same column; 绰 above it moves it down, and rises itself where the column is long
+    x0,x1=min(q[0] for c in D['t.ch'] for q in c),max(q[0] for c in D['t.ch'] for q in c); k=.72; w=(x1-x0)*k; up=[[(k*(x-x0),900+k*(y-900),on) for x,y,on in c] for c in D['t.ch']]; add('up',glyph(up),0)
+    tall=900-min(q[1] for c in up for q in c)+24
+    for n in SL:
+        if n.startswith('sl..'): continue
+        low=min(q[1] for c in D[n] for q in c); dy=round(min(tall,max(0,low+300))); add(g('so'+n[2:]),part(g(n),LSB),EDGE[n]+2*LSB)
+        add(g('soch'+n[2:]),part('up',LSB+round((EDGE[n]-w)/2),round(tall)-dy,g(n),LSB,-dy),EDGE[n]+2*LSB)
     # a slide on the left string goes to the left of the pinch
     single('sl_l',[(g(n),'n'+g(n)) for n in SL]); fea+=["lookup slides useExtension {","  sub @SL' lookup sl_l @P;","} slides;"]
     for n in SL: add('n'+g(n),part(g(n),-330),0)

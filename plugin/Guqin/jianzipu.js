@@ -37,7 +37,8 @@ var SERIES = [
 var DOUBLE_STROKES = [
     { value: "mt", name: "抹挑 mo tiao", hint: "Index finger, inward then outward" },
     { value: "mg", name: "抹勾 mo gou", hint: "Index finger inward, then middle finger inward" },
-    { value: "gi", name: "勾剔 gou ti", hint: "Middle finger, inward then outward" }
+    { value: "gi", name: "勾剔 gou ti", hint: "Middle finger, inward then outward" },
+    { value: "dz", name: "打摘 da zhai", hint: "Ring finger, inward then outward" }
 ]
 
 var PINCHES = [
@@ -52,7 +53,8 @@ var FINGERS = [
     { value: "da", name: "大 da", hint: "Left thumb" },
     { value: "sh", name: "食 shi", hint: "Left index finger" },
     { value: "zh", name: "中 zhong", hint: "Left middle finger" },
-    { value: "mi", name: "名 ming", hint: "Left ring finger" }
+    { value: "mi", name: "名 ming", hint: "Left ring finger" },
+    { value: "gui", name: "跪 gui", hint: "Left ring finger, bent, pressing with the back of its last joint" }
 ]
 
 var TONES = [
@@ -74,6 +76,8 @@ var SINGLES = [
     { value: "dou", name: "逗 dou", hint: "Quick slide up and back as the note is plucked" },
     { value: "jin", name: "进 jin", hint: "Slide up to the next position" },
     { value: "tui", name: "退 tui", hint: "Slide down to the next position" },
+    { value: "s", name: "上 shang", hint: "Slide up, under the note that it reaches" },
+    { value: "x", name: "下 xia", hint: "Slide down, under the note that it reaches" },
     { value: "fu", name: "复 fu", hint: "Return to the previous position" },
     { value: "tan", name: "淌 tang", hint: "Slow slide down" },
     { value: "tuo", name: "拖 tuo", hint: "Drag the finger along the string" },
@@ -113,26 +117,26 @@ function emptyPart() {
         place: "", finger: "",      // place: open string or stay
         hui: "", tenth: "",         // position 7.6 is hui 7, tenth 6
         tone: "",
-        slide: "", slideHui: "", slideTenth: ""
+        slide: "", slideHui: "", slideTenth: ""      // the two positions also belong to 上 or 下 on its own
     }
 }
 
 function parsePart(text) {
     var part = emptyPart()
-    var head = /^\\([1-7])?(mt|mg|gi|csuo|jsuo|[gtmbiudzfj])?(?=[\/^-]|$)/.exec(text)
+    var head = /^\\([1-7])?(mt|mg|gi|dz|csuo|jsuo|[gtmbiudzfj])?(?=[\/^-]|$)/.exec(text)
     if (head && (head[1] || (head[2] && !find(DOUBLE_STROKES, head[2])))) {
         part.string = head[1] || ""
         part.stroke = head[2] || ""
     } else {
-        head = /^\\(tc3s|fanz|fan|sr1|yin|nao|zhua|zhu|dou|jin|tui|fu|tan|tuo|dai|qia|tao|li|zhi)(?=[\/^-]|$)/.exec(text)
+        head = /^\\(tc3s|fanz|fan|sr1|yin|nao|zhua|zhu|dou|jin|tui|fu|tan|tuo|dai|qia|tao|li|zhi|s|x)(?=[\/^-]|$)/.exec(text)
         if (!head)
             return null
         part.single = head[1] === "tao" ? "qia" : head[1]   // two spellings of one character
     }
 
     var rest = text.substring(head[0].length)
-    var token = /^(?:\/(jiu|wai|zhu|ch|da|fa|mi|sh|zh|1[0-3]|[1-9]|b|s)|\^(1[0-3]|[1-9])|-z(1[0-3]|[1-9])|-([1-9bwsx])|-zhi-([1-7]))/
-    var upper = "", lower = ""
+    var token = /^(?:\/(jiu|wai|gui|zhu|ch|da|fa|mi|sh|zh|1[0-3]|[1-9]|b|s)|\^(1[0-3]|[1-9])|-z(1[0-3]|[1-9])|-([1-9bwsx])|-zhi-([1-7]))/
+    var sliding = isSlide(part), upper = "", lower = ""
     while (rest) {
         var m = token.exec(rest)
         if (!m)
@@ -149,11 +153,11 @@ function parsePart(text) {
         } else if (m[5]) {
             part.until = m[5]
         } else if (m[3]) {
-            if (part.slide) part.slideHui = m[3]
+            if (sliding || part.slide) part.slideHui = m[3]
             else part.inner[0] = m[3]
         } else if (m[4] === "s" || m[4] === "x") {
             part.slide = m[4]
-        } else if (part.slide) {
+        } else if (sliding || part.slide) {
             if (m[4] === "w") part.slideHui = "w"
             else part.slideTenth = m[4]
         } else {
@@ -170,11 +174,18 @@ function parsePart(text) {
     return isDrawn(part) ? part : null
 }
 
-// Whether the font draws the parts of 拂, 蠲, 长锁, 急锁 and 至 together
+// 上 or 下 on its own
+function isSlide(part) {
+    return part.single === "s" || part.single === "x"
+}
+
+// Whether the font draws the parts of a slide on its own, 拂, 蠲, 长锁, 急锁 and 至 together
 function isDrawn(part) {
     var series = find(SERIES, part.stroke)
     if (part.until && !(part.stroke === "f" && part.string))
         return false
+    if (isSlide(part))
+        return !(part.place || part.finger || part.hui || part.tenth || part.slide) && (!part.tone || part.tone === "ch")
     if (part.single === "zhi")
         return !part.inner[0] && Number(part.inner[1] || 1) <= 7
             && !(part.place || part.finger || part.hui || part.tenth || part.tone || part.slide)
@@ -188,7 +199,7 @@ function isDrawn(part) {
 // 长锁, 急锁, 蠲 on two strings and 拂 with its last string fill the whole character
 function canPinch(part) {
     var series = find(SERIES, part.stroke)
-    return part.single !== "zhi" && !(series && (series.alone || part.inner[1] || part.until))
+    return part.single !== "zhi" && !isSlide(part) && !(series && (series.alone || part.inner[1] || part.until))
 }
 
 function writePart(part) {
@@ -201,8 +212,8 @@ function writePart(part) {
     if (part.tenth) s += "/" + part.tenth
     if (part.tone) s += "/" + part.tone
     if (part.until) s += "-zhi-" + part.until
-    if (part.slide) {
-        s += "-" + part.slide
+    if (part.slide || isSlide(part)) {
+        if (part.slide) s += "-" + part.slide
         if (part.slideHui) s += part.slideHui === "w" ? "-w" : "-z" + part.slideHui
         if (part.slideTenth) s += "-" + part.slideTenth
     }
@@ -313,8 +324,14 @@ function choose(text, field, value, half) {
             part.tone = ""
         break
     case "single":
-        mark.parts[mark.parts.indexOf(part)] = emptyPart()
-        partOf(mark, half).single = value
+        var fresh = emptyPart()
+        fresh.single = value
+        if (isSlide(part) && isSlide(fresh)) {       // only the direction changes
+            fresh.tone = part.tone
+            fresh.slideHui = part.slideHui
+            fresh.slideTenth = part.slideTenth
+        }
+        mark.parts[mark.parts.indexOf(part)] = fresh
         break
     case "inner0":
     case "inner1":
@@ -397,7 +414,7 @@ function item(field, value, current, glyph, name, hint, unit) {
     return { field: field, value: value, checked: current === value, glyph: glyph, name: name, hint: hint || "", unit: unit || "" }
 }
 
-// One kind of choice, in one row or two
+// One kind of choice, in one row or more
 function page(title, items, columns) {
     return { title: title, items: items, columns: columns || items.length }
 }
@@ -441,7 +458,7 @@ function positionPages(part) {
 }
 
 function slidePages(part) {
-    if (!part.slide)
+    if (!part.slide && !isSlide(part))
         return []
     return huiPages("slideHui", part.slideHui, part.slideTenth, {
         title: "Slide to hui", name: "Slide to hui", hui: "-z",
@@ -459,7 +476,7 @@ function handPage(part) {
 }
 
 function signPage(part) {
-    return page("Signs", items("single", SINGLES, part.single, function(v) { return "\\" + v }), 9)
+    return page("Signs", items("single", SINGLES, part.single, function(v) { return "\\" + v }), 7)
 }
 
 // The same for both strings of a pinch
@@ -490,6 +507,10 @@ function characterPages(mark, part) {
         return [stringPage("String", "inner0", part.inner[0], "-z"), signPage(part)]
     if (part.single === "zhi")
         return [stringPage("Last string", "inner1", part.inner[1], "-zhi-"), signPage(part)]
+    if (isSlide(part)) {
+        return [page("Slide", items("single", SINGLES.filter(function(s) { return isSlide({ single: s.value }) }), part.single, function(v) { return "\\" + v })
+            .concat(items("tone", [TONES[1]], part.tone, function(v) { return "/" + v })))].concat(slidePages(part), [signPage(part)])
+    }
     if (part.single === "qia")      // the finger that holds, and where
         return [signPage(part), page("Left hand", items("finger", FINGERS, part.finger, function(v) { return "/" + v }))]
             .concat(positionPages(part))
@@ -573,7 +594,7 @@ function paletteCells() {
     addSingles(["zhi", "li"])
     PINCHES.forEach(function(p) { add(common, write({ parts: [emptyPart(), emptyPart()], pinch: p.value }), p.name + ": " + p.hint) })
     addSingles(["tc3s", "sr1", "fan", "fanz"])
-    addSingles(["yin", "nao", "zhu", "dou", "jin", "tui", "fu", "tan", "tuo", "dai", "qia", "zhua"])
+    addSingles(["yin", "nao", "zhu", "dou", "jin", "tui", "s", "x", "fu", "tan", "tuo", "dai", "qia", "zhua"])
     MARKS.forEach(function(m) { add(common, m.glyph, m.name + ": " + m.hint) })
 
     STROKES.concat(DOUBLE_STROKES, SERIES).forEach(function(s) {

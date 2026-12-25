@@ -3,7 +3,7 @@ were, and nearer than 10 units, the smallest step that clears it is taken off a 
 import json,sys,time
 from build import *
 import bot,jz
-HOLD=('勹','厂','乇','𠃌','丁','尸','乚','木','口.open')
+HOLD=('勹','厂','乇','𠃌','𠃌.z','丁','丁.z','尸','乚','木','口.open')
 def poly_(A): p=skia.Path(); p.addPoly([skia.Point(float(x),float(y)) for x,y in A],True); return p
 def was(ch,b,t,f,k): 
     k={a:v for a,v in k.items() if a!='clip'}; return jz.fit(ch,b[0],(b[1]+b[3])/2,b[2],None,t,**k) if f else jz.fit(ch,*b,t,**k)

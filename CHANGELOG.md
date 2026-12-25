@@ -15,6 +15,9 @@ This project follows [Semantic Versioning](https://semver.org), and this file fo
 - 蠲 can have two strings, as in 散蠲二三.
 - 长锁 and 急锁. Alone they are small signs. With a string they are a whole character that can have a position.
 - The popup's **Right hand** page has the four new techniques. A page for the last string follows 拂, and one for the second string follows 蠲.
+- 打摘, the ring finger inward and then outward, on every string.
+- 跪, the bent ring finger. It can stand wherever 大, 食, 中 and 名 can, with every hui and tenth, and in pinches.
+- 上 and 下 on their own, to stand under the note that a slide reaches, as in 上七九. 绰 can stand above them.
 
 ### Changed
 

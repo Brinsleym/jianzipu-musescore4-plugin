@@ -26,7 +26,7 @@ DATA = json.loads(subprocess.run(
             strokes: pick(J.STROKES), doubles: pick(J.DOUBLE_STROKES), series: pick(J.SERIES), pinches: pick(J.PINCHES),
             fingers: pick([J.OPEN, ...J.FINGERS, J.STAY]), tones: pick(J.TONES), slides: pick(J.SLIDES),
             singles: pick(J.SINGLES), marks: J.MARKS, numerals: J.NUMERALS,
-            popup: [...new Set(["\\\\li", "||", "\\\\1f", "\\\\2j", "\\\\zhi"].concat(["\\\\g", ...[1, 2, 3, 4, 5, 6, 7].map(i => "\\\\" + i)].map(t => t + "/da^7-s-z7"))
+            popup: [...new Set(["\\\\li", "||", "\\\\1f", "\\\\2j", "\\\\zhi", "\\\\s"].concat(["\\\\g", ...[1, 2, 3, 4, 5, 6, 7].map(i => "\\\\" + i)].map(t => t + "/da^7-s-z7"))
                 .flatMap(t => J.pages(t)).flatMap(p => p.items).map(i => i.glyph))] }))"""],
     cwd=ROOT, check=True, capture_output=True, encoding="utf-8").stdout)
 
@@ -139,7 +139,9 @@ def reference(say, other):
           + [("slides-to", "\\3g/da^9-s-z7-6", "上七六", "Slide up to hui 7 and 6 tenths")])
     table("Signs of their own", "Left-hand ornaments and other signs that stand between the notes.",
           rows("singles", lambda v: "\\" + v)
-          + [("singles-qia-at", "\\qia/mi^10", "名十掐起", "掐起 while the left ring finger holds hui 10")])
+          + [("singles-qia-at", "\\qia/mi^10", "名十掐起", "掐起 while the left ring finger holds hui 10"),
+             ("singles-s-to", "\\s-z7-9", "上七九", "Slide up to hui 7 and 9 tenths"),
+             ("singles-s-ch", "\\s/ch-z5-9", "绰上五九", "The same to hui 5 and 9 tenths, with 绰 above")])
     table("Repeats and phrases", "They stand beside a character, here string 3, or alone.",
           [(f"marks-{e['value']}", {"start": "[\\3g", "stop": "\\3g.", "end": "\\3g]"}[e["value"]], e["name"], e["hint"])
            for e in DATA["marks"]])

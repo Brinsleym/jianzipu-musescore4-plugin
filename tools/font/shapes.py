@@ -12,13 +12,13 @@ def until(n):
     return [fit('一',0,882,300,None,44),fit('厶',20,640,280,838,40)]+([digit(n,Box(0,370,300,600),44)] if n else [])
 def main(st,s,stage,tone):
     if stage=='p' and st in('csuo','jsuo') and not s: return small(st)
-    if stage=='p': return toned(PB,st,s,82 if st not in('mt','mg','gi') else 80,tone,1)
+    if stage=='p': return toned(PB,st,s,82 if st not in('mt','mg','gi','dz') else 80,tone,1)
     if stage=='o':
         y={'g':664,'m':690,'t':672 if s in(1,2,6,7) else 634,'mt':684,'mg':684,'u':636,'f':650,'j':655,'csuo':640,'jsuo':640}.get(st) or 622
         if tone: y=min(y,630)
         return toned(Box(0,-210,W,y),st,s,75,tone,.6,roof=632)
     y=TOPS.get(st) or (389 if s in(6,7) else 385)
-    return toned(Box(0,-300-(50 if tone=='ch' and st in('i','gi','mg','mt','z') else 0),W,y),st,s,69,tone,.6,roof=389,low=True)
+    return toned(Box(0,-300-(50 if tone=='ch' and st in('i','gi','mg','mt','z','dz') else 0),W,y),st,s,69,tone,.6,roof=389,low=True)
 HTOP={k:172 for k in('g','m','t','mt','mg','u','z')}
 def half(st,s,stage,tone):
     if stage=='p': b=Box(0,-300,HW,515)
@@ -26,6 +26,7 @@ def half(st,s,stage,tone):
     else: b=Box(0,-300,HW,HTOP.get(st) or (172 if s in(6,7) else 168))
     if not st: b=roomy(s,b)
     roof={'p':b.y1,'o':326,'l':172}[stage]
+    if st=='dz': b=Box(b.x0,b.y0-30,b.x1,b.y1)
     if tone=='fa': 
         P=bottom(st,s,Box(b.x0,b.y0,b.x1,b.y1-85),54,deep=0); y=field(union(*P))
         return P+[place(lambda *q:FA(*q,44),(100,30,330,roof),y,16,cost=(3,.2,3,9),step=(14,14,14,5))]
@@ -57,7 +58,7 @@ def shape(name):
     if name=='fa.half': return [FA(100,392,330,520,44)]
     if name=='t.ch': return [fit('⺊',500,640,700,900,66)]
     if name=='t.zhu': return [fit('氵',-160,20,20,760,70)]
-FGS=('','da','sh','zh','mi'); HUI=[0]+list(range(1,14)); TEN=[0]+list(range(1,10))+['b']
+FGS=('','da','sh','zh','mi','gui'); HUI=[0]+list(range(1,14)); TEN=[0]+list(range(1,10))+['b']
 def lefts():
     for f in FGS:
         for h in HUI:

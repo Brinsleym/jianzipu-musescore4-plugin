@@ -28,9 +28,9 @@ These are the first ten bars of *Jiu Kuang* (酒狂), in columns from right to l
 
 ## Fingers and positions
 
-大 is the left thumb, 亻 the index finger, 中 the middle finger and 夕 the ring finger. The upper four rows go from hui 1 to hui 13. The lower four add tenths: 六 (6), 三 (3), 半 (a half) and 八 (8).
+大 is the left thumb, 亻 the index finger, 中 the middle finger and 夕 the ring finger. ⻊ is 跪, the ring finger bent so that the back of its last joint presses the string. The upper five rows go from hui 1 to hui 13. The lower five add tenths: 六 (6), 三 (3), 半 (a half), 八 (8) and 四 (4).
 
-![The four left-hand fingers with hui 1 to 13, first alone and then with tenths](images/font/positions.svg)
+![The five left-hand fingers with hui 1 to 13, first alone and then with tenths](images/font/positions.svg)
 
 ## Pinches
 
@@ -40,9 +40,9 @@ A pinch is only a little wider than a single character, but it can hold two stri
 
 ## Signs
 
-These stand between the notes, such as 吟, 猱 and 撞. The last one is 从「再作, which sends the player back to the 「. Their names and meanings are in the [character reference](characters.md#signs-of-their-own).
+These stand between the notes, such as 吟, 猱 and 撞. After them come three slides on their own, 上七九, 下十 and 绰上五九, which stand under the note that the slide reaches. The last one is 从「再作, which sends the player back to the 「. Their names and meanings are in the [character reference](characters.md#signs-of-their-own).
 
-![The eighteen signs that stand alone, and the sign for a repeat](images/font/signs.svg)
+![The eighteen signs that stand alone, three slides, and the sign for a repeat](images/font/signs.svg)
 
 ## How a character is made
 
