@@ -45,7 +45,7 @@ def main():
     kai = CHINESE.findall(english) + CHINESE.findall(plugin) + CHINESE.findall("".join(re.findall(r'class=\\?"kai\\?">(.*?)<', chinese)))
     cut(find("LXGWWenKaiTC_400Regular.ttf"), "WenKai-400", "".join(sorted(set(kai))), ["ccmp"])
     # Bold Chinese: headings, buttons and the names in the palette
-    bold = re.findall(r'(?:heading|download|play|stop|link|names|string|ours|plain): (.*)', chinese) + re.findall(r"<b>.*?</b>", chinese)
+    bold = re.findall(r'(?:heading|download|stop|link|names|string|ours|plain): (.*)', chinese) + re.findall(r"<b>.*?</b>", chinese)
     cut(find("NotoSansSC_700Bold.ttf"), "NotoSansSC-700", "".join(sorted(set(CHINESE.findall("".join(bold) + plugin)))), ["ccmp", "palt", "kern"])
 
 

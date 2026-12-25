@@ -16,7 +16,7 @@ This shows the website on <http://localhost:4173> and builds it again whenever y
 build.mjs           Builds the pages. Wraps plugin/Guqin/jianzipu.js, so the popup and the palette on the website follow the plugin
 src/text/           All text, one file for each language
 src/pages/          The structure of the pages
-src/js/, src/css/   The popup, the guqin and its sound, the characters that write themselves, the style
+src/js/, src/css/   The popup, the characters that write themselves, the style
 src/data/           Brush strokes taken from the font, made by tools/assets.py
 public/             Pictures, fonts and the files for Cloudflare, copied as they are
 tools/              Scripts that make src/data and public
@@ -41,18 +41,16 @@ The website belongs to [brinsleymorrison.com](https://www.brinsleymorrison.com).
 
 ## Pictures
 
-The guqin, the close-up and the handbook are 3D renders. `tools/guqin.py` builds the instrument in Blender, `tools/pages.py` prints the pages of the book, and `tools/images.py` makes the sizes that the website loads:
+Brinsley made the picture of the guqin player with an AI image generator. The handbook on the font page is a 3D render: `tools/pages.py` prints its pages and `tools/book.py` builds the scene in Blender. `tools/images.py` makes the sizes that the website loads. For the guqin player, put the original into the folder as `player.png` first.
 
 ```shell
 pip install bpy pillow
 python website/tools/pages.py renders
-python website/tools/guqin.py top renders/top.png 3600 160
-python website/tools/guqin.py close renders/close.png 2560 110
-python website/tools/guqin.py book renders/book.png 2400 90 renders
+python website/tools/book.py renders/book.png 2400 90 renders
 python website/tools/images.py renders
 ```
 
-The red markers on the guqin are drawn by `src/js/strings.js`. Its measures are the ones in `tools/guqin.py`, so change both together. The score of 酒狂 and the full text in the book are not in this repository, only the finished pictures.
+The original of the guqin player, the score of 酒狂 and the full text in the book are not in this repository, only the finished pictures.
 
 `tools/share.mjs` takes the pictures for link previews. It needs Playwright.
 

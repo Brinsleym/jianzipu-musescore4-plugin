@@ -21,11 +21,8 @@ export default {
         guide: "看使用指南",
         version: version => `${version} 版，需要 MuseScore Studio 4.7 以上`,
         square: "红色米字格里的一个减字",
-        listen: "弹一下这个音",
         popup: "插件的弹窗",
-        try: "这就是插件里的弹窗，直接在浏览器里运行，目前只有英文界面。点一点试试，上面的字和下面的琴会跟着变。",
-        guqin: "从上往下看的一张古琴，黑红色的漆，七根弦，外侧一排十三个白色的徽",
-        seen: "弹琴的人看到的方向：一弦离自己最远，白点是十三个徽，从右往左数。",
+        try: "这就是插件里的弹窗，直接在浏览器里运行，目前只有英文界面。点一点试试，减字和旁边的说明会跟着变。",
 
         parts: {
             heading: "减字怎么读",
@@ -40,13 +37,12 @@ export default {
         },
 
         piece: {
-            close: "古琴琴弦的近景，深色漆面上有细细的断纹和白色的徽",
+            player: "暖色的光线里，一只手正在弹古琴，旁边的莲花香炉冒着烟",
             heading: "《酒狂》前八小节",
             text: `<p>《酒狂》相传为阮籍所作。下面是开头八小节，用这个插件写好以后从 MuseScore 里导出。</p>
-<p>点“播放”，浏览器会照着减字把每个音算出来：弹哪根弦，按在什么位置，定弦是 C&nbsp;D&nbsp;F&nbsp;G&nbsp;A&nbsp;c&nbsp;d。只有节奏取自五线谱。这个声音只有网页上有，插件不会改变 MuseScore 的播放。</p>`,
-            play: "播放这八小节", stop: "停止",
+<p>五线谱记的是音高和节奏，下面的减字写的是每个音怎么弹：弹哪根弦，左手按在哪里，右手用什么指法。</p>`,
             score: "《酒狂》前八小节的五线谱，每个音符下面都有减字",
-            credits: "减字依据《神奇秘谱》（1425），徽位按现代谱本标注，节奏依据姚丙炎的打谱。第一到第四小节弹两遍。"
+            credits: "减字依据《神奇秘谱》（1425），徽位按现代谱本标注，节奏依据姚丙炎的打谱。"
         },
 
         inside: {
@@ -161,7 +157,7 @@ export default {
 
     credits: ({ lang }) => `<div class="prose">
 <p>这个插件是在 Frank Leng 给 MuseScore 3 写的 <a href="https://github.com/franklenglw/Guqin">Guqin JianZiPu Editor</a> 和 Yijun Hu 的 <a href="https://github.com/Adrakaris/guqin-jianzipu-font">Noto Qin Jianzipu</a> 字体的基础上做的。这是独立项目，与 MuseScore 官方无关，也未获其认可。</p>
-<p>代码采用 GNU GPL v3，字体采用 SIL 开放字体许可证 1.1。插件、字体和这个网站都是在 AI 协助下完成的，如果觉得哪个减字或者解释不对，请<a href="${REPO}/issues/new/choose">提一个 issue</a>。</p>
+<p>代码采用 GNU GPL v3，字体采用 SIL 开放字体许可证 1.1。插件、字体、这个网站和首页那张弹琴的图片都是在 AI 协助下完成的，如果觉得哪个减字或者解释不对，请<a href="${REPO}/issues/new/choose">提一个 issue</a>。</p>
 </div>
 <ul>
 <li><a href="${REPO}">插件的 GitHub 仓库</a></li>

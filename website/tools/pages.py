@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""The two printed pages of the open book, for guqin.py. Needs rsvg-convert and LXGW WenKai TC for the title.
+"""The two printed pages of the open book, for book.py. Needs rsvg-convert and LXGW WenKai TC for the title.
 
     python website/tools/pages.py <folder> [text file with the spellings]
 

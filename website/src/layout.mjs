@@ -27,10 +27,9 @@ export function grid(size = 1500) {
     return `<g class="grid"><path d="M${-h} ${-h}L${h} ${h}M${h} ${-h}L${-h} ${h}M${-h} 0H${h}M0 ${-h}V${h}"/><rect x="${-h}" y="${-h}" width="${size}" height="${size}"/></g>`
 }
 
-export function picture(context, name, widths, { alt, width, height, sizes = "100vw", className = "", eager = false }) {
+export function picture(context, name, widths, { alt, width, height, sizes = "100vw", className = "" }) {
     const at = w => context.stamp(`img/${name}-${w}.webp`)
-    return `<img class="${className}" src="${at(widths[0])}" srcset="${widths.map(w => `${at(w)} ${w}w`).join(", ")}" sizes="${sizes}" width="${width}" height="${height}" alt="${alt}"${
-        eager ? " fetchpriority=\"high\"" : " loading=\"lazy\" decoding=\"async\""}>`
+    return `<img class="${className}" src="${at(widths[0])}" srcset="${widths.map(w => `${at(w)} ${w}w`).join(", ")}" sizes="${sizes}" width="${width}" height="${height}" alt="${alt}" loading="lazy" decoding="async">`
 }
 
 const icon = path => `<svg viewBox="0 0 512 512" aria-hidden="true"><path d="${path}"/></svg>`

@@ -26,11 +26,8 @@ export default {
         guide: "Read the guide",
         version: version => `Version ${version}, for MuseScore Studio 4.7 or later`,
         square: "A jianzipu character in a red practice square",
-        listen: "Play the note",
         popup: "The plugin's popup",
-        try: "This is the plugin's own popup, running in your browser. Whatever you pick shows up in the character and on the guqin.",
-        guqin: "A black and red lacquered guqin seen from above, with seven strings and thirteen white dots along the far edge",
-        seen: "The guqin as its player sees it. String 1 is the farthest away. The white dots are the thirteen hui, counted from the right.",
+        try: "This is the plugin's own popup, running in your browser. Whatever you pick goes into the character, and the text says how to play it.",
 
         parts: {
             heading: "How to read a character",
@@ -45,13 +42,12 @@ export default {
         },
 
         piece: {
-            close: "The strings of the guqin close up, over dark lacquer with fine cracks and white inlaid dots",
+            player: "A hand plucking the strings of a guqin in warm light, beside a smoking incense burner in the shape of a lotus",
             heading: "Eight bars of Jiu Kuang",
             text: `<p>Jiu Kuang (<span class="kai">酒狂</span>, Wine Mad) is attributed to Ruan Ji, who lived in the third century. This is how it begins, written with the plugin and exported from MuseScore.</p>
-<p>Press play and your browser works out each pitch from the characters: which string, where the finger stops it, and the tuning C&nbsp;D&nbsp;F&nbsp;G&nbsp;A&nbsp;c&nbsp;d. Only the rhythm is taken from the staff. The sound belongs to this page, the plugin doesn't change how MuseScore plays a score.</p>`,
-            play: "Play the eight bars", stop: "Stop",
+<p>The staff gives the pitch and the rhythm. The characters under it say how each note is played: which string, where the left hand stops it and how the right hand plucks it.</p>`,
             score: "The first eight bars of Jiu Kuang on a staff, with a jianzipu character under every note",
-            credits: "The characters follow Shenqi Mipu (<span class=\"kai\">神奇秘谱</span>, 1425), with positions in hui and tenths as in modern editions. The rhythm follows Yao Bingyan. Bars 1 to 4 are played twice."
+            credits: "The characters follow Shenqi Mipu (<span class=\"kai\">神奇秘谱</span>, 1425), with positions in hui and tenths as in modern editions. The rhythm follows Yao Bingyan."
         },
 
         inside: {
@@ -166,7 +162,7 @@ export default {
 
     credits: ({ lang }) => `<div class="prose">
 <p>Jianzipu Notation grew out of Frank Leng's <a href="https://github.com/franklenglw/Guqin">Guqin JianZiPu Editor</a> for MuseScore 3 and Yijun Hu's <a href="https://github.com/Adrakaris/guqin-jianzipu-font">Noto Qin Jianzipu</a> font. It is an independent project, not affiliated with or endorsed by MuseScore.</p>
-<p>The code is under the GNU GPL v3 and the font under the SIL Open Font License 1.1. Both were made with the help of AI, and so was this page. If a character or an explanation looks wrong, please <a href="${REPO}/issues/new/choose">open an issue</a>.</p>
+<p>The code is under the GNU GPL v3 and the font under the SIL Open Font License 1.1. Both were made with the help of AI, and so were this website and its picture of a guqin player. If a character or an explanation looks wrong, please <a href="${REPO}/issues/new/choose">open an issue</a>.</p>
 </div>
 <ul>
 <li><a href="${REPO}">Plugin on GitHub</a></li>
