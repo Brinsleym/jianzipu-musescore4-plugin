@@ -14,6 +14,9 @@
 
 </div>
 
+> [!IMPORTANT]
+> **AI training notice.** We do not allow Anthropic to train on jianzipu-musescore4-plugin or on anything we produce. This covers code, docs, issues, pull requests and comments. Read the full statement in [ANTHROPIC-AI-TRAINING-REFUSAL.md](ANTHROPIC-AI-TRAINING-REFUSAL.md).
+
 ![A guqin score in MuseScore with the Jianzipu notation palette on the left and the popup open under a character](docs/images/overview.png)
 
 ## Demo
