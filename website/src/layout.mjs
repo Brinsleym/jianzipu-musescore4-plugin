@@ -27,10 +27,9 @@ export function grid(size = 1500) {
     return `<g class="grid"><path d="M${-h} ${-h}L${h} ${h}M${h} ${-h}L${-h} ${h}M${-h} 0H${h}M0 ${-h}V${h}"/><rect x="${-h}" y="${-h}" width="${size}" height="${size}"/></g>`
 }
 
-export function picture(context, name, widths, { alt, width, height, sizes = "100vw", className = "", eager = false }) {
+export function picture(context, name, widths, { alt, width, height, sizes = "100vw", className = "" }) {
     const at = w => context.stamp(`img/${name}-${w}.webp`)
-    return `<img class="${className}" src="${at(widths[0])}" srcset="${widths.map(w => `${at(w)} ${w}w`).join(", ")}" sizes="${sizes}" width="${width}" height="${height}" alt="${alt}"${
-        eager ? " fetchpriority=\"high\"" : " loading=\"lazy\" decoding=\"async\""}>`
+    return `<img class="${className}" src="${at(widths[0])}" srcset="${widths.map(w => `${at(w)} ${w}w`).join(", ")}" sizes="${sizes}" width="${width}" height="${height}" alt="${alt}" loading="lazy" decoding="async">`
 }
 
 const icon = path => `<svg viewBox="0 0 512 512" aria-hidden="true"><path d="${path}"/></svg>`
@@ -81,12 +80,12 @@ ${[["Alegreya Sans", "AlegreyaSans-400", 400], ["Alegreya Sans", "AlegreyaSans-5
 <a class="skip" href="#main">${t.skip}</a>
 <header class="top">
 <div class="brand">
-<a class="mark" href="${home(lang)}" tabindex="-1" aria-hidden="true"><img src="${stamp("img/logo.svg")}" width="36" height="36" alt=""></a>
-<a class="name" href="${home(lang)}">Jianzipu Notation</a>
+<img class="mark" src="${stamp("img/logo.svg")}" width="36" height="36" alt="">
+<p class="name">Jianzipu Notation</p>
 <a class="back" href="${brinsley(lang)}" aria-label="${t.brinsley.back}">${arrow}brinsleymorrison.com</a>
 </div>
 <nav aria-label="${t.menu}">
-<a href="${font(lang)}"${page.name === "font" ? " aria-current=\"page\"" : ""}>${t.nav.font}</a>
+${page.name === "font" ? `<a href="${home(lang)}">${t.nav.plugin}</a>` : `<a href="${font(lang)}">${t.nav.font}</a>`}
 <a href="${doc(lang, "usage")}">${t.nav.guide}</a>
 <a href="${REPO}">GitHub</a>
 <a href="${twin}" hreflang="${other === "zh" ? "zh-Hans" : "en"}" lang="${other === "zh" ? "zh-Hans" : "en"}">${t.nav.language}</a>

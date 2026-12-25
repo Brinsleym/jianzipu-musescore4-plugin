@@ -16,7 +16,7 @@ node website/build.mjs --serve
 build.mjs           生成页面。它直接用 plugin/Guqin/jianzipu.js，所以网站上的弹窗和面板会跟着插件变
 src/text/           全部文字，每种语言一个文件
 src/pages/          页面结构
-src/js/、src/css/   弹窗、古琴和它的声音、会自己写的减字，还有样式
+src/js/、src/css/   弹窗、会自己写的减字，还有样式
 src/data/           从字体里取出来的笔画，由 tools/assets.py 生成
 public/             图片、字体和 Cloudflare 用的文件，原样复制
 tools/              生成 src/data 和 public 的脚本
@@ -41,18 +41,16 @@ python website/tools/assets.py
 
 ## 图片
 
-古琴、琴弦近景和琴谱都是三维渲染的。`tools/guqin.py` 在 Blender 里搭出琴，`tools/pages.py` 排书页，`tools/images.py` 生成网站要用的几种尺寸：
+弹琴的那张图片是 Brinsley 用 AI 生成的。字体页上的琴谱是三维渲染的，`tools/pages.py` 排书页，`tools/book.py` 在 Blender 里搭场景。`tools/images.py` 生成网站要用的几种尺寸，弹琴那张的原图要先放进同一个文件夹，文件名是 `player.png`。
 
 ```shell
 pip install bpy pillow
 python website/tools/pages.py renders
-python website/tools/guqin.py top renders/top.png 3600 160
-python website/tools/guqin.py close renders/close.png 2560 110
-python website/tools/guqin.py book renders/book.png 2400 90 renders
+python website/tools/book.py renders/book.png 2400 90 renders
 python website/tools/images.py renders
 ```
 
-琴上的红色标记由 `src/js/strings.js` 画，尺寸和 `tools/guqin.py` 是对应的，要改就一起改。《酒狂》的乐谱和书页上的全文不在仓库里，这里只有做好的图片。
+弹琴那张的原图、《酒狂》的乐谱和书页上的全文不在仓库里，这里只有做好的图片。
 
 `tools/share.mjs` 用来截取分享链接时显示的图片，需要 Playwright。
 
