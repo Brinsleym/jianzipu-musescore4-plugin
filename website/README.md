@@ -18,7 +18,7 @@ src/text/           All text, one file for each language
 src/pages/          The structure of the pages
 src/js/, src/css/   The popup, the guqin and its sound, the characters that write themselves, the style
 src/data/           Brush strokes taken from the font, made by tools/assets.py
-public/             Pictures and fonts, copied as they are
+public/             Pictures, fonts and the files for Cloudflare, copied as they are
 tools/              Scripts that make src/data and public
 ```
 
@@ -56,7 +56,15 @@ The red markers on the guqin are drawn by `src/js/strings.js`. Its measures are 
 
 ## Hosting
 
-`vercel.json` in the main folder tells [Vercel](https://vercel.com) how to build the website, so the project needs no settings there. Any other host can serve `website/dist` too. Set `SITE_URL` to the address of the website for the build, because search engines and link previews need whole addresses.
+The website is made for [Cloudflare Pages](https://pages.cloudflare.com). The addresses that Vercel gives out don't open in mainland China. The project there needs three settings:
+
+- Build command: `node website/build.mjs`
+- Build output directory: `website/dist`
+- Environment variable `SITE_URL`: the address of the website, because search engines and link previews need whole addresses
+
+Visitors from mainland China who open `/` or `/font` are sent to the same page in Chinese. `public/_worker.js` does this, and `public/_routes.json` keeps it away from all other addresses. The language link in the menu still leads to the English pages, because the worker leaves everybody alone who comes from the website itself. `node tests/test-website.mjs` tests it.
+
+Another host can serve `website/dist` as well, but without the redirect.
 
 ## Licences
 

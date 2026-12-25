@@ -48,8 +48,8 @@ async function build() {
     put("js/plugin.js", pluginModule())
     put("css/site.css", readFileSync(join(SITE, "src/css/site.css")))
 
-    // Vercel tells the build which address the site has. Search engines and link previews need whole addresses
-    const host = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) || ""
+    // The address of the website. Search engines and link previews need whole addresses
+    const host = process.env.SITE_URL || ""
     const context = { host, facts: json("website/src/data/facts.json"), chinese: json("tools/zh-CN.json"), stamp, version: VERSION }
     for (const name of ["writing", "letters", "stretch"])
         context[name] = json(`website/src/data/${name}.json`)

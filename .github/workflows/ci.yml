@@ -27,6 +27,8 @@ jobs:
         run: node tools/build-palette.js --check
       - name: Build the website
         run: node website/build.mjs
+      - name: Test the website's redirect
+        run: node tests/test-website.mjs
       - name: Check that the character reference is up to date
         run: |
           pip install --quiet -r tools/requirements.txt
