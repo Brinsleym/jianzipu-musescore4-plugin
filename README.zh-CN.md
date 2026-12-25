@@ -20,7 +20,7 @@ Jianzipu Notation，在 MuseScore Studio 里写古琴减字谱
 
 面板最上面是一到七弦，接着是常用技法和符号。点 **More**（更多），还有 77 个弦和技法已经配好的字。面板、弹窗和谱面上显示的都是写好的减字，不用输入代码，也看不到代码。
 
-[字体](docs/font.zh-CN.md)是专门为这个插件做的，部件怎么组合都不会重叠，再挤的撮也一样。同一行的减字排在一条线上，位置不够时小节会自动加宽。
+[字体](docs/font.zh-CN.md)是专门为这个插件做的，部件怎么组合都不会重叠，再挤的撮也一样。字体名叫 Jianzipu Kai，也有[自己的仓库](https://github.com/Brinsleym/jianzipu-kai-font/blob/main/README.zh-CN.md)，想在别的软件里用，可以到那里下载。同一行的减字排在一条线上，位置不够时小节会自动加宽。
 
 弹窗用的是 MuseScore 自己的控件、配色、提示和键盘操作，撤销也照常能用。以前用 [Guqin JianZiPu Editor](https://github.com/franklenglw/Guqin) 写的谱子还能用，里面的字也可以改。
 
