@@ -55,7 +55,7 @@ FILL=.62       # the most that strokes side by side may take of the room
 ENDS=.75       # how much the brush ends shrink where strokes are heavy for their length
 TURN=.75       # how far a brush mark turns with its line
 PLUS={'丨':1.9}; FLARE={'丨':.2,'巛':.75}      # single letters that need more weight, and smaller brush ends
-BARS={'二':(2,0),'三':(3,0),'四':(2.8,3.8),'五':(3,2),'六':(1.8,0),'七':(1.3,2),'八':(1.3,2),'九':(1.6,2.6),'十':(1.0,1.2),'半':(2,1.2),'外':(2,3),'反':(3.4,2.4),'再':(4.6,3.2),'豆':(4.2,2.4),'曰':(3.2,2.2),'日':(3.2,2.2),'弗':(3.2,2.6),'厶':(1.7,1.5),'镸':(3.9,1.6),'巛':(1.5,3.6),'刍':(4.3,1.6)}      # level and upright strokes that share the height and the width
+BARS={'二':(2,0),'三':(3,0),'四':(2.8,3.8),'五':(3,2),'六':(1.8,0),'七':(1.3,2),'八':(1.3,2),'九':(1.6,2.6),'十':(1.0,1.2),'半':(2,1.2),'外':(2,3),'反':(3.4,2.4),'再':(4.6,3.2),'豆':(4.2,2.4),'曰':(3.2,2.2),'日':(3.2,2.2),'弗':(3.2,2.6),'厶':(1.7,1.5),'镸':(3.9,1.6),'巛':(1.5,3.6),'刍':(4.3,1.6),'⻊':(4.6,2.5)}      # level and upright strokes that share the height and the width
 FAIR=.05      # radius for evening out the outline, as a part of t
 CALM=(.45,.045)  # long shallow waves go too: radius, and the height of wave that counts as one, as parts of t
 def fair(p,t):

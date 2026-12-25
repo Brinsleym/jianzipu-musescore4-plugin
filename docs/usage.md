@@ -22,7 +22,7 @@
 |---|---|
 | 1 | Strings 一 to 七 |
 | 2 to 4 | The eight right-hand techniques, then 拂, 蠲, 长锁, 急锁 and 至, then 历, 撮, 反撮, 掐撮三声, 散如一, 泛起 and 泛止 |
-| 4 to 6 | Left-hand signs such as 吟, 猱, 进 and 退, then the signs for repeats and phrases: 「, 。 and 从「再作 |
+| 4 to 7 | Left-hand signs such as 吟, 猱, 进 and 退, with 上 and 下 on their own, then the signs for repeats and phrases: 「, 。 and 从「再作 |
 
 Rest the mouse on a character to see its name and meaning. The rows wrap differently if your panel is wider or narrower.
 
@@ -31,7 +31,7 @@ There are two ways to add a character:
 - **Drag** it onto a note.
 - **Select** a note, then **click** the character.
 
-Click **More** for 105 ready-made characters: every technique, single and combined, on every string. Select a note first and then click one of them.
+Click **More** for 112 ready-made characters: every technique, single and combined, on every string. Select a note first and then click one of them.
 
 <img src="images/more.png" width="560" alt="The More panel with every technique on every string">
 
@@ -46,8 +46,8 @@ The title says what a page is for. For a character on a string, the arrows go th
 | Page | Choices |
 |---|---|
 | Right hand | 勾 挑 抹 剔 擘 托 打 摘, then 拂 蠲 长锁 急锁 |
-| Combined | 抹挑, 抹勾, 勾剔, and the pinches 撮 and 反撮 |
-| Left hand | 散 (open), 大, 食, 中, 名, 就 (stay) |
+| Combined | 抹挑, 抹勾, 勾剔, 打摘, and the pinches 撮 and 反撮 |
+| Left hand | 散 (open), 大, 食, 中, 名, 跪 (the bent ring finger), 就 (stay) |
 | Hui | 徽 1 to 徽 13, and 外 |
 | Tenths past the hui | 分 1 to 分 9, and 半. This page appears once you choose a hui |
 | Tone and slide | 泛, 绰, 注, then 上 and 下 |
@@ -89,6 +89,8 @@ Some scores write 至 and the last string of a 拂 under a later note. For that,
 ## Slides
 
 Choose 上 or 下 on the tone and slide page. More pages then follow for the hui and tenths where the slide ends. You can leave those out.
+
+Many scores print the slide under the note that it reaches, as in 上七九. For that, take 上 or 下 from the palette, or choose one on the signs page. Its hui and tenths come on the next pages. 绰 can stand above it. A slide on its own has no string or finger, and it can't be part of a pinch.
 
 ## Repeats and phrases
 

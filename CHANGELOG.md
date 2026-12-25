@@ -15,10 +15,17 @@ This project follows [Semantic Versioning](https://semver.org), and this file fo
 - 蠲 can have two strings, as in 散蠲二三.
 - 长锁 and 急锁. Alone they are small signs. With a string they are a whole character that can have a position.
 - The popup's **Right hand** page has the four new techniques. A page for the last string follows 拂, and one for the second string follows 蠲.
+- 打摘, the ring finger inward and then outward, on every string.
+- 跪, the bent ring finger. It can stand wherever 大, 食, 中 and 名 can, with every hui and tenth, and in pinches.
+- 上 and 下 on their own, to stand under the note that a slide reaches, as in 上七九. 绰 can stand above them.
 
 ### Changed
 
 - 抹挑 and 抹勾 leave more height for the string number, so 四 is open and easy to read. The size of the characters is the same.
+- Under 抹 the string number is taller, and both are narrower, so 四, 五 and 六 are easier to read.
+- The string number inside 挑 is smaller and keeps clear of the left hand above it.
+- 散 is narrower, with a thinner level stroke.
+- In a pinch the left hand stands lower, clear of the bar, and the numbers beside it are a little smaller.
 
 ### Known limits
 

@@ -4,12 +4,12 @@ def toned(b,st,s,t,tone,deep,roof=None,n=None,low=False):
     'bottom block in box b with a tone; roof: how high 绰 may reach'
     if not tone: return bottom(st,s,b,t,n,deep=deep,low=low)
     if tone=='zhu':
-        P=bottom(st,s,Box(b.x0+.235*b.w,b.y0,b.x1+.03*b.w,b.y1),t*.95,n,deep=deep,low=low); y=P[0] if st else P[1]
+        P=bottom(st,s,Box(b.x0+(.235 if st!='m' or not s else .07)*b.w,b.y0,b.x1+.03*b.w,b.y1),t*.95,n,deep=deep,low=low); y=P[0] if st else P[1]
         h=b.h; w=fit('氵',b.x0-.03*b.w,b.y0+.04*h,b.x0+.17*b.w,min(b.y1-.02*h,b.y0+.93*h),t*.88)
         return P+[w]
     if tone=='ch' and st in('f','j'): return heap(st,s,b,t*LIGHT.get(st,1),aside=t*.84)
     if tone=='ch':
-        roof=roof or b.y1; k=min(.17*b.h+25,150); c=Box(b.x0,b.y0,b.x1,b.y1-k*{'g':.62,'m':.8,'mt':.8,'mg':.8,'z':.85}.get(st,1.02))
+        roof=roof or b.y1; k=min(.17*b.h+25,150); c=Box(b.x0,b.y0,b.x1,b.y1-k*{'g':.62,'m':.8,'mt':.8,'mg':.8,'z':.85,'dz':.85}.get(st,1.02))
         P=bottom(st,s,c,t*.96,n,deep=deep,low=low); F=field(union(*P)); tt=min(t*.84,.42*k)
         # as low as it can go, with its top at the roof
         x0,x1=(b.x0+.56*b.w,b.x0+.80*b.w) if st!='u' else (b.x0+.12*b.w,b.x0+.36*b.w)
@@ -35,7 +35,7 @@ def slide(d,h,n,w=290,t=45):
     L=([{'s':'上','x':'下'}[d]] if d else [])+(pieces(h) if h else [])+([n] if n else [])
     return column(L,w,t,unit=264,need=SNEED)
 def sr1(n): 
-    L=['艹']+([n] if n else [])+['女',1]; return column(L,370,54,unit=325,gap=34,need=SNEED)
+    L=['艹']+([n] if n else [])+['女',1]; P=column(L,370,54,unit=325,gap=34,need=SNEED); return [fit('艹',42,705,328,900,40)]+P[1:]
 T1=48
 def one_sign(v):
     f=lambda ch,w,h,t=T1,**k: [fit(ch,0,900-h,w,900,t,**k)]

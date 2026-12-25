@@ -91,11 +91,11 @@ def copybook():
 
 # The first ten bars of Jiu Kuang
 JIU_KUANG = r"""
-\3g/s \6t/da^9 \zhua \3g/s \6t/da^7/9 \zhua  \3g/s \6m/da^7 \6/da^7||\3/s.
-\3g/s \6t/da^7 \zhua \3g/s \6t/da^6/4 \zhua  \3g/s \6m/da^5/6 \6/da^5/6||\3/s.
-\3g/s \6t/da^5/6 \zhua \3g/s \6t/da^6/4 \zhua  \3g/s \6m/da^7 \6/da^7||\3/s
-\3g/s \6t/da^7 \zhua \3g/s \6t/da^7/9 \zhua  \3g/s \6m/mi^10 \6/mi^10||\3/s
-[\5mg/mi^10 \li-z7-6/da^9 \qia/mi^10  \3g/s \6m/mi^10 \6/mi^10||\3/s. ]""".split()
+[\3d/s \6t/da^9 \zhua \3d/s \6t/da^7/9 \zhua  \3d/s \6m/da^7 \6/da^7||\3/s.
+\3d/s \6t/da^7 \zhua \3d/s \6t/da^6/4 \zhua  \3d/s \6m/da^5/6 \6/da^5/6||\3/s. ]
+\3d/s \6t/da^5/6 \zhua \3d/s \6t/da^6/4 \zhua  \3d/s \6m/da^7 \6/da^7||\3/s
+\3d/s \6t/da^7 \zhua \3d/s \6t/da^7/9 \zhua  \3d/s \6m/mi^10 \6/mi^10||\3/s
+[\5dz/mi^10 \li-z7-6/da^9 \qia/mi^10  \3d/s \6m/mi^10 \6/mi^10||\3/s. ]""".split()
 
 
 def page(columns=7, wide=118, high=640, edge=26, scale=.067):
@@ -156,7 +156,7 @@ def series():
 def positions():
     """The left-hand fingers with every hui, and again with tenths."""
     rows = [[shape(f"\\3g/{finger}^{hui}{tenth}")[1:2] for hui in range(1, 14)]
-            for tenth in (0, 1) for finger, tenth in zip(("da", "sh", "zh", "mi"), ("/6", "/3", "/b", "/8") if tenth else [""] * 4)]
+            for tenth in (0, 1) for finger, tenth in zip(("da", "sh", "zh", "mi", "gui"), ("/6", "/3", "/b", "/8", "/4") if tenth else [""] * 5)]
     return grid(rows, 73, 56, .066, edge=14)
 
 
@@ -168,8 +168,8 @@ def pinches():
 
 def signs():
     """The characters that stand on their own, and the sign for a repeat."""
-    names = "yin nao zhu dou jin tui fu tan tuo dai qia zhua fan fanz li sr1 tc3s zhi".split()
-    rows = [["\\" + n for n in names[:10]], ["\\" + n for n in names[10:]] + ["]"]]
+    names = "yin nao zhu dou jin tui fu tan tuo dai qia zhua fan fanz li sr1 tc3s zhi s-z7-9 x-z10 s/ch-z5-9".split()
+    rows = [["\\" + n for n in names[:11]], ["\\" + n for n in names[11:]] + ["]"]]
     return grid(rows, 104, 118, .1)
 
 

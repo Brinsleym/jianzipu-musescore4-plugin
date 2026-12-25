@@ -45,8 +45,8 @@ def contours(ch):
         elif v==skia.Path.kClose_Verb: c.close(); m.append(bounds(c))
     return m
 _c=contours('半'); HALF=tuple(i for i,b in enumerate(_c) if b[3]-b[1]>500)
-FING={'da':('大',(0,0,.54,1)),'sh':('亻',(0,0,.37,1)),'zh':('中',(.03,.0,.46,1)),'mi':('夕',(0,0,.53,1))}
-HUIX={'da':.555,'sh':.42,'zh':.52,'mi':.555,'':.18}
+FING={'da':('大',(0,0,.54,1)),'sh':('亻',(0,0,.37,1)),'zh':('中',(.03,.0,.46,1)),'mi':('夕',(0,0,.53,1)),'gui':('⻊',(.02,0,.42,1))}
+HUIX={'da':.555,'sh':.42,'zh':.52,'mi':.555,'gui':.455,'':.18}
 def left(f,h,n,b,t,g=None):
     'left-hand block: finger, hui, tenths past the hui'
     g=g or t*.42
@@ -69,8 +69,8 @@ def left(f,h,n,b,t,g=None):
         P.append(place(draw,box,field(P[0]),g,cost=(1,2,3,2)) if P else draw(*box))
     return P
 W=840
-PB=Box(0,-60,W,900); LB=Box(0,410,W,900); SB=Box(0,655,W,900)      # plain character, left-hand block, open string
-TOPS={'g':389,'i':384,'m':389,'b':382,'d':382,'u':389,'z':387,'mt':389,'mg':389,'gi':384,'t':389}
+PB=Box(0,-60,W,900); LB=Box(0,410,W,900); SB=Box(122,664,718,900)      # plain character, left-hand block, open string
+TOPS={'g':389,'i':384,'m':389,'b':382,'d':382,'u':389,'z':387,'mt':389,'mg':389,'gi':384,'dz':386,'t':389}
 def low(st,s,t=69):
     y=TOPS.get(st) or (408 if s in(6,7) else 386)
     return bottom(st,s,Box(0,-300,W,y),t,deep=.6)

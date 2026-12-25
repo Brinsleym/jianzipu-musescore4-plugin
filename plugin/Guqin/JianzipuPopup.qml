@@ -183,7 +183,7 @@ StyledPopupView {
                             var up = event.type === NavigationEvent.Up
                             var down = event.type === NavigationEvent.Down
                             var columns = root.page.columns
-                            if ((up || down) && buttons.count > columns) {      // two rows
+                            if ((up || down) && buttons.count > columns) {      // more rows
                                 var other = button.index + (up ? -columns : columns)
                                 if (other >= 0 && other < buttons.count) {
                                     root.focusButton(other)
