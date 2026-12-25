@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Draws the character images, writes docs/characters.md in English and Chinese and measures the glyphs of the popup.
+"""Draws the character images, writes docs/characters.md in English and Chinese, draws the pictures of docs/font.md
+and measures the glyphs of the popup.
 
     pip install -r tools/requirements.txt
     python tools/build-images.py
@@ -9,13 +10,12 @@ tools/zh-CN.json, the shapes from the font. An explanation without Chinese stops
 """
 import json
 import subprocess
-from pathlib import Path
 
-import uharfbuzz as hb
+from drawing import FONT, ROOT, outline
+from showcase import pictures
 
-ROOT = Path(__file__).resolve().parent.parent
-FONT = hb.Font(hb.Face(hb.Blob.from_file_path(ROOT / "plugin/Guqin/fonts/JianzipuKai.ttf")))
 IMAGES = ROOT / "docs/images/characters"
+FONT_IMAGES = ROOT / "docs/images/font"
 CHINESE = json.loads((ROOT / "tools/zh-CN.json").read_text(encoding="utf-8"))
 
 DATA = json.loads(subprocess.run(
@@ -42,33 +42,6 @@ def chinese(text):
 def named(name, say):
     """A name such as 勾 gou. Chinese readers need no pinyin."""
     return name.split(" ")[0] if say is chinese else name
-
-
-def outline(text):
-    """The drawn character as SVG path data (y downwards) and its bounds."""
-    buffer = hb.Buffer()
-    buffer.add_str(text)
-    buffer.guess_segment_properties()
-    hb.shape(FONT, buffer)
-    data, points, x = [], [], 0
-
-    def add(command, *coordinates):
-        moved = [(px + x + position.x_offset, -(py + position.y_offset))
-                 for px, py in zip(coordinates[::2], coordinates[1::2])]
-        points.extend(moved)
-        data.append(command + " ".join(f"{px:g} {py:g}" for px, py in moved))
-
-    pen = hb.DrawFuncs()
-    pen.set_move_to_func(lambda px, py, _: add("M", px, py))
-    pen.set_line_to_func(lambda px, py, _: add("L", px, py))
-    pen.set_cubic_to_func(lambda *a: add("C", *a[:6]))
-    pen.set_quadratic_to_func(lambda *a: add("Q", *a[:4]))
-    pen.set_close_path_func(lambda _: data.append("Z"))
-    for info, position in zip(buffer.glyph_infos, buffer.glyph_positions):
-        FONT.draw_glyph(info.codepoint, pen, None)
-        x += position.x_advance
-    xs, ys = zip(*points)
-    return "".join(data), (min(xs), min(ys), max(xs), max(ys))
 
 
 def tile(text, size=64, margin=9, paper="#f8f8f8", ink="#1f1f22", radius=8, border=True):
@@ -169,9 +142,10 @@ def reference(say, other):
 
 
 def main():
-    IMAGES.mkdir(parents=True, exist_ok=True)
-    for old in IMAGES.glob("*.svg"):
-        old.unlink()
+    for folder in (IMAGES, FONT_IMAGES):
+        folder.mkdir(parents=True, exist_ok=True)
+        for old in folder.glob("*.svg"):
+            old.unlink()
 
     for file, text in [("characters.md", reference(english, "[中文](characters.zh-CN.md)")),
                        ("characters.zh-CN.md", reference(chinese, "[English](characters.md)")),
@@ -179,11 +153,14 @@ def main():
                        ("images/anatomy.zh-CN.svg", anatomy(chinese))]:
         (ROOT / "docs" / file).write_text(text, encoding="utf-8", newline="\n")
 
+    for name, svg in pictures().items():
+        (FONT_IMAGES / f"{name}.svg").write_text(svg, encoding="utf-8", newline="\n")
+
     # The project's logo: string 3, gou, thumb at hui 7.6
     (ROOT / "docs/images/logo.svg").write_text(
         tile("\\3g/da^7/6", size=160, margin=26, paper="#2d2d30", ink="#f4f4f5", radius=32, border=False), encoding="utf-8", newline="\n")
     (ROOT / "plugin/Guqin/ink.js").write_text(ink(), encoding="utf-8", newline="\n")
-    print("ok:", len(list(IMAGES.glob("*.svg"))), "character images")
+    print("ok:", len(list(IMAGES.glob("*.svg"))), "character images and", len(list(FONT_IMAGES.glob("*.svg"))), "pictures of the font")
 
 
 if __name__ == "__main__":
