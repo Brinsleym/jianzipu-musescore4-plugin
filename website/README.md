@@ -56,11 +56,9 @@ The red markers on the guqin are drawn by `src/js/strings.js`. Its measures are 
 
 ## Hosting
 
-The website is made for [Cloudflare Pages](https://pages.cloudflare.com). The addresses that Vercel gives out don't open in mainland China. The project there needs three settings:
+The website is made for [Cloudflare Pages](https://pages.cloudflare.com). The addresses that Vercel gives out don't open in mainland China. After every change on `main`, the workflow [`website.yml`](../.github/workflows/website.yml) builds the website and uploads it. Cloudflare can't fetch it from GitHub by itself, because [it doesn't support repositories with SHA-256 commits](https://developers.cloudflare.com/pages/platform/known-issues/#git-configuration) like this one.
 
-- Build command: `node website/build.mjs`
-- Build output directory: `website/dist`
-- Environment variable `SITE_URL`: the address of the website, because search engines and link previews need whole addresses
+The workflow needs a Cloudflare API token that may edit Cloudflare Pages and read the account settings. It is saved in the repository as the secret `CLOUDFLARE_API_TOKEN`. `SITE_URL` in the workflow is the address of the website, because search engines and link previews need whole addresses.
 
 Visitors from mainland China who open `/` or `/font` are sent to the same page in Chinese. `public/_worker.js` does this, and `public/_routes.json` keeps it away from all other addresses. The language link in the menu still leads to the English pages, because the worker leaves everybody alone who comes from the website itself. `node tests/test-website.mjs` tests it.
 

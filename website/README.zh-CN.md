@@ -56,11 +56,9 @@ python website/tools/images.py renders
 
 ## 托管
 
-网站放在 [Cloudflare Pages](https://pages.cloudflare.com) 上，因为 Vercel 分配的网址在大陆打不开。在 Cloudflare 的项目里要填三项：
+网站放在 [Cloudflare Pages](https://pages.cloudflare.com) 上，因为 Vercel 分配的网址在大陆打不开。`main` 上每次有改动，[`website.yml`](../.github/workflows/website.yml) 这个工作流会生成网站并上传。Cloudflare 没法自己从 GitHub 取代码，因为这个仓库的提交用的是 SHA-256，[它还不支持](https://developers.cloudflare.com/pages/platform/known-issues/#git-configuration)。
 
-- 构建命令：`node website/build.mjs`
-- 构建输出目录：`website/dist`
-- 环境变量 `SITE_URL`：网站的地址，搜索引擎和分享预览要用完整的地址
+工作流需要一个 Cloudflare API 令牌，权限是编辑 Cloudflare Pages 和读取账户设置，以 `CLOUDFLARE_API_TOKEN` 为名存在仓库的 secrets 里。工作流里的 `SITE_URL` 是网站的地址，搜索引擎和分享预览要用完整的地址。
 
 在大陆打开 `/` 或 `/font`，会自动转到对应的中文页面。这件事由 `public/_worker.js` 做，`public/_routes.json` 让它只管这两个地址。从网站自己的页面点过去的不会被转走，所以菜单里的语言链接照样能打开英文版。测试用 `node tests/test-website.mjs`。
 
