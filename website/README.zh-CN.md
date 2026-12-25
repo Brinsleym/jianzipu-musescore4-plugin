@@ -18,7 +18,7 @@ src/text/           全部文字，每种语言一个文件
 src/pages/          页面结构
 src/js/、src/css/   弹窗、古琴和它的声音、会自己写的减字，还有样式
 src/data/           从字体里取出来的笔画，由 tools/assets.py 生成
-public/             图片和字体，原样复制
+public/             图片、字体和 Cloudflare 用的文件，原样复制
 tools/              生成 src/data 和 public 的脚本
 ```
 
@@ -56,7 +56,15 @@ python website/tools/images.py renders
 
 ## 托管
 
-根目录的 `vercel.json` 写好了 [Vercel](https://vercel.com) 需要的设置，在那边不用再填什么。别的服务也可以直接放 `website/dist`。生成的时候把 `SITE_URL` 设成网站的地址，搜索引擎和分享预览要用完整的地址。
+网站放在 [Cloudflare Pages](https://pages.cloudflare.com) 上，因为 Vercel 分配的网址在大陆打不开。在 Cloudflare 的项目里要填三项：
+
+- 构建命令：`node website/build.mjs`
+- 构建输出目录：`website/dist`
+- 环境变量 `SITE_URL`：网站的地址，搜索引擎和分享预览要用完整的地址
+
+在大陆打开 `/` 或 `/font`，会自动转到对应的中文页面。这件事由 `public/_worker.js` 做，`public/_routes.json` 让它只管这两个地址。从网站自己的页面点过去的不会被转走，所以菜单里的语言链接照样能打开英文版。测试用 `node tests/test-website.mjs`。
+
+别的服务也可以直接放 `website/dist`，只是没有自动跳转。
 
 ## 许可证
 
