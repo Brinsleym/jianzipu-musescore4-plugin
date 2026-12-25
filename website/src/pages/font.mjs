@@ -103,7 +103,7 @@ ${picture(context, "book", [1600, 960, 2400], { alt: f.book.alt, width: 2400, he
 
 <section class="use wrap">
 <h2>${f.use.heading}</h2>
-<div class="prose">${f.use.text(lang)}
+<div class="prose">${f.use.text(context.stamp("fonts/JianzipuKai.woff2"))}
 ${code(CSS)}
 ${code(HTML)}
 ${f.use.history}</div>

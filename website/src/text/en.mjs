@@ -153,8 +153,8 @@ export default {
 
         use: {
             heading: "Using it yourself",
-            text: lang => `<p>You can use the font for free, also in scores and books that you sell. If you change it and pass it on, it has to stay under the same <a href="${FONT_REPO}/blob/main/OFL.txt">licence</a>.</p>
-<p>On a web page it needs nothing but CSS. Browsers turn the spelling into the character by themselves. The page you are reading uses <a href="/fonts/JianzipuKai.woff2" download>this WOFF2 file</a>.</p>`,
+            text: file => `<p>You can use the font for free, also in scores and books that you sell. If you change it and pass it on, it has to stay under the same <a href="${FONT_REPO}/blob/main/OFL.txt">licence</a>.</p>
+<p>On a web page it needs nothing but CSS. Browsers turn the spelling into the character by themselves. The page you are reading uses <a href="${file}" download>this WOFF2 file</a>.</p>`,
             history: `<p>The brush strokes are from <a href="https://data.gov.tw/dataset/5961">TW-Kai</a> (全字庫正楷體). The Latin letters are from <a href="https://github.com/lxgw/LxgwWenKai">LXGW WenKai</a>, which is based on <a href="https://github.com/fontworks-fonts/Klee">Klee</a>, and its shapes helped to work out where each part goes. The spellings come from Yijun Hu's <a href="https://github.com/Adrakaris/guqin-jianzipu-font">Noto Qin Jianzipu</a>.</p>
 <p>The scripts that draw the font are in <a href="${FONT_REPO}">its own repository</a>, together with older versions of it.</p>`
         }

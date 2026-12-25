@@ -148,8 +148,8 @@ export default {
 
         use: {
             heading: "自己拿去用",
-            text: lang => `<p>这款字体可以免费使用，用在要卖的琴谱和书里也行。如果改了字体再发给别人，要沿用同一个<a href="${FONT_REPO}/blob/main/OFL.txt">许可证</a>。</p>
-<p>用在网页上只需要 CSS，浏览器会自己把拼写变成减字。这个网站用的就是<a href="/fonts/JianzipuKai.woff2" download>这个 WOFF2 文件</a>。</p>`,
+            text: file => `<p>这款字体可以免费使用，用在要卖的琴谱和书里也行。如果改了字体再发给别人，要沿用同一个<a href="${FONT_REPO}/blob/main/OFL.txt">许可证</a>。</p>
+<p>用在网页上只需要 CSS，浏览器会自己把拼写变成减字。这个网站用的就是<a href="${file}" download>这个 WOFF2 文件</a>。</p>`,
             history: `<p>笔画取自 <a href="https://data.gov.tw/dataset/5961">TW-Kai</a>（全字庫正楷體）。拉丁字母取自<a href="https://github.com/lxgw/LxgwWenKai">霞鹜文楷</a>，霞鹜文楷又是以 <a href="https://github.com/fontworks-fonts/Klee">Klee</a> 为基础的，各个部件该放在哪里也参考了它的字形。拼写用的是 Yijun Hu 为 <a href="https://github.com/Adrakaris/guqin-jianzipu-font">Noto Qin Jianzipu</a> 定的那一套。</p>
 <p>画字体的脚本和以前的版本都在<a href="${FONT_REPO}">字体自己的仓库</a>里。</p>`
         }
