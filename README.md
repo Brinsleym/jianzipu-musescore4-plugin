@@ -10,7 +10,7 @@
 [![Release](https://img.shields.io/github/v/release/Brinsleym/jianzipu-musescore4-plugin?sort=semver&color=2f8a45)](https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/latest)
 [![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
 
-[中文](README.zh-CN.md) · [Install](#install) · [Use](#use) · [Character reference](docs/characters.md) · [Font](docs/font.md) · [How it works](docs/how-it-works.md) · [Contribute](CONTRIBUTING.md)
+[中文](README.zh-CN.md) · [Website](https://jianzipu-notation.vercel.app) · [Install](#install) · [Use](#use) · [Character reference](docs/characters.md) · [Font](docs/font.md) · [How it works](docs/how-it-works.md) · [Contribute](CONTRIBUTING.md)
 
 </div>
 
