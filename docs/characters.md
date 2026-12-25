@@ -45,6 +45,20 @@ Two strokes in one character. They always need a string.
 | <img src="images/characters/doubles-mg.svg" width="48" height="48" alt="抹勾 mo gou"> | 抹勾 mo gou | Index finger inward, then middle finger inward |
 | <img src="images/characters/doubles-gi.svg" width="48" height="48" alt="勾剔 gou ti"> | 勾剔 gou ti | Middle finger, inward then outward |
 
+## Several sounds
+
+A run or a figure in one character.
+
+| Character | Name | Meaning |
+|:---:|---|---|
+| <img src="images/characters/series-f.svg" width="48" height="48" alt="拂 fu"> | 拂 fu | Index finger, inward across several strings in a row |
+| <img src="images/characters/series-j.svg" width="48" height="48" alt="蠲 juan"> | 蠲 juan | 抹 then 勾, quickly on the same string |
+| <img src="images/characters/series-csuo.svg" width="48" height="48" alt="长锁 chang suo"> | 长锁 chang suo | A long chain of sounds on one string, often seven |
+| <img src="images/characters/series-jsuo.svg" width="48" height="48" alt="急锁 ji suo"> | 急锁 ji suo | 锁 played fast, three sounds on one string |
+| <img src="images/characters/series-f-to.svg" width="48" height="48" alt="散拂一至三"> | 散拂一至三 | 拂 from string 1 to string 3, all open |
+| <img src="images/characters/series-j-two.svg" width="48" height="48" alt="散蠲二三"> | 散蠲二三 | 蠲 on strings 2 and 3, both open |
+| <img src="images/characters/series-csuo-small.svg" width="48" height="48" alt="长锁"> | 长锁 | Without a string it is a small sign |
+
 ## Pinches
 
 Two strings at once, here 6 and 1.
@@ -121,6 +135,7 @@ Left-hand ornaments and other signs that stand between the notes.
 | <img src="images/characters/singles-li.svg" width="48" height="48" alt="历 li"> | 历 li | Brush quickly across neighbouring strings |
 | <img src="images/characters/singles-sr1.svg" width="48" height="48" alt="散如一 san ru yi"> | 散如一 san ru yi | Sound the open string together with the stopped one |
 | <img src="images/characters/singles-tc3s.svg" width="48" height="48" alt="掐撮三声 qia cuo san sheng"> | 掐撮三声 qia cuo san sheng | Pinch and left-hand pluck, three sounds |
+| <img src="images/characters/singles-zhi.svg" width="48" height="48" alt="至 zhi"> | 至 zhi | Up to this string, after 拂 |
 | <img src="images/characters/singles-qia-at.svg" width="48" height="48" alt="名十掐起"> | 名十掐起 | 掐起 while the left ring finger holds hui 10 |
 
 ## Repeats and phrases

@@ -4,10 +4,17 @@ STAGES=('p','o','l')          # string and stroke alone, under 散, under a left
 def roomy(s,b):
     'a bare number in a tall narrow box keeps its proportions'
     h=min(b.h,b.w*1.22); m=(b.y0+b.y1)/2; return Box(b.x0,m-h/2,b.x1,m+h/2)
+def small(st):
+    '长锁 and 急锁 alone are small signs'
+    return [fit('刍',20,678,400,900,40),fit('巛',90,440,330,655,40)] if st=='jsuo' else [fit('镸',0,690,400,900,42),fit('巛',80,440,320,668,40)]
+def until(n):
+    '至, and the string where a run ends'
+    return [fit('一',0,882,300,None,44),fit('厶',20,640,280,838,40)]+([digit(n,Box(0,370,300,600),44)] if n else [])
 def main(st,s,stage,tone):
+    if stage=='p' and st in('csuo','jsuo') and not s: return small(st)
     if stage=='p': return toned(PB,st,s,82 if st not in('mt','mg','gi') else 80,tone,1)
     if stage=='o':
-        y={'g':664,'m':690,'t':672 if s in(1,2,6,7) else 634,'mt':684,'mg':684,'u':636}.get(st) or 622
+        y={'g':664,'m':690,'t':672 if s in(1,2,6,7) else 634,'mt':684,'mg':684,'u':636,'f':650,'j':655,'csuo':640,'jsuo':640}.get(st) or 622
         if tone: y=min(y,630)
         return toned(Box(0,-210,W,y),st,s,75,tone,.6,roof=632)
     y=TOPS.get(st) or (389 if s in(6,7) else 385)
@@ -40,6 +47,7 @@ def shape(name):
     if k[0]=='sl':
         d,h,n=k[1:]; h=int(h) if h.isdigit() else h; n=int(n) if n.isdigit() else n; return slide(d,h,n)
     if k[0]=='sr': return sr1(int(k[1]))
+    if k[0]=='zhi': return until(int(k[1]))
     if k[0]=='sg': return one_sign('.'.join(k[1:]))
     if k[0]=='m': return MARKS[k[1]]()
     if name=='cuo': return frame()
@@ -73,6 +81,9 @@ def names():
         for h in HUI+['w']:
             for n in(TEN if h!='w' else [0]):
                 if d or h or n: N.append(f'sl.{d}.{h}.{n}')
+    for a in range(1,8):
+        for z in range(1,8): N+=[f'b.j.{a}{z}.{g}{t}' for g in STAGES for t in('','.ch','.zhu')]
+    N+=[f'b.{st}.{s}.{g}' for st in('csuo','jsuo') for s in range(8) for g in STAGES]+[f'zhi.{n}' for n in range(8)]
     N+=[f'sr.{n}' for n in range(8)]+['sg.'+v for v in('yin','nao','zhu','dou','jin','tui','fu','tan','tuo','fan','fanz','dai','qia','tc3s','zhua','qia.l')]
     return N+['cuo','fcuo','fa.top','fa.up','fa.half','t.ch','t.zhu']+['m.'+v for v in MARKS]
 def work(name):

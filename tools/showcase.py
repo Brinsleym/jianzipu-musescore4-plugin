@@ -147,6 +147,12 @@ def strings_and_techniques():
     return grid(rows, 104, 96, .078, colour=lambda r, c: INK if r and c else RED)
 
 
+def series():
+    """拂, 蠲, 长锁 and 急锁 with every string, and what else they can have."""
+    rows = [[f"\\{n}{t}" for n in range(1, 8)] for t in ("f", "j", "csuo", "jsuo")]
+    return grid(rows + [[r"\1f/s-zhi-3", r"\2j-3/s", r"\3csuo/da^9", r"\4jsuo/mi^10/8", r"\csuo", r"\jsuo", r"\zhi-3"]], 134, 124, .1)
+
+
 def positions():
     """The left-hand fingers with every hui, and again with tenths."""
     rows = [[shape(f"\\3g/{finger}^{hui}{tenth}")[1:2] for hui in range(1, 14)]
@@ -162,8 +168,8 @@ def pinches():
 
 def signs():
     """The characters that stand on their own, and the sign for a repeat."""
-    names = "yin nao zhu dou jin tui fu tan tuo dai qia zhua fan fanz li sr1 tc3s".split()
-    rows = [["\\" + n for n in names[:9]], ["\\" + n for n in names[9:]] + ["]"]]
+    names = "yin nao zhu dou jin tui fu tan tuo dai qia zhua fan fanz li sr1 tc3s zhi".split()
+    rows = [["\\" + n for n in names[:10]], ["\\" + n for n in names[10:]] + ["]"]]
     return grid(rows, 104, 118, .1)
 
 
@@ -252,7 +258,7 @@ def letters():
 
 def pictures():
     """File name and SVG of every picture."""
-    drawn = {"copybook": copybook(), "jiu-kuang": page(), "strings-and-techniques": strings_and_techniques(), "positions": positions(),
+    drawn = {"copybook": copybook(), "jiu-kuang": page(), "strings-and-techniques": strings_and_techniques(), "series": series(), "positions": positions(),
             "pinches": pinches(), "signs": signs(), "assembled": assembled(), "fitted": fitted(False), "shrunk": fitted(True),
             "strokes": strokes(), "sizes": sizes(), "letters": letters()}
     return {name: picture.svg() for name, picture in drawn.items()}

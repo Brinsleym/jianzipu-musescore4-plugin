@@ -4,6 +4,27 @@
 
 版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)，格式参照 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.3.0] - 尚未发布
+
+**更新以后请[重新加载面板](docs/installation.zh-CN.md#更新)**。旧面板还能用，不过没有新加的字。
+
+### 新增
+
+- 拂和蠲。弦数、左手指、徽位、泛音和绰注都可以配，也可以写在撮里。
+- 拂可以写明到哪根弦为止，比如拂一至三。“至”带着弦数也可以单独写在后面的音符下面。
+- 蠲可以写两根弦，比如散蠲二三。
+- 长锁和急锁。单独写是小字，加上弦数就是一个完整的减字，还可以带徽位。
+- 弹窗的 **Right hand**（右手）页加了这四种指法。选了拂，后面多一页选最后一根弦；选了蠲，后面多一页选第二根弦。
+
+### 变更
+
+- 抹挑和抹勾给弦数留的地方更高了，四字不再扁，看得清楚。字的大小不变。
+
+### 已知限制
+
+- 还没有滚和短锁。
+- 长锁和急锁不能加绰注，也不能写在撮里。写明了最后一根弦的拂，还有写两根弦的蠲，也不能写在撮里。
+
 ## [1.2.0] - 2026-12-24
 
 **更新以后请[重新加载面板](docs/installation.zh-CN.md#更新)**。旧面板还能用，不过显示的是旧字形，也没有新加的字。
@@ -70,6 +91,7 @@
 - Windows 安装程序，不需要管理员权限。
 - 可以修改用 Guqin JianZiPu Editor V5.26 写的减字。
 
+[1.3.0]: https://github.com/Brinsleym/jianzipu-musescore4-plugin/compare/v1.2.0...main
 [1.2.0]: https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/tag/v1.2.0
 [1.1.0]: https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Brinsleym/jianzipu-musescore4-plugin/releases/tag/v1.0.0

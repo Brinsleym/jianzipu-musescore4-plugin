@@ -33,8 +33,8 @@ Copy the font to `plugin/Guqin/fonts`. Then run `python tools/build-images.py` a
 
 ## How it works
 
-1. **Where things go.** `shapes.py` arranges the parts of all 3,957 drawings, using `jz.py`, `bot.py`, `left.py` and `full.py`. `record.py` keeps the result, one box and one weight for each part, in `layout.json`. Run it only to change the arrangement.
-2. **Single strokes.** `strokes.py` takes 56 letters of TW-Kai apart into 195 strokes, along lines set by hand. `tracing.py` finds the centre line of each stroke and saves both in `strokes.json`. Run it only to add a letter or to change how one is taken apart.
+1. **Where things go.** `shapes.py` arranges the parts of all 4,758 drawings, using `jz.py`, `bot.py`, `left.py` and `full.py`. `record.py` keeps the result, one box and one weight for each part, in `layout.json`. Run it only to change the arrangement.
+2. **Single strokes.** `strokes.py` takes 61 letters of TW-Kai apart into 217 strokes, along lines set by hand. `tracing.py` finds the centre line of each stroke and saves both in `strokes.json`. Run it only to add a letter or to change how one is taken apart.
 3. **Fitting.** `brush.py` stretches the centre lines until the letter fills its box. The mark of the brush around them is scaled to the weight and turned with the line, but never stretched, so entries, shoulders, hooks and tapers keep their form.
 4. **Special forms.** `layout.py` says which strokes make up each letter (`RECIPE`) and gives some of them a new course (`BEND`), such as the frame of 勹 for each height.
 

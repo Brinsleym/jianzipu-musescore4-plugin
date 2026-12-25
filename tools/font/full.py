@@ -7,6 +7,7 @@ def toned(b,st,s,t,tone,deep,roof=None,n=None,low=False):
         P=bottom(st,s,Box(b.x0+.235*b.w,b.y0,b.x1+.03*b.w,b.y1),t*.95,n,deep=deep,low=low); y=P[0] if st else P[1]
         h=b.h; w=fit('氵',b.x0-.03*b.w,b.y0+.04*h,b.x0+.17*b.w,min(b.y1-.02*h,b.y0+.93*h),t*.88)
         return P+[w]
+    if tone=='ch' and st in('f','j'): return heap(st,s,b,t*LIGHT.get(st,1),aside=t*.84)
     if tone=='ch':
         roof=roof or b.y1; k=min(.17*b.h+25,150); c=Box(b.x0,b.y0,b.x1,b.y1-k*{'g':.62,'m':.8,'mt':.8,'mg':.8,'z':.85}.get(st,1.02))
         P=bottom(st,s,c,t*.96,n,deep=deep,low=low); F=field(union(*P)); tt=min(t*.84,.42*k)

@@ -10,7 +10,7 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.transformPen import TransformPen
 W,PW,HW=840,1000,430; LSB=45; ADV,PADV,HALF_R=W+2*LSB,PW+2*LSB,PW-HW      # advances; start of the right half
-NAME='Jianzipu Kai'; VERSION='1.000'
+NAME='Jianzipu Kai'; VERSION='1.100'
 def slim(c,tol=.8):
     'leave out points that do not change the outline'
     c=[tuple(q) for q in c]; out=[]
@@ -90,7 +90,7 @@ def glyph(cs,dx=0):
     return pen.glyph()
 def part(base,dx):
     pen=TTGlyphPen({base:None}); pen.addComponent(base,(1,0,0,1,dx,0)); return pen.glyph()
-STS=['','g','t','m','i','b','u','d','z','mt','mg','gi']; TONES=('ch','zhu')
+STS=['','g','t','m','i','b','u','d','z','mt','mg','gi','f','j','csuo','jsuo']; TONES=('ch','zhu')
 SINGLE=['yin','nao','zhu','dou','jin','tui','fu','tan','tuo','fan','fanz','dai','qia','zhua','tc3s']
 MARK={'[':('m.start',LSB-20,35),'.':('m.stop',LSB+20,LSB),']':('m.end',LSB+15,LSB)}      # the marks beside a character: their letter, and the room before and after them
 def g(n): return n.replace('..','._.').replace('..','._.') .rstrip('.') if False else 'x'+n.replace('.','_')
@@ -110,7 +110,8 @@ def build(R,out):
     for n,cs in D.items():
         k=n.split('.'); N=g(n)
         if k[0]=='m': continue
-        if k[0] in('b','li'): add(N,glyph(cs,LSB),ADV)
+        if n in('b.csuo.0.p','b.jsuo.0.p') or k[0]=='zhi': add(N,glyph(cs,LSB),EDGE[n]+2*LSB)      # small signs
+        elif k[0] in('b','li'): add(N,glyph(cs,LSB),ADV)
         elif k[0]=='l' or n in('fa.top','fa.up','t.ch','t.zhu'): add(N,glyph(cs,LSB-ADV),0)
         elif k[0] in('h','lh','fa'): add(N,glyph(cs,LSB),0); add('r'+N,part(N,HALF_R-PADV),0)
         elif k[0]=='sl': add(N,glyph(cs,0),290+120)
@@ -124,6 +125,10 @@ def build(R,out):
     for st in STS:
         for s in range(8):
             if st or s: lig['\\'+(str(s) if s else '')+st]=f'b.{st}.{s}.p'
+    for a in range(1,8):
+        for z in range(1,8): lig[f'\\{a}j-{z}']=f'b.j.{a}{z}.p'
+        lig[f'\\zhi-{a}']=f'zhi.{a}'; lig[f'-zhi-{a}']=f'to.{a}'
+    lig['\\zhi']='zhi.0'
     for a in range(8):
         for z in range(8): lig['\\li'+(f'-z{a}' if a else '')+(f'-{z}' if z else '')]=f'li.{a}.{z}.p'
     for v in range(8): lig['\\sr1'+(f'-z{v}' if v else '')]=f'sr.{v}'
@@ -145,10 +150,11 @@ def build(R,out):
     fea=['languagesystem DFLT dflt;','languagesystem latn dflt;','languagesystem hani dflt;','lookup make useExtension {']
     for s,n in sorted(lig.items(),key=lambda e:(e[0][0],-len(e[0]),e[0])): fea.append(f'  sub {U(s)} by {g(n)};')
     fea.append('} make;')
-    B=[n for n in D if n.split('.')[0]=='b' and n.endswith('.p')]; LI=[n for n in D if n.startswith('li.') and n.endswith('.p')]
+    ALL=[n for n in D if n.split('.')[0]=='b' and n.endswith('.p')]; B=[n for n in ALL if 'h'+n[1:] in D]      # with a narrow drawing for a pinch
+    BT=[n for n in ALL if n[:-2]+'.p.ch' in D]; REST=[n for n in ALL if n not in BT]; LI=REST+[n for n in D if n.startswith('li.') and n.endswith('.p')]
     L=[n for n in D if n.startswith('l.') and n!='l.s.0.0']; SL=[n for n in D if n.startswith('sl.')]
     cl=lambda name,L: fea.append(f'@{name}=[{" ".join(L)}];')
-    cl('B',[g(n) for n in B]); cl('BLI',[g(n) for n in B+LI]); cl('L',[g(n) for n in L]); cl('OPEN',['xl_s_0_0']); cl('SL',[g(n) for n in SL]); cl('P',['xcuo','xfcuo'])
+    cl('B',[g(n) for n in B]); cl('BT',[g(n) for n in BT]); cl('BLI',[g(n) for n in BT+LI]); cl('L',[g(n) for n in L]); cl('OPEN',['xl_s_0_0']); cl('SL',[g(n) for n in SL]); cl('P',['xcuo','xfcuo'])
     def single(name,pairs):
         fea.append(f'lookup {name} useExtension {{'); fea.extend(f'  sub {a} by {b};' for a,b in pairs); fea.append(f'}} {name};')
     root=lambda n:n[:-2]
@@ -156,7 +162,7 @@ def build(R,out):
     for stage in 'pol':
         for t in ('','ch','zhu'):
             tail=stage+('.'+t if t else '')
-            if tail!='p': single(f'b_{stage}{t}',[(g(n),g(root(n)+'.'+tail)) for n in B]+([(g(n),g(root(n)+'.'+stage)) for n in LI] if stage!='p' else []))
+            if tail!='p': single(f'b_{stage}{t}',[(g(n),g(root(n)+'.'+tail)) for n in BT]+([(g(n),g(root(n)+'.'+stage)) for n in LI] if stage!='p' else []))
             for side,pre in (('l',''),('r','r')): single(f'{side}_{stage}{t}',[(g(n),pre+g('h'+root(n)[1:]+'.'+tail)) for n in B])
     for side,pre in (('l',''),('r','r')): single(f'{side}_lfa',[(g(n),pre+g('h'+root(n)[1:]+'.l.fa')) for n in B])
     single('qia_l',[('xsg_qia','xsg_qia_l')])          # 掐起 under the finger that holds the position
@@ -171,7 +177,7 @@ def build(R,out):
                 if t=='fa': look={'l':f'{side}_lfa' if side!='b' else 'b_l','o':f'{side}_o','p':f'{side}_o'}[stage]
                 else: look=f'{side}_{stage}{t}'
                 if side=='b':
-                    if look!='b_p': fea.append(f"  sub @BLI' lookup {look} {hand[stage]}{tone};" if t in('','fa') else f"  sub @B' lookup {look} {hand[stage]}{tone};")
+                    if look!='b_p': fea.append(f"  sub @BLI' lookup {look} {hand[stage]}{tone};" if t in('','fa') else f"  sub @BT' lookup {look} {hand[stage]}{tone};")
                 elif side=='l':
                     fea.append(f"  sub @B' lookup {look} {hand[stage]}{tone}@P;"); fea.append(f"  sub @B' lookup {look} {hand[stage]}{tone}@SL @P;")
                 else: fea.append(f"  sub @P @B' lookup {look} {hand[stage]}{tone};")
@@ -186,6 +192,7 @@ def build(R,out):
     fea+=["lookup follow useExtension {","  sub @HL @ALLL' lookup hand_l;","  sub @HR @ALLL' lookup hand_r;",
       "  sub [@HANDL @HANDR] [xt_ch xt_zhu xfa_top]' lookup gone;","  sub @HL [xt_ch xt_zhu]' lookup gone;","  sub @HR [xt_ch xt_zhu]' lookup gone;",
       "  sub @DONE [xt_ch xt_zhu]' lookup gone;","  sub @DONE @ALLL [xt_ch xt_zhu]' lookup gone;","  sub @HFAL xfa_top' lookup fa_l;","  sub @HFAR xfa_top' lookup fa_r;","  sub @ALLL xfa_top' lookup fa_up;","} follow;"]
+    for a in range(1,8): add(g(f'to.{a}'),part(g(f'zhi.{a}'),-LSB),300+120)      # beside 拂, where a slide stands
     # a slide on the left string goes to the left of the pinch
     single('sl_l',[(g(n),'n'+g(n)) for n in SL]); fea+=["lookup slides useExtension {","  sub @SL' lookup sl_l @P;","} slides;"]
     for n in SL: add('n'+g(n),part(g(n),-330),0)
@@ -201,7 +208,7 @@ def build(R,out):
       'description':'Guqin tablature (jianzipu). A spelling such as \\7t/da^7/6 becomes one character. Drawn from brush strokes of TW-Kai, changed, under the SIL Open Font License.',
       'licenseDescription':'This Font Software is licensed under the SIL Open Font License, Version 1.1.','licenseInfoURL':'https://openfontlicense.org'},mac=False)
     fb.setupPost(keepGlyphNames=False); ga=newTable('gasp'); ga.version=1; ga.gaspRange={0xFFFF:0x000A}; fb.font['gasp']=ga
-    addOpenTypeFeaturesFromString(fb.font,'\n'.join(fea)); fb.font['head'].flags|=8
+    addOpenTypeFeaturesFromString(fb.font,'\n'.join(fea)); fb.font['head'].flags|=8; fb.font['head'].fontRevision=float(VERSION)
     fb.font.recalcTimestamp=False; fb.font['head'].created=fb.font['head'].modified=3870000000; fb.save(out)
     open('rules.fea','w').write('\n'.join(fea)); return lig,order
 if __name__=='__main__':

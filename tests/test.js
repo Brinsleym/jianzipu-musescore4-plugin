@@ -13,7 +13,8 @@ eq(new Set([...cells.common, ...cells.more].map(c => c.text)).size, cells.common
 for (const t of ["\\3g/da^9", "\\6g/mi^7/6", "\\3g/s", "\\5g/jiu", "\\5t/zh^9/fa", "\\5g/da^10/zhu", "\\3g/da^9-s-z7-6",
     "\\3g-x-w", "\\li-z7-6/mi^9", "\\sr1-z3", "\\6g/da^9||\\3/s", "\\4/da^10|f\\7/s", "\\1g/mi/wai", "\\5g/mi^7/b",
     "[", ".", "]", "[.]", "[\\3g/da^7/6.]", "[\\6g/da^9||\\3/s]", "[\\|f.", "\\yin.", "\\3g/da^9-s-z7-6.]",
-    "||", "\\|f", "\\6||", "||\\1", "\\6|f", "|f\\1"]) same(t)
+    "||", "\\|f", "\\6||", "||\\1", "\\6|f", "|f\\1", "\\f", "\\1f/s-zhi-3", "\\1f/da^9/zhu-zhi-7-s-z7-6", "\\2j-3/s", "\\2j-3/da^9/ch-x",
+    "\\csuo", "\\3csuo/da^9", "\\4jsuo/fa", "\\6f/da^9||\\1j", "\\zhi", "\\zhi-3", "[\\2j-3/s.]"]) same(t)
 
 // Spellings from the old plugin are understood
 eq(J.write(J.parse("\\4/da/10||\\7/s")), "\\4/da^10||\\7/s")
@@ -26,7 +27,9 @@ const old = require("./old-spellings.json")
 assert(old.length > 200)
 for (const t of old) assert(J.parse(t), "cannot read " + t)
 
-for (const t of ["", "pizz.", "3", "/2", "\\", "\\8", "\\mt", "\\3g/xx", "\\3g||x", "\\3q", "\\3g da", "3.", "[pizz.]", "\\3g].", ".\\3g", "]["]) eq(J.parse(t), null)
+for (const t of ["", "pizz.", "3", "/2", "\\", "\\8", "\\mt", "\\3g/xx", "\\3g||x", "\\3q", "\\3g da", "3.", "[pizz.]", "\\3g].", ".\\3g", "][",
+    // the font has no drawing for these
+    "\\3csuo/ch", "\\3jsuo||\\1", "\\1f-zhi-3||\\2", "\\2j-3||\\1", "\\3g-zhi-5", "\\f-zhi-3", "\\j-3", "\\1f-3", "\\2j-9", "\\zhi-9", "\\zhi-3/s", "\\1f-zhi"]) eq(J.parse(t), null)
 
 // The popup opens where the current technique is
 for (const [t, page] of [["\\5", 0], ["\\5t", 0], ["\\4mt", 1], ["\\g", 0], ["\\yin", 0], ["\\fan", 0], ["\\li", 0], ["\\6g||\\3", 0], ["||", 0]])
@@ -130,6 +133,17 @@ eq(J.pages("\\qia").map(p => p.title).join(), "Signs,Left hand,Hui,Repeat and ph
 eq(J.pages("\\qia/mi^10").map(p => p.title).join(), "Signs,Left hand,Hui,Tenths past the hui,Repeat and phrase")
 eq(J.pages("\\zhua").map(p => p.title).join(), "Signs,Repeat and phrase")
 
+// 拂 can say where it ends, 蠲 can have two strings. Both go away with the technique, and neither fits into a pinch
+const titles = (t, half) => J.pages(t, half).map(p => p.title), offers = (t, field) => J.pages(t).flatMap(p => p.items).filter(i => i.field === field).length
+t = J.choose("\\1/s", "stroke", "f"); eq(t, "\\1f/s"); eq(titles(t)[1], "Last string"); eq(offers(t, "pinch"), 2)
+t = J.choose(t, "until", "3"); eq(t, "\\1f/s-zhi-3"); eq(offers(t, "pinch"), 0)
+eq(J.choose(t, "until", "3"), "\\1f/s"); eq(J.choose(t, "stroke", "g"), "\\1g/s"); eq(J.choose(t, "stroke", "f"), "\\1/s")
+t = J.choose("\\2j/s", "inner1", "3"); eq(t, "\\2j-3/s"); eq(titles(t)[1], "Second string"); eq(offers(t, "pinch"), 0)
+eq(J.choose(t, "stroke", "f"), "\\2f/s"); eq(titles("\\2j||\\1").includes("Second string"), false)
+eq(offers("\\3csuo", "tone"), 1); eq(offers("\\3g", "tone"), 3); eq(J.choose("\\3g/da/ch", "stroke", "csuo"), "\\3csuo/da")
+eq(J.pages("\\3||\\1")[1].items.length, 10); eq(J.pages("\\3g")[0].items.length, 12)
+eq(titles("\\zhi").join(), "Last string,Signs,Repeat and phrase"); eq(J.choose("\\zhi", "inner1", "3"), "\\zhi-3")
+
 // 「, 。 and 从「再作 stand around any character, or alone, and stay while the character changes
 t = J.choose("\\3g", "stop", "stop"); eq(t, "\\3g.")
 t = J.choose(t, "start", "start"); eq(t, "[\\3g.")
@@ -157,7 +171,7 @@ assert(J.shift("[\\3g") < 0 && J.shift("\\3g.") > 0 && J.shift("\\3g.]") > J.shi
 // this to seconds; it covers every two choices in a row and many longer series
 const LIMIT = 4000
 const ink = vm.runInNewContext(read("plugin/Guqin/ink.js").replace(".pragma library", "") + "; BOXES")
-const start = ["[", "\\6-s||\\1.", "\\3", "\\g", "\\yin", "\\qia", "\\li", "\\sr1", "||", "\\|f", "\\2/mi||\\5", "\\3g/da^9-s-z7"]
+const start = ["[", "\\6-s||\\1.", "\\3", "\\g", "\\yin", "\\qia", "\\li", "\\sr1", "||", "\\|f", "\\2/mi||\\5", "\\3g/da^9-s-z7", "\\1f/s-zhi-3", "\\2j-3/s", "\\csuo", "\\zhi"]
 const seen = new Map(start.map(t => [t, 0])), queue = [...start]
 let deepest = 0
 for (let s; (s = queue.shift()) !== undefined;) for (const half of J.parse(s).pinch ? [0, 1] : [0]) {

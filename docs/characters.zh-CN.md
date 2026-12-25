@@ -45,6 +45,20 @@
 | <img src="images/characters/doubles-mg.svg" width="48" height="48" alt="抹勾"> | 抹勾 | 食指向内，接着中指向内 |
 | <img src="images/characters/doubles-gi.svg" width="48" height="48" alt="勾剔"> | 勾剔 | 中指先向内、再向外 |
 
+## 连续几声的指法
+
+一个字代表连着的几声。
+
+| 减字 | 名称 | 解释 |
+|:---:|---|---|
+| <img src="images/characters/series-f.svg" width="48" height="48" alt="拂"> | 拂 | 食指向内，一连弹过几根弦 |
+| <img src="images/characters/series-j.svg" width="48" height="48" alt="蠲"> | 蠲 | 同一根弦上先抹后勾，弹得很快 |
+| <img src="images/characters/series-csuo.svg" width="48" height="48" alt="长锁"> | 长锁 | 一根弦上连弹好几声，常见的是七声 |
+| <img src="images/characters/series-jsuo.svg" width="48" height="48" alt="急锁"> | 急锁 | 弹得急的锁，一根弦上连弹三声 |
+| <img src="images/characters/series-f-to.svg" width="48" height="48" alt="散拂一至三"> | 散拂一至三 | 散音，从一弦拂到三弦 |
+| <img src="images/characters/series-j-two.svg" width="48" height="48" alt="散蠲二三"> | 散蠲二三 | 散音，二弦和三弦上的蠲 |
+| <img src="images/characters/series-csuo-small.svg" width="48" height="48" alt="长锁"> | 长锁 | 不写弦数的时候是小字 |
+
 ## 撮
 
 两根弦同时弹，这里用的是六弦和一弦。
@@ -121,6 +135,7 @@
 | <img src="images/characters/singles-li.svg" width="48" height="48" alt="历"> | 历 | 快速连着弹过相邻的几根弦 |
 | <img src="images/characters/singles-sr1.svg" width="48" height="48" alt="散如一"> | 散如一 | 散音和按音一起弹响 |
 | <img src="images/characters/singles-tc3s.svg" width="48" height="48" alt="掐撮三声"> | 掐撮三声 | 左手的掐和右手的撮交替，连成一组 |
+| <img src="images/characters/singles-zhi.svg" width="48" height="48" alt="至"> | 至 | 拂到这根弦为止 |
 | <img src="images/characters/singles-qia-at.svg" width="48" height="48" alt="名十掐起"> | 名十掐起 | 名指按住十徽，大指掐起 |
 
 ## 反复和断句

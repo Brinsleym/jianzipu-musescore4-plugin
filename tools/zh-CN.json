@@ -32,6 +32,16 @@
     "Index finger inward, then middle finger inward": "食指向内，接着中指向内",
     "Middle finger, inward then outward": "中指先向内、再向外",
 
+    "Several sounds": "连续几声的指法",
+    "A run or a figure in one character.": "一个字代表连着的几声。",
+    "Index finger, inward across several strings in a row": "食指向内，一连弹过几根弦",
+    "抹 then 勾, quickly on the same string": "同一根弦上先抹后勾，弹得很快",
+    "A long chain of sounds on one string, often seven": "一根弦上连弹好几声，常见的是七声",
+    "锁 played fast, three sounds on one string": "弹得急的锁，一根弦上连弹三声",
+    "拂 from string 1 to string 3, all open": "散音，从一弦拂到三弦",
+    "蠲 on strings 2 and 3, both open": "散音，二弦和三弦上的蠲",
+    "Without a string it is a small sign": "不写弦数的时候是小字",
+
     "Pinches": "撮",
     "Two strings at once, here 6 and 1.": "两根弦同时弹，这里用的是六弦和一弦。",
     "Pluck two strings at once": "两根弦同时弹响",
@@ -84,6 +94,7 @@
     "Brush quickly across neighbouring strings": "快速连着弹过相邻的几根弦",
     "Sound the open string together with the stopped one": "散音和按音一起弹响",
     "Pinch and left-hand pluck, three sounds": "左手的掐和右手的撮交替，连成一组",
+    "Up to this string, after 拂": "拂到这根弦为止",
     "掐起 while the left ring finger holds hui 10": "名指按住十徽，大指掐起",
 
     "Repeats and phrases": "反复和断句",

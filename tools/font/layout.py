@@ -18,6 +18,7 @@ def name(ch,k):
     if ch=='艹' and k.get('xs'): return '艹.san'
     if ch=='巳': return '巳.wide'
     if ch=='爪': return '爪.top'
+    if ch=='木' and k.get('ys'): return '木.low'
     return ch
 RECIPE['「']=[('日',0),('上',1)]; BEND['「']=[[(.05,.96),(.045,.0)],[(.05,.90),(1.0,.96)]]
 BEND['从']=[[(.225,.92),None,None,None,None,(.0,.05)],[(.27,.46),(.345,.375),(.395,.27)],[(.615,1.0),None,None,None,None,(.40,.02)],None]
@@ -41,7 +42,9 @@ BEND['外']=[None,[(.22,.71),(.39,.75),(.405,.71),(.23,.34),(.0,.12)],[(.10,.55)
 BEND['曰']=[None,[(.08,.90),(.90,.98),(.97,.90),(.86,.02)],[(.08,.52),(.88,.57)],[(.08,.12),(.86,.17)]]
 BEND['四']=[None,[(.10,.87),(.87,.96),(.95,.88),(.855,.03)],[(.35,.87),None,(.21,.34)],[(.585,.89),(.555,.60),(.615,.44),(.76,.43)],[(.10,.10),(.88,.17)]]
 BEND['爪.top']=[[(.72,.97),(.56,.885),(.19,.775)],[(.185,.795),(.195,.57),(.13,.25),(.0,.0)],[(.445,.70),(.44,.48),(.435,.25)],[(.595,.76),(.70,.50),(.85,.20),(1.0,.03)]]      # its middle is short: 巳 stands between its legs
-RECIPE['艹']=RECIPE['艹.san']
+RECIPE['艹']=RECIPE['艹.san']; RECIPE['镸']=[('镸',i) for i in range(5)]; RECIPE['木.low']=[('木',i) for i in range(4)]
+BEND['巛']=[[(.18,.96),(.035,.48),(.21,.0)],[(.56,.98),(.415,.50),(.59,.01)],[(.94,1.0),(.795,.52),(.98,.02)]]      # upright bends, as in print
+BEND['木.low']=[[(.10,.60),(.89,.70)],[(.50,.98),(.49,.10)],[(.485,.60),(.30,.27),(.01,.02)],[(.51,.58),(.68,.25),None,(.985,.08)]]
 MOVE=json.load(open(os.path.join(HERE,'nudge.json'))) if os.path.exists(os.path.join(HERE,'nudge.json')) else {}      # a few units off a box where a brush end would touch its neighbour
 def parts(n):
     P=plain(n)
