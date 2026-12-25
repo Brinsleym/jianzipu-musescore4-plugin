@@ -16,7 +16,7 @@ These are the first ten bars of *Jiu Kuang* (酒狂), in columns from right to l
 
 ## Strings and techniques
 
-勾, 挑, 抹, 剔, 擘, 托, 打 and 摘 run across the top, and the seven strings down the side. All 56 combinations have a drawing of their own, so the number can use whatever room the technique leaves. 四 is narrow beside the hook of 打 and wide under 抹.
+勾, 挑, 抹, 剔, 擘, 托, 打 and 摘 run across the top, and the seven strings down the side. All 56 combinations have a drawing of their own, so the number can use whatever room the technique leaves. 四 is tall beside the hook of 打 and flat inside 剔.
 
 ![A table of the eight right-hand techniques with each of the seven strings](images/font/strings-and-techniques.svg)
 
