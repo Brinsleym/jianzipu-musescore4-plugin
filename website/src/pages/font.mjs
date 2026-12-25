@@ -4,9 +4,9 @@ import { FONT_REPO, grid, picture } from "../layout.mjs"
 export const name = "font", path = "/font"
 
 const safe = text => text.replaceAll("\\", "&#92;")
-const SQUARES = ["cuo", "mogou", "tiao", "li", "qia"]
-const LINE = ["\\3g/s", "\\6t/da^9", "\\zhua", "\\3g/s", "\\6t/da^7/9", "\\zhua", "\\3g/s", "\\6m/da^7", "\\6/da^7||\\3/s.", "\\3g/s", "\\6t/da^7", "\\zhua", "\\3g/s",
-    "\\6t/da^6/4", "\\zhua", "\\3g/s", "\\6m/da^5/6", "\\6/da^5/6||\\3/s.", "\\3g/s", "\\6t/da^5/6", "\\zhua", "\\3g/s", "\\6t/da^6/4", "\\zhua", "\\3g/s", "\\6m/da^7", "\\6/da^7||\\3/s"]
+const SQUARES = ["cuo", "dazhai", "tiao", "li", "qia"]
+const LINE = ["\\3d/s", "\\6t/da^9", "\\zhua", "\\3d/s", "\\6t/da^7/9", "\\zhua", "\\3d/s", "\\6m/da^7", "\\6/da^7||\\3/s.", "\\3d/s", "\\6t/da^7", "\\zhua", "\\3d/s",
+    "\\6t/da^6/4", "\\zhua", "\\3d/s", "\\6m/da^5/6", "\\6/da^5/6||\\3/s.", "\\3d/s", "\\6t/da^5/6", "\\zhua", "\\3d/s", "\\6t/da^6/4", "\\zhua", "\\3d/s", "\\6m/da^7", "\\6/da^7||\\3/s"]
 const EXAMPLES = ["\\6t/da^7/9", "\\7t/zh^10/8||\\2g/da^11/6", "\\li-z7-6/da^9", "\\6t/da^7-s-z6-4", LINE.slice(0, 9).join(" ")]
 const TECHNIQUES = [["g", "勾"], ["t", "挑"], ["m", "抹"], ["i", "剔"], ["b", "擘"], ["u", "托"], ["d", "打"], ["z", "摘"]]
 
