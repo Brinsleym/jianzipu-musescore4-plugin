@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-这里是项目网站 <https://jianzipu-notation.vercel.app/zh> 的代码，一页讲插件，一页讲字体，都有英文和中文。网站只用 HTML、CSS 和 JavaScript，不依赖任何包，页面由一个小脚本拼出来：
+这里是项目网站 <https://jianzipu.brinsleymorrison.com/zh> 的代码，一页讲插件，一页讲字体，都有英文和中文。网站只用 HTML、CSS 和 JavaScript，不依赖任何包，页面由一个小脚本拼出来：
 
 ```shell
 node website/build.mjs --serve
