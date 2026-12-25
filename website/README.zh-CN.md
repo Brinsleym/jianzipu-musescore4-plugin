@@ -37,6 +37,8 @@ python website/tools/assets.py
 
 版本号和下载链接取自插件本身。`src/text` 里的安装步骤和已知限制是手写的，发布新版本之前请对照一下 README。
 
+这个网站是 [brinsleymorrison.com](https://www.brinsleymorrison.com) 的一部分。页眉有一个返回那边的小链接，页脚的布局和链接也跟那边一样。那边的菜单、社交账号或隐私政策的地址改了，这里的 `src/layout.mjs` 和 `src/text` 里的 `brinsley` 也要跟着改。
+
 ## 图片
 
 古琴、琴弦近景和琴谱都是三维渲染的。`tools/guqin.py` 在 Blender 里搭出琴，`tools/pages.py` 排书页，`tools/images.py` 生成网站要用的几种尺寸：
@@ -60,10 +62,10 @@ python website/tools/images.py renders
 
 工作流需要一个 Cloudflare API 令牌，权限是编辑 Cloudflare Pages 和读取账户设置，以 `CLOUDFLARE_API_TOKEN` 为名存在仓库的 secrets 里。工作流里的 `SITE_URL` 是网站的地址，搜索引擎和分享预览要用完整的地址。
 
-在大陆打开 `/` 或 `/font`，会自动转到对应的中文页面。这件事由 `public/_worker.js` 做，`public/_routes.json` 让它只管这两个地址。从网站自己的页面点过去的不会被转走，所以菜单里的语言链接照样能打开英文版。测试用 `node tests/test-website.mjs`。
+在大陆打开 `/` 或 `/font`，会自动转到对应的中文页面。这件事由 `public/_worker.js` 做，`public/_routes.json` 让它只管这两个地址。从网站自己的页面点过去的不会被转走，从 brinsleymorrison.com 点过来的也一样，因为那边本来就分中英文页面，所以菜单里的语言链接照样能打开英文版。测试用 `node tests/test-website.mjs`。
 
 别的服务也可以直接放 `website/dist`，只是没有自动跳转。
 
 ## 许可证
 
-代码和插件一样采用 GPL v3，字体采用 SIL 开放字体许可证 1.1，见 [OFL.txt](public/fonts/OFL.txt)。
+代码和插件一样采用 GPL v3，字体采用 SIL 开放字体许可证 1.1，见 [OFL.txt](public/fonts/OFL.txt)。页脚的图标取自 [Ionicons](https://ionic.io/ionicons)，采用 MIT 许可证。

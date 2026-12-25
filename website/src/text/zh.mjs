@@ -5,6 +5,11 @@ export default {
     skip: "跳到正文",
     menu: "主菜单",
     nav: { font: "字体", guide: "使用指南", language: "English" },
+    brinsley: {
+        menu: "布林斯利（Brinsley Morrison）", back: "返回 brinsleymorrison.com", compositions: "作品", blog: "博客", about: "关于我",
+        email: "电子邮件", privacy: "隐私政策"
+    },
+    about: "关于这个项目",
     missing: { title: "找不到页面", description: "没有这个页面。", heading: "没有这个页面", home: "插件", font: "字体" },
 
     home: {
@@ -153,7 +158,7 @@ export default {
         }
     },
 
-    footer: ({ lang }) => `<div class="prose">
+    credits: ({ lang }) => `<div class="prose">
 <p>这个插件是在 Frank Leng 给 MuseScore 3 写的 <a href="https://github.com/franklenglw/Guqin">Guqin JianZiPu Editor</a> 和 Yijun Hu 的 <a href="https://github.com/Adrakaris/guqin-jianzipu-font">Noto Qin Jianzipu</a> 字体的基础上做的。这是独立项目，与 MuseScore 官方无关，也未获其认可。</p>
 <p>代码采用 GNU GPL v3，字体采用 SIL 开放字体许可证 1.1。插件、字体和这个网站都是在 AI 协助下完成的，如果觉得哪个减字或者解释不对，请<a href="${REPO}/issues/new/choose">提一个 issue</a>。</p>
 </div>

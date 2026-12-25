@@ -37,6 +37,8 @@ After new Chinese text, the fonts need the new characters. `website/tools/fonts.
 
 The version number and the download link come from the plugin itself. The install steps and the known limits in `src/text` are written by hand, so compare them with the README before a release.
 
+The website belongs to [brinsleymorrison.com](https://www.brinsleymorrison.com). The header has a small link back to it, and the footer has the same layout and links as the one there. If the menu, the social links or the privacy page change there, change them in `src/layout.mjs` and under `brinsley` in `src/text` as well.
+
 ## Pictures
 
 The guqin, the close-up and the handbook are 3D renders. `tools/guqin.py` builds the instrument in Blender, `tools/pages.py` prints the pages of the book, and `tools/images.py` makes the sizes that the website loads:
@@ -60,10 +62,10 @@ The website is made for [Cloudflare Pages](https://pages.cloudflare.com). The ad
 
 The workflow needs a Cloudflare API token that may edit Cloudflare Pages and read the account settings. It is saved in the repository as the secret `CLOUDFLARE_API_TOKEN`. `SITE_URL` in the workflow is the address of the website, because search engines and link previews need whole addresses.
 
-Visitors from mainland China who open `/` or `/font` are sent to the same page in Chinese. `public/_worker.js` does this, and `public/_routes.json` keeps it away from all other addresses. The language link in the menu still leads to the English pages, because the worker leaves everybody alone who comes from the website itself. `node tests/test-website.mjs` tests it.
+Visitors from mainland China who open `/` or `/font` are sent to the same page in Chinese. `public/_worker.js` does this, and `public/_routes.json` keeps it away from all other addresses. The language link in the menu still leads to the English pages, because the worker leaves everybody alone who comes from the website itself. The same goes for links from brinsleymorrison.com, which has its own English and Chinese pages. `node tests/test-website.mjs` tests it.
 
 Another host can serve `website/dist` as well, but without the redirect.
 
 ## Licences
 
-The code is under the GPL v3 like the plugin. The fonts are under the SIL Open Font License 1.1, see [OFL.txt](public/fonts/OFL.txt).
+The code is under the GPL v3 like the plugin. The fonts are under the SIL Open Font License 1.1, see [OFL.txt](public/fonts/OFL.txt). The icons in the footer are from [Ionicons](https://ionic.io/ionicons), under the MIT licence.
