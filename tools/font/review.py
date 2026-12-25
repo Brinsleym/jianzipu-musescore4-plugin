@@ -11,6 +11,9 @@ FOUR=[r'\4mt',r'\4mt/s',r'\4mt/da^7/6',r'\4mt/da^9||\4mt/s',r'\4mg',r'\4mg/s',r'
 DZ=[[f'\\{n}dz' for n in range(1,8)],[r'\1dz/mi^10',r'\4dz/mi^10',r'\5dz/mi^10',r'\6dz/mi^10',r'\7dz/mi^10',r'\5dz/gui^5/6',r'\7dz/da^7/6'],[r'\3dz/s',r'\4dz/s',r'\6dz/da^7/6',r'\5dz/mi^10/fa',r'\5dz/mi^10/ch',r'\6dz/mi^10/zhu',r'\3dz/da^9-s-z7'],[r'\5dz/mi^10||\4dz/da^7/6',r'\5d',r'\5dz',r'\5z',r'\5d/mi^10',r'\5dz/mi^10',r'\5z/mi^10']]      # 打摘, beside 打 and 摘
 GUI=[[r'\3g/gui^5/6',r'\7t/gui^6/4',r'\2m/gui^10',r'\6g/gui^13',r'\5mg/gui^5/b',r'\qia/gui^5/6',r'\3g/gui^6/4/ch-s-z5-9'],[r'\6/gui^5/6||\3/s',r'\6/da^7||\2/gui^5/6',r'\6/gui^10/8||\4/gui^13',r'\3g/gui',r'\3g/da',r'\3g/zh',r'\3g/mi'],
  [r'\s-z7-9',r'\s-z10',r'\s-z7',r'\x-z7',r'\s',r'\x',r'\s-w'],[r'\s/ch-z5-9',r'\s/ch-z7',r'\x/ch-z10-8',r'\s/ch-z13-5',r'\s/ch',r'[\s-z7-9.',r'\s/ch-z7-9.]']]      # 跪, and slides on their own
+CHANGED=[[r'\%d%s'%(n,x) for n in range(1,8)] for x in ('t','m')]+[[r'\%d%s/%s'%(n,x,h) for n in range(1,8)] for x in ('t','m') for h in ('da^7','da^7/6','s')]
+CHANGED+=[[r'\5'+x+'/s' for x in ('g','i','b','u','d','z','f')],[r'\5'+x+'/s' for x in ('j','csuo','jsuo','mt','mg','gi','dz')],[r'\6/da^7/6||\3/s',r'\5/mi^10/8||\2/s',r'\7/zh^9||\5/s',r'\6/gui^5/6||\3/s',r'\6t/da^7||\3g/s',r'\4/da^5/6||\6/s',r'\5m/da^9||\4m/s']]      # 散, 抹, 挑 and 撮, against the font in OLD
+OLD=sys.argv[5] if len(sys.argv)>5 else sys.argv[2]
 def pt18(c,f,t,x,y): k=18/72*300/1000; p,a=f.path(t); c.save(); c.translate(x-a*k/2,y); c.scale(k,-k); c.drawPath(p,skia.Paint(AntiAlias=True)); c.restore()
 def ink(f,t): p,a=f.path(t); return p,a,p.computeTightBounds()
 def sheet(w,h): S=skia.Surface(w,h); c=S.getCanvas(); c.clear(skia.ColorWHITE); return S,c
@@ -40,6 +43,11 @@ if __name__=='__main__':
       for j,r in enumerate(rows):
         for i,t in enumerate(r): p,a,b=ink(F[2],t); draw(c,F[2],t,i*Z+Z/2,j*720+440,min(.38,Z*.88/b.width())); pt18(c,F[2],t,i*Z+Z/2,j*720+650); text(c,t,i*Z+Z/2-len(t)*5.5,j*720+712)
       save(S,name+'.png')
+    f=Font(OLD); Z=380; S,c=sheet(120+7*Z,2*len(CHANGED)*560)
+    for j in range(2*len(CHANGED)):
+        text(c,('Before','Now')[j%2],20,j*560+230,26,0xFF333333)
+        for i,t in enumerate(CHANGED[j//2]): g=(f,F[2])[j%2]; p,a,b=ink(g,t); draw(c,g,t,120+i*Z+Z/2,j*560+330,min(.32,Z*.88/b.width())); pt18(c,g,t,120+i*Z+Z/2,j*560+500); text(c,t,120+i*Z+Z/2-len(t)*5,j*560+552,18)
+    save(S,'four-changes.png')
     Z=440; S,c=sheet(5*Z,8*600)
     for i,t in enumerate(SPEC+NEW+MARKED):
         p,a,b=ink(F[2],t); k=min(.42,Z*.92/b.width()); x=i%5*Z; y=i//5*600; draw(c,F[2],t,x+Z/2,y+415,k); text(c,t,x+Z/2-len(t)*5.5,y+584)

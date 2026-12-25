@@ -69,7 +69,7 @@ def left(f,h,n,b,t,g=None):
         P.append(place(draw,box,field(P[0]),g,cost=(1,2,3,2)) if P else draw(*box))
     return P
 W=840
-PB=Box(0,-60,W,900); LB=Box(0,410,W,900); SB=Box(0,655,W,900)      # plain character, left-hand block, open string
+PB=Box(0,-60,W,900); LB=Box(0,410,W,900); SB=Box(122,664,718,900)      # plain character, left-hand block, open string
 TOPS={'g':389,'i':384,'m':389,'b':382,'d':382,'u':389,'z':387,'mt':389,'mg':389,'gi':384,'dz':386,'t':389}
 def low(st,s,t=69):
     y=TOPS.get(st) or (408 if s in(6,7) else 386)

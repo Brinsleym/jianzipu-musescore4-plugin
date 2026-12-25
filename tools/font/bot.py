@@ -90,6 +90,17 @@ IN={
  'mt':{1:(.255,.25,.86,.53),2:(.22,.20,.86,.58),3:(.22,.175,.86,.59),4:(.22,.165,.87,.595),5:(.2,.165,.86,.60),6:(.22,.15,.88,.605),7:(.2,.14,.86,.60)},
  'mg':{1:(.02,.16,.74,.40),2:(.02,.13,.76,.43),3:(.02,.11,.75,.45),4:(.05,.055,.70,.465),5:(.0,.11,.755,.455),6:(.02,.115,.725,.475),7:(.02,.105,.74,.47)},
  'gi':{1:(.02,.14,.74,.36),2:(.02,.10,.76,.43),3:(.01,.08,.75,.45),4:(.05,.08,.755,.44),5:(-.01,.08,.755,.46),6:(.02,.04,.755,.47),7:(.02,.06,.755,.47)}}
+# 抹 and 挑: heights under a left hand (l), under 散 (o) and alone (p), with the box they were set in; how wide each number is, and how much of the height it takes
+MO={'l':((-300,389),(190,42,650,385),(-300,-2)),'o':((-210,690),(180,215,660,605),(-212,165)),'p':((-60,900),(165,400,675,900),(-60,345))}
+TIAO={'l':((-300,389),(-140,300)),'o':((-210,634),(-45,470)),'p':((-60,900),(110,650))}
+WIDE={'m':{1:(190,650),2:(185,655),3:(185,655),4:(215,630),5:(175,665),6:(180,660),7:(180,665)},'t':{1:(200,690),2:(195,690),3:(195,690),4:(222,668),5:(180,700),6:(185,705),7:(180,700)}}
+TALL={'m':{1:1,2:.62,3:.88,4:.86,5:.97,6:1,7:1},'t':{1:1,2:.62,3:.86,4:.8,5:.95,6:1,7:.97}}
+def room(st,s,stage):
+    'where the number goes, as parts of the box; for 抹 also the place of 木'
+    q=MO[stage] if st=='m' else TIAO[stage]; (a,z),(lo,hi)=q[0],q[-1]
+    if st=='t' and stage=='o' and s in(1,2,6,7): z=672
+    f=lambda y:(y-a)/(z-a); h=(hi-lo)*TALL[st][s]; c=(lo+hi)/2+(10 if st=='t' and s in(2,3) else 0); x0,x1=WIDE[st][s]
+    return (x0/840,f(c-h/2),x1/840,f(c+h/2)),(st=='m' and (q[1][0]/840,f(q[1][1]),q[1][2]/840,f(q[1][3])))
 LIGHT={'i':.93,'z':.94,'b':.98,'u':.95,'m':.98,'mt':.88,'mg':.84,'gi':.84,'dz':.80}
 DEEP={'i':.08,'z':.04,'mt':.08,'mg':.14,'gi':.14,'dz':.14,'csuo':.06,'jsuo':.06}           # crowded characters reach further down
 NEAR=((-78,-78),(60,-42),(838,838))          # 木 with a short stem, so that the number below it gets the height
@@ -110,8 +121,9 @@ def heap(st,s,b,t,aside=0):
     d={1:.09,2:.05,6:-.025}.get(s,0); return [F(ch,(x,p-d*.6,1-x,1),.78),F('巛',(.285,q-d,.715,p-d*.6-.03),.76),N(s,(.03,0,.97,h-d),.8)]
 def bottom(st,s,b,t,n=None,g=None,deep=1,low=False):
     'pieces of the bottom block: the stroke, then the number'
-    b=Box(b.x0,b.y0-DEEP.get(st,0)*deep*b.h,b.x1,b.y1); t*=LIGHT.get(st,1); n=(n or t*.94); P=[]
+    b=Box(b.x0,b.y0-DEEP.get(st,0)*deep*b.h,b.x1,b.y1); t*=LIGHT.get(st,1); n=(n or t*({'m':.80,'t':.89}.get(st,.94) if s else .94)); P=[]
     if st in('f','j','csuo','jsuo'): return heap(st,s,b,t)
+    at,wood=room(st,s,'l' if low else 'p' if deep in(0,1) else 'o') if s and st in('m','t') else (s and IN.get(st,IN['']).get(s),None)
     F=lambda ch,area,k=1,**a: P.append(fit(ch,*b.at(*area),t*k,**a))
     if st in('g','mg'):
         if st=='g': F('勹',(0,0,1,1),xs=HEAVY,ys=gou(flat=640 if low else 612,foot=478 if low else 448))
@@ -119,7 +131,7 @@ def bottom(st,s,b,t,n=None,g=None,deep=1,low=False):
     if st in('t','mt'):
         if st=='t': F('乚',(0,0,1,.8))
         else: F('木',(.02,.65,.98,1),ys=NEAR); F('乚',(.02,0,.98,.605))
-    if st=='m': F('木',(0,0,1,1)) if not s else F('木',(0,.42,1,1))
+    if st=='m': F('木',(0,0,1,1)) if not s else F('木',wood,.80)
     if st in('i','gi'):
         top,mid=(1,.655 if deep<1 else .63) if st=='i' else (.86,.55)
         F('勹',(0,0,1,top-.09),xs=((86,86),(340,385),(420,480),(765,750),(877,877)),ys=gou(806,(mid/(top-.09))*903-97,((mid-.17)/(top-.09))*903-97))
@@ -133,7 +145,7 @@ def bottom(st,s,b,t,n=None,g=None,deep=1,low=False):
     stroke=union(*P) if P else skia.Path()
     if not s: return [stroke,skia.Path()]
     if not st: return [stroke,digit(s,b,n,IN[st][s])]
-    return [stroke,place(lambda *a:digit(s,Box(*a),n),b.at(*IN[st][s]),field(stroke),g or t*(.33 if st in DEEP else .36),step=[k*(b.w if i%2==0 else b.h)*.02 for i,k in enumerate((1,1,1,1))],cost=(1,1.5,1,1.3) if s in(3,4,5) else (1.2,1,1.2,1))]
+    return [stroke,place(lambda *a:digit(s,Box(*a),n),b.at(*at),field(stroke),g or t*(.33 if st in DEEP else .36),step=[k*(b.w if i%2==0 else b.h)*.02 for i,k in enumerate((1,1,1,1))],cost=(1,1.5,1,1.3) if s in(3,4,5) else (1.2,1,1.2,1))]
 ST=['','g','t','m','i','b','u','d','z','mt','mg','gi','dz','f','j']      # all with tones, and in a pinch
 def gap(a,b,top=60):
     'smallest distance between two shapes, up to top; 0 when they touch'
