@@ -6,7 +6,7 @@ def roomy(s,b):
     h=min(b.h,b.w*1.22); m=(b.y0+b.y1)/2; return Box(b.x0,m-h/2,b.x1,m+h/2)
 def small(st):
     '长锁 and 急锁 alone are small signs'
-    return [fit('刍',20,600,400,900,40),fit('巛',60,400,350,575,44)] if st=='jsuo' else [fit('镸',0,650,400,900,42),fit('巛',55,440,345,628,44)]
+    return [fit('刍',20,678,400,900,40),fit('巛',90,440,330,655,40)] if st=='jsuo' else [fit('镸',0,690,400,900,42),fit('巛',80,440,320,668,40)]
 def until(n):
     '至, and the string where a run ends'
     return [fit('一',0,882,300,None,44),fit('厶',20,640,280,838,40)]+([digit(n,Box(0,370,300,600),44)] if n else [])

@@ -104,9 +104,9 @@ def heap(st,s,b,t,aside=0):
         if not s: return [F('厶',(.03,.14,.97,.86),1)]
         if s<8: return [F('厶',(.07,.46,.93,1),1),N(s,(.02,0,.98,.43),.95)]
         return [F('厶',(.17,.62,.83,1),.88),N(s//10,(.08,.335,.92,.59),.8),N(s%10,(.02,0,.98,.29),.8)]
-    ch,x,(p,q,h)=('刍',.14,(.505,.245,.22)) if st=='jsuo' else ('镸',.10,(.57,.295,.265))
-    if not s: y=.40 if st=='jsuo' else .46; return [F(ch,(x,y,1-x,1),.9),F('巛',(.18,0,.82,y-.04),.9)]
-    d={1:.09,2:.05,6:-.025}.get(s,0); return [F(ch,(x,p-d,1-x,1),.8),F('巛',(.2,q-d,.8,p-d-.03),.78),N(s,(.03,0,.97,h-d),.8)]
+    ch,x,(p,q,h)=('刍',.14,(.58,.24,.215)) if st=='jsuo' else ('镸',.10,(.645,.275,.25))
+    if not s: y=.51 if st=='jsuo' else .54; return [F(ch,(x-.02,y,1.02-x,1),.9),F('巛',(.24,0,.76,y-.04),.86)]
+    d={1:.09,2:.05,6:-.025}.get(s,0); return [F(ch,(x,p-d*.6,1-x,1),.78),F('巛',(.285,q-d,.715,p-d*.6-.03),.76),N(s,(.03,0,.97,h-d),.8)]
 def bottom(st,s,b,t,n=None,g=None,deep=1,low=False):
     'pieces of the bottom block: the stroke, then the number'
     b=Box(b.x0,b.y0-DEEP.get(st,0)*deep*b.h,b.x1,b.y1); t*=LIGHT.get(st,1); n=(n or t*.94); P=[]
