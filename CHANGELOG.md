@@ -22,6 +22,10 @@ This project follows [Semantic Versioning](https://semver.org), and this file fo
 ### Changed
 
 - 抹挑 and 抹勾 leave more height for the string number, so 四 is open and easy to read. The size of the characters is the same.
+- Under 抹 the string number is taller, and both are narrower, so 四, 五 and 六 are easier to read.
+- The string number inside 挑 is smaller and keeps clear of the left hand above it.
+- 散 is narrower, with a thinner level stroke.
+- In a pinch the left hand stands lower, clear of the bar, and the numbers beside it are a little smaller.
 
 ### Known limits
 

@@ -45,7 +45,7 @@ Printed jianzipu is not made of finished characters: there are millions of combi
 - **绰** and **注** change the lower block, because they need room beside it. **上** and **下** stand to the right.
 - **「**, **。** and **从「再作** are letters of their own. They stand beside any character without changing it.
 
-The drawings are made by scripts in [`tools/font`](../tools/font), from 217 single brush strokes of TW-Kai. Stretching a finished outline would flatten its brush ends. So only the line that the brush follows is stretched to fit its place. The mark of the brush around it, with its entry, shoulder, hook and taper, is scaled to the right weight and keeps its form. Numbers move and shrink until they keep their distance from the technique around them. The [font page](font.md) has pictures of all this, and the [guide to the scripts](../tools/font/README.md) has the details.
+The drawings are made by scripts in [`tools/font`](../tools/font), from 224 single brush strokes of TW-Kai. Stretching a finished outline would flatten its brush ends. So only the line that the brush follows is stretched to fit its place. The mark of the brush around it, with its entry, shoulder, hook and taper, is scaled to the right weight and keeps its form. Numbers move and shrink until they keep their distance from the technique around them. The [font page](font.md) has pictures of all this, and the [guide to the scripts](../tools/font/README.md) has the details.
 
 ## Why lyrics
 

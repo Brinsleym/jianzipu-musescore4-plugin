@@ -91,11 +91,11 @@ def copybook():
 
 # The first ten bars of Jiu Kuang
 JIU_KUANG = r"""
-\3g/s \6t/da^9 \zhua \3g/s \6t/da^7/9 \zhua  \3g/s \6m/da^7 \6/da^7||\3/s.
-\3g/s \6t/da^7 \zhua \3g/s \6t/da^6/4 \zhua  \3g/s \6m/da^5/6 \6/da^5/6||\3/s.
-\3g/s \6t/da^5/6 \zhua \3g/s \6t/da^6/4 \zhua  \3g/s \6m/da^7 \6/da^7||\3/s
-\3g/s \6t/da^7 \zhua \3g/s \6t/da^7/9 \zhua  \3g/s \6m/mi^10 \6/mi^10||\3/s
-[\5mg/mi^10 \li-z7-6/da^9 \qia/mi^10  \3g/s \6m/mi^10 \6/mi^10||\3/s. ]""".split()
+[\3d/s \6t/da^9 \zhua \3d/s \6t/da^7/9 \zhua  \3d/s \6m/da^7 \6/da^7||\3/s.
+\3d/s \6t/da^7 \zhua \3d/s \6t/da^6/4 \zhua  \3d/s \6m/da^5/6 \6/da^5/6||\3/s. ]
+\3d/s \6t/da^5/6 \zhua \3d/s \6t/da^6/4 \zhua  \3d/s \6m/da^7 \6/da^7||\3/s
+\3d/s \6t/da^7 \zhua \3d/s \6t/da^7/9 \zhua  \3d/s \6m/mi^10 \6/mi^10||\3/s
+[\5dz/mi^10 \li-z7-6/da^9 \qia/mi^10  \3d/s \6m/mi^10 \6/mi^10||\3/s. ]""".split()
 
 
 def page(columns=7, wide=118, high=640, edge=26, scale=.067):

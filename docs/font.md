@@ -12,7 +12,7 @@ The four characters above are 挑 on string 6 with the left thumb at hui 7.9, �
 
 These are the first ten bars of *Jiu Kuang* (酒狂), in columns from right to left like an old handbook. The [README](../README.md#demo) has the same opening under a staff in MuseScore.
 
-![Six full columns of jianzipu and a shorter one on cream paper, read from right to left, ending with the sign for a repeat](images/font/jiu-kuang.svg)
+![Seven columns of jianzipu on cream paper, read from right to left, ending with the sign for a repeat](images/font/jiu-kuang.svg)
 
 ## Strings and techniques
 
@@ -46,11 +46,11 @@ These stand between the notes, such as 吟, 猱 and 撞. After them come three s
 
 ## How a character is made
 
-Most characters are two drawings, one for the finger and its position and one for the technique with its string. A pinch usually has five. The font contains 4,758 drawings and picks the ones that fit together. The project's tests go through more than 830,000 characters to check that none of them is missing a part.
+Most characters are two drawings, one for the finger and its position and one for the technique with its string. A pinch usually has five. The font contains 5,202 drawings and picks the ones that fit together. The project's tests go through more than a million characters to check that none of them is missing a part.
 
 ![The upper and the lower drawing of one character, the two together, and a pinch with its five drawings in different colours](images/font/assembled.svg)
 
-The strokes are from TW-Kai, a Kaiti font published by Taiwan's Ministry of Digital Affairs. 61 of its letters were taken apart into 217 single strokes, and each stroke was given a line that the brush follows, drawn in red below.
+The strokes are from TW-Kai, a Kaiti font published by Taiwan's Ministry of Digital Affairs. 62 of its letters were taken apart into 224 single strokes, and each stroke was given a line that the brush follows, drawn in red below.
 
 ![The three strokes of da, each with a red line along its middle, and the finished letter](images/font/strokes.svg)
 
