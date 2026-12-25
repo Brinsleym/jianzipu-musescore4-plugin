@@ -19,6 +19,7 @@ examples/           示例乐谱
 tests/              减字、字体和安装程序的测试
 tools/              生成面板、减字图片、减字一览和字体页插图的脚本
 tools/font/         画字体的脚本
+website/            展示网站，里面有单独的说明
 ```
 
 各部分怎么配合，见[实现原理](docs/how-it-works.zh-CN.md)。
@@ -57,11 +58,11 @@ python tools/build-images.py
 
 ## 修改字体
 
-怎么画、怎么检查，见[字体脚本说明](tools/font/README.zh-CN.md)。改完字体要运行 `python tools/build-images.py`，因为弹窗需要知道字体把每个部件画在哪里。
+怎么画、怎么检查，见[字体脚本说明](tools/font/README.zh-CN.md)。改完字体要运行 `python tools/build-images.py`，因为弹窗需要知道字体把每个部件画在哪里。[网站](website/README.zh-CN.md#改了东西以后)也有一个脚本要运行。
 
 ## 修改文档
 
-每一页都有英文和中文两个版本，中文版的文件名以 `.zh-CN.md` 结尾。改了一个，请把另一个也改掉。减字一览是脚本生成的，见上面的“修改减字、名称或解释”。`docs/font.zh-CN.md` 里的图也由同一个脚本生成，文字是手写的。
+每一页都有英文和中文两个版本，中文版的文件名以 `.zh-CN.md` 结尾。改了一个，请把另一个也改掉。减字一览是脚本生成的，见上面的“修改减字、名称或解释”。`docs/font.zh-CN.md` 里的图也由同一个脚本生成，文字是手写的。网站的文字在 `website/src/text` 里。
 
 ## 代码风格
 

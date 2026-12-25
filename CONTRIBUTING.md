@@ -19,6 +19,7 @@ examples/           A demo score
 tests/              Tests for the characters, the font and the installer
 tools/              Scripts that build the palette, the character images, the reference page and the font pictures
 tools/font/         Scripts that draw the font
+website/            The showcase website, with its own guide
 ```
 
 [How it works](docs/how-it-works.md) explains how the parts fit together.
@@ -57,11 +58,11 @@ Commit the results. CI fails if they are out of date.
 
 ## Change the font
 
-The [font's own guide](tools/font/README.md) explains how to draw and check it. Run `python tools/build-images.py` afterwards: the popup needs to know where the font draws each part.
+The [font's own guide](tools/font/README.md) explains how to draw and check it. Run `python tools/build-images.py` afterwards: the popup needs to know where the font draws each part. The [website](website/README.md#when-something-changes) has a script of its own to run.
 
 ## Change the documentation
 
-Every page exists in English and in Chinese, where the file name ends in `.zh-CN.md`. If you change one, please change the other too. The character reference is made by a script, as described above. So are the pictures in `docs/font.md`, but its text is written by hand.
+Every page exists in English and in Chinese, where the file name ends in `.zh-CN.md`. If you change one, please change the other too. The character reference is made by a script, as described above. So are the pictures in `docs/font.md`, but its text is written by hand. The website has its texts in `website/src/text`.
 
 ## Code style
 

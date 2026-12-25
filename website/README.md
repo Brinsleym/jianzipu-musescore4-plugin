@@ -1,0 +1,63 @@
+# Website
+
+[中文](README.zh-CN.md)
+
+The showcase website: a page about the plugin and one about the font, both in English and Chinese. It is plain HTML, CSS and JavaScript without any packages. A small script puts the pages together:
+
+```shell
+node website/build.mjs --serve
+```
+
+This shows the website on <http://localhost:4173> and builds it again whenever you reload a page. Without `--serve` it only writes `website/dist`.
+
+## Where things are
+
+```text
+build.mjs           Builds the pages. Wraps plugin/Guqin/jianzipu.js, so the popup and the palette on the website follow the plugin
+src/text/           All text, one file for each language
+src/pages/          The structure of the pages
+src/js/, src/css/   The popup, the guqin and its sound, the characters that write themselves, the style
+src/data/           Brush strokes taken from the font, made by tools/assets.py
+public/             Pictures and fonts, copied as they are
+tools/              Scripts that make src/data and public
+```
+
+The texts of the two languages belong together. If you change one, please change the other too.
+
+## When something changes
+
+After a change to the font, run this and commit the results:
+
+```shell
+pip install -r website/tools/requirements.txt
+python website/tools/assets.py
+```
+
+After new Chinese text, the fonts need the new characters. `website/tools/fonts.py` says where to get the originals.
+
+The version number and the download link come from the plugin itself. The install steps and the known limits in `src/text` are written by hand, so compare them with the README before a release.
+
+## Pictures
+
+The guqin, the close-up and the handbook are 3D renders. `tools/guqin.py` builds the instrument in Blender, `tools/pages.py` prints the pages of the book, and `tools/images.py` makes the sizes that the website loads:
+
+```shell
+pip install bpy pillow
+python website/tools/pages.py renders
+python website/tools/guqin.py top renders/top.png 3600 160
+python website/tools/guqin.py close renders/close.png 2560 110
+python website/tools/guqin.py book renders/book.png 2400 90 renders
+python website/tools/images.py renders
+```
+
+The red markers on the guqin are drawn by `src/js/strings.js`. Its measures are the ones in `tools/guqin.py`, so change both together. The score of 酒狂 and the full text in the book are not in this repository, only the finished pictures.
+
+`tools/share.mjs` takes the pictures for link previews. It needs Playwright.
+
+## Hosting
+
+`vercel.json` in the main folder tells [Vercel](https://vercel.com) how to build the website, so the project needs no settings there. Any other host can serve `website/dist` too. Set `SITE_URL` to the address of the website for the build, because search engines and link previews need whole addresses.
+
+## Licences
+
+The code is under the GPL v3 like the plugin. The fonts are under the SIL Open Font License 1.1, see [OFL.txt](public/fonts/OFL.txt).
