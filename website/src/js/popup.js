@@ -30,13 +30,6 @@ export class Popup {
         this.draw()
     }
 
-    set(code) {
-        this.code = code
-        this.half = 0
-        this.at = firstPage(code, 0)
-        this.draw()
-    }
-
     choose(field, value) {
         const before = this.code
         this.code = choose(before, field, value, this.half)

@@ -11,11 +11,13 @@ const { chromium } = createRequire(import.meta.url)("playwright")
 const OUT = join(dirname(dirname(fileURLToPath(import.meta.url))), "public/img")
 
 const STYLE = `
-    header, .actions, .note, .lead, .demo, section ~ section, footer { display: none !important }
+    header, .actions, .note, .lead, section ~ section, .credits, footer { display: none !important }
     body { width: 1200px; height: 630px; overflow: hidden }
-    .hero > div.wrap, .opening .wrap:first-child { display: block; padding: 56px 64px 0 }
+    .hero > .wrap, .opening .wrap:first-child { display: block; padding: 56px 64px 0 }
     h1 { font-size: 104px !important; max-width: none !important }
-    .guqin { margin-top: 26px !important }
+    .hero > .wrap { padding-top: 40px }
+    .hero h1 { font-size: 88px !important }
+    .demo { grid-template-columns: 340px minmax(0, 1fr) !important; margin-top: 34px !important; min-height: 0 !important }
     .squares { margin-top: 44px !important }
     .opening .wrap { padding-inline: 64px }`
 

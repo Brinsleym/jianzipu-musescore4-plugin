@@ -62,8 +62,6 @@ h2 { font-size: clamp(2.1rem, 3.9vw, 3.75rem); line-height: 1 }
 .button { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: .6em; min-height: 52px; padding: 0 26px; border: 0; border-radius: 4px; background: var(--seal); color: #fff; font-weight: 700; font-family: var(--head); text-decoration: none; transition: background-color .15s }
 .button:hover { background: var(--seal-dark); color: #fff }
 .button svg { width: 16px; fill: currentcolor }
-.button .halt, .button[aria-pressed=true] .go { display: none }
-.button[aria-pressed=true] .halt { display: inline }
 .button.light { background: var(--paper); color: var(--ink) }
 .button.light:hover { background: #fff; color: var(--seal-dark) }
 
@@ -79,36 +77,37 @@ h2 { font-size: clamp(2.1rem, 3.9vw, 3.75rem); line-height: 1 }
 .back:hover svg, .back:focus-visible svg { transform: translateX(-4px) }
 .top nav { display: flex; gap: clamp(14px, 2.4vw, 36px) }
 .top nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500 }
-.top nav a:hover, .top [aria-current] { text-decoration: underline; text-decoration-color: var(--seal); text-decoration-thickness: 2px; text-underline-offset: .35em }
+.top nav a:hover { text-decoration: underline; text-decoration-color: var(--seal); text-decoration-thickness: 2px; text-underline-offset: .35em }
 
 /* ---- The opening ---- */
-.hero > div.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 40px clamp(32px, 5vw, 96px); align-items: start; padding-top: clamp(20px, 4.5vh, 56px) }
+.hero > .wrap { padding-top: clamp(20px, 4.5vh, 56px) }
+.hero h1 { font-size: clamp(2.9rem, 7.6vw, 7.75rem); text-wrap: wrap }
+:lang(zh) .hero h1 { font-size: clamp(2.4rem, 6vw, 6rem) }
+.hero .lead { max-width: 37em; margin-top: 1.1em }
 .lead { max-width: 31em; margin-top: 1.35em; font-size: 1.3125rem; line-height: 1.5; text-wrap: pretty }
 :lang(zh) .lead { font-size: 1.1875rem; line-height: 1.8 }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 1.9rem }
 .actions .more { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700 }
 .actions + .note { margin-top: 14px }
 
-.written { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 24px; align-items: center }
-.written > svg { width: 100%; overflow: visible }
+/* The character on the left, and beside it what it means and the popup that changes it */
+.demo { --u: clamp(1.6px, .15vw, 2.2px); --key: 44; --turn: 44px; display: grid; grid-template: "square reading" 1fr "square popup" auto "square note" auto / clamp(290px, 33vw, 430px) minmax(0, 1fr); column-gap: clamp(36px, 4.6vw, 68px); min-height: 370px; margin-top: clamp(44px, 5vw, 80px) }
+#square { grid-area: square; width: 100%; overflow: visible }
+#square .grid rect { stroke-width: 8 }
+#square .grid path { stroke-width: 4 }
+.demo .popup { grid-area: popup }
+.demo .note { grid-area: note; margin-top: 14px }
 .grid { fill: none; stroke: var(--seal) }
 .grid path { stroke-width: 5; stroke-dasharray: 22 18; opacity: .55 }
 .grid rect { stroke-width: 12 }
 .stroke { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round }
 .live { font: 1000px "Jianzipu Kai"; fill: var(--ink) }
-.meaning { display: grid; gap: 14px; justify-items: start }
-#reading { min-height: 6em; display: flex; align-items: center; font-size: 1.125rem; line-height: 1.42 }
-:lang(zh) #reading { font-size: 1rem; line-height: 1.7 }
-.listen { display: inline-flex; align-items: center; gap: .55em; min-height: 44px; padding: 0 16px 0 12px; border: 1.5px solid var(--ink); border-radius: 4px; background: none; font-weight: 700; font-family: var(--head) }
-.listen svg { width: 15px; fill: var(--seal) }
-.listen:hover:enabled { border-color: var(--seal); color: var(--seal) }
-.listen:disabled { opacity: .4; cursor: default }
-.demo { min-height: 470px }             /* the popup's pages differ in height, what follows stays put */
-.demo > .note { margin-top: 12px }
+#reading { grid-area: reading; max-width: 30em; min-height: 3.9em; font-size: clamp(1.3rem, 2.05vw, 1.875rem); line-height: 1.3; text-wrap: pretty }
+:lang(zh) #reading { font-size: clamp(1.15rem, 1.75vw, 1.6rem); line-height: 1.6 }
 
-/* The popup has the measures of the one in MuseScore, a third larger */
-.popup { --u: 1.27px; position: relative; margin-top: 22px; padding: calc(5 * var(--u)); border-radius: 5px; background: var(--panel); color: #ebebeb; box-shadow: 0 1px 2px #0005, 0 10px 28px -8px #0007; font: 400 .9375rem/1.3 "Alegreya Sans", system-ui, sans-serif }
-.popup::before { content: ""; position: absolute; left: 111px; bottom: 100%; border: 7px solid transparent; border-bottom-color: var(--panel) }
+/* The popup has the proportions of the one in MuseScore. --u is a pixel there */
+.popup { position: relative; margin-top: 20px; padding: calc(5 * var(--u)); border-radius: 6px; background: var(--panel); color: #ebebeb; box-shadow: 0 1px 2px #0005, 0 10px 28px -8px #0007; font: 400 1rem/1.3 "Alegreya Sans", system-ui, sans-serif }
+.popup::before { content: ""; position: absolute; right: 100%; top: calc(50% - 11px); border: 11px solid transparent; border-right-color: var(--panel) }
 .popup button { border: 0; border-radius: 3px; background: none; color: inherit }
 .popup button:hover { background: #ffffff1f }
 .popup button:focus-visible { outline: 2px solid #fff; outline-offset: -2px }
@@ -117,33 +116,17 @@ h2 { font-size: clamp(2.1rem, 3.9vw, 3.75rem); line-height: 1 }
 .popup .halves button { min-height: 32px; background: #ffffff14 }
 .popup .halves button[aria-pressed=true] { background: var(--chosen) }
 .popup .title { padding: 5px 0 3px; text-align: center; opacity: .85 }
-.popup .row { display: grid; grid-template-columns: 24px minmax(0, 1fr) 24px; align-items: stretch; min-height: calc(38 * var(--u)) }
+.popup .row { display: grid; grid-template-columns: var(--turn) minmax(0, 1fr) var(--turn); align-items: stretch; min-height: calc(76 * var(--u)) }
 .popup .turn { padding: 0 }
 .popup .turn svg { width: 20px; margin: auto; fill: none; stroke: currentcolor; stroke-width: 1.4 }
-.popup .choices { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, calc(33 * var(--u)))); justify-content: center; align-content: center; gap: 1px }
+.popup .choices { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, calc(var(--key) * var(--u)))); justify-content: center; align-content: center; gap: 1px }
 .popup .units { grid-template-columns: repeat(var(--columns), minmax(0, calc(41 * var(--u)))) }
 .popup .choices button { position: relative; display: grid; justify-items: center; align-content: center; min-height: calc(37 * var(--u)); padding: 0 }
-.popup .units button { min-height: calc(46 * var(--u)) }
 .popup .glyph { width: calc(25 * var(--u)); max-width: 100% }
 .popup .units .glyph { width: calc(33 * var(--u)) }
 .popup .glyph svg { width: 100%; overflow: visible }
 .popup .glyph text { fill: currentcolor; font-family: "Jianzipu Kai" }
 .popup .caption { font-size: .8125rem; line-height: 1.2; opacity: .85; font-family: "Alegreya Sans", "Site Kai", sans-serif }
-
-/* ---- The guqin ---- */
-.guqin, .playing { overflow-x: auto; overflow-y: hidden; scrollbar-width: none }
-.guqin::-webkit-scrollbar, .playing::-webkit-scrollbar { display: none }
-.guqin { margin-top: -2.5vw }
-.guqin + .under, .playing + .under { margin-top: -2.4vw }
-.qin { position: relative; min-width: 900px }
-.qin img { width: 100% }
-.qin svg { position: absolute; inset: 0; width: 100%; height: 100% }
-.string { fill: none; stroke: #ff5a3c; stroke-width: .028; opacity: 0; transition: opacity .25s }
-.string.on, .string.sounds { opacity: 1 }
-.finger { opacity: 0; transition: transform .45s cubic-bezier(.3, .1, .2, 1), opacity .2s }
-.finger.on { opacity: 1 }
-.finger .tip { fill: #ff4a2b; stroke: #fff; stroke-width: .03 }
-.finger .ring { fill: #ff4a2b40 }
 
 /* ---- Reading a character ---- */
 .parts { padding-top: var(--gap) }
@@ -161,16 +144,12 @@ h2 { font-size: clamp(2.1rem, 3.9vw, 3.75rem); line-height: 1 }
 
 /* ---- Jiu Kuang ---- */
 .piece { margin-top: var(--gap) }
-.close { width: 100%; height: min(64vh, 46vw); min-height: 300px; object-fit: cover; object-position: 50% 62%; background: var(--lacquer) }
+.player { width: 100%; height: min(76vh, 43.2vw); min-height: 300px; object-fit: cover; object-position: 50% 70%; background: #8a5a2c }
 .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 0; padding-top: clamp(40px, 5vw, 80px) }
-.intro .button { margin-top: 1.7rem; min-width: 14em }
 .score { display: grid; gap: clamp(20px, 2.6vw, 40px); margin-top: clamp(40px, 5vw, 76px) }
 .line { display: flex }
-.strip { position: relative; flex: var(--wide) 1 0; aspect-ratio: var(--wide) / var(--high); overflow: hidden; isolation: isolate; background: var(--paper) }
+.strip { position: relative; flex: var(--wide) 1 0; aspect-ratio: var(--wide) / var(--high); overflow: hidden }
 .strip img { position: absolute; top: 0; left: var(--shift); width: var(--all); max-width: none }
-.strip i { position: absolute; background: var(--seal); mix-blend-mode: lighten; opacity: 0 }
-.strip i.on { opacity: 1 }
-.playing { margin-top: clamp(12px, 2vw, 32px) }
 
 /* ---- Inside MuseScore ---- */
 .inside { padding-top: var(--gap); overflow: hidden }
@@ -342,19 +321,21 @@ pre code { overflow-wrap: normal }
     :root { --gap: 84px }
     .bottom { padding-block: 60px }
     .bottom nav { column-gap: 24px }
-    .hero > div.wrap, .opening .wrap:first-child, .intro, .split, .install, .use, .signs, .try, .built .wrap, .fontcall .wrap, .credits .wrap, .sheet { grid-template-columns: minmax(0, 1fr) }
+    .opening .wrap:first-child, .intro, .split, .install, .use, .signs, .try, .built .wrap, .fontcall .wrap, .credits .wrap, .sheet { grid-template-columns: minmax(0, 1fr) }
     .install .prose { grid-column: 1 }
     .split .prose { padding-top: 0 }
-    .hero h1 { max-width: 12em }
-    .demo { width: 100%; max-width: 520px; min-height: 0 }
+    /* No room beside the character, so the popup stands under it as it does in MuseScore */
+    .demo { --u: 1.27px; --key: 33; --turn: 24px; grid-template: "square reading" auto "popup popup" auto "note note" auto / 236px minmax(0, 1fr); column-gap: 24px; min-height: 0; max-width: 560px }
+    #reading { align-self: center }
+    .popup { font-size: .9375rem }
+    .popup::before { right: auto; left: 111px; top: auto; bottom: 100%; border-width: 7px; border-color: transparent transparent var(--panel) }
     .popup .choices button { min-height: 48px }
-    .guqin { margin-top: 12px }
-    .guqin + .under, .playing + .under { margin-top: 0 }
+    .popup .row { min-height: 97px }
     .copy { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px }
     .parts .prose { grid-template-columns: minmax(0, 1fr) }
     .parts .prose p { max-width: 36em; padding: 0 }
     .inside .prose { columns: auto }
-    .close { height: 62vw; min-height: 240px }
+    .player { height: 59vw; min-height: 240px }
     .signs .prose { order: -1 }
     /* The meaning stays in sight while one scrolls through the characters */
     .cell { position: sticky; top: 0; z-index: 1; display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 20px; margin-inline: calc(-1 * var(--side)); padding: 12px var(--side); background: var(--app) }
@@ -371,17 +352,14 @@ pre code { overflow-wrap: normal }
     .bottom p { font-size: .9375rem }
     .top { flex-wrap: wrap; padding-top: 12px }
     .top nav { flex: 1 0 100%; justify-content: space-between; border-top: 1px solid var(--rule) }
-    .written { grid-template-columns: 148px minmax(0, 1fr); gap: 18px }
+    .demo { --u: 1.15px; --turn: 26px; grid-template-columns: 148px minmax(0, 1fr); column-gap: 18px }
+    #square .grid rect { stroke-width: 12 }
+    #square .grid path { stroke-width: 6 }
     #reading { min-height: 7.2em; font-size: 1.0625rem }
-    .popup { --u: 1.15px }
     .popup::before { left: 67px }
-    .popup .row { grid-template-columns: 26px minmax(0, 1fr) 26px }
     .button, .quiet { white-space: normal; padding-block: 8px }
     .line { display: grid; gap: 18px }
     .strip { flex: none }
-    .intro .button { width: 100% }
-    .intro > div:first-child { display: contents }
-    .intro .button { order: 1; margin-top: 8px }
     .score { margin-top: 32px }
     .squares { grid-template-columns: repeat(2, minmax(0, 1fr)) }
     .squares button:last-child { display: none }

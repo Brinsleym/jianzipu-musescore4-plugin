@@ -3,9 +3,6 @@ import { REPO, doc, font, grid, picture } from "../layout.mjs"
 
 export const name = "home", path = "/"
 
-// The guqin with a drawing layer. The numbers fit the camera of tools/guqin.py
-const guqin = (context, alt, eager) => `<div class="qin">${picture(context, "guqin", [1920, 1280, 2880], { alt, width: 2880, height: 733, sizes: "(max-width: 900px) 900px, 100vw", eager })}<svg viewBox="-0.797 -1.727 13.594 3.454" preserveAspectRatio="none" aria-hidden="true"></svg></div>`
-
 // One part of a character in red, the others in grey
 function part(strokes, letters) {
     const draw = (wanted, className) => `<path class="${className}" d="${strokes.filter(s => letters.includes(s.n) === wanted).map(s => s.d).join("")}"/>`
@@ -21,7 +18,7 @@ const LINES = [
 function score(context) {
     const left = 36, right = 560
     return LINES.map(({ top, bottom, cut }, line) => `<div class="line">${[[left, cut], [cut, right]].map(([from, to]) =>
-        `<div class="strip" data-line="${line}" data-from="${from}" data-to="${to}" data-top="${top}" data-bottom="${bottom}" style="--wide:${(to - from).toFixed(1)};--high:${bottom - top};--all:${((right - left) / (to - from) * 100).toFixed(3)}%;--shift:${((left - from) / (to - from) * 100).toFixed(3)}%">${
+        `<div class="strip" style="--wide:${(to - from).toFixed(1)};--high:${bottom - top};--all:${((right - left) / (to - from) * 100).toFixed(3)}%;--shift:${((left - from) / (to - from) * 100).toFixed(3)}%">${
             picture(context, `score-${line + 1}`, [1310, 2620], { alt: "", width: 2620, height: line ? 479 : 515, sizes: "(max-width: 800px) 185vw, 1320px" })}</div>`).join("")}</div>`).join("\n")
 }
 
@@ -42,19 +39,12 @@ export function render(t, context) {
 <p class="note">${h.version(version)}</p>
 </div>
 <div class="demo">
-<div class="written">
 <svg id="square" data-code="${tiao.text.replaceAll("\\", "&#92;")}" viewBox="-760 -760 1520 1520" role="img" aria-label="${h.square}">${grid()}<g class="hand" transform="translate(-465 300)"></g><text class="live" y="0"></text></svg>
-<div class="meaning">
 <p id="reading" aria-live="polite"></p>
-<button id="listen" class="listen" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>${h.listen}</button>
-</div>
-</div>
 <div id="popup" class="popup" role="group" aria-label="${h.popup}" lang="en"></div>
 <p class="note">${h.try}</p>
 </div>
 </div>
-<figure id="guqin" class="guqin">${guqin(context, h.guqin, true)}</figure>
-<p class="wrap note under">${h.seen}</p>
 </section>
 
 <section class="parts wrap">
@@ -66,16 +56,14 @@ ${h.parts.list.map(([letters, term, text]) => `<li>${part(tiao.strokes, letters)
 </section>
 
 <section class="piece">
-${picture(context, "close", [1600, 960, 2400], { alt: h.piece.close, width: 2400, height: 1350, className: "close" })}
+${picture(context, "player", [1280, 800, 1920], { alt: h.piece.player, width: 1920, height: 912, className: "player" })}
 <div class="wrap intro">
-<div><h2>${h.piece.heading}</h2>
-<button id="play" class="button" type="button" aria-pressed="false" data-play="${h.piece.play}" data-stop="${h.piece.stop}"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="go" d="M4 2.5v11l9-5.5z"/><path class="halt" d="M3.5 3.5h9v9h-9z"/></svg><span>${h.piece.play}</span></button></div>
+<h2>${h.piece.heading}</h2>
 <div class="prose">${h.piece.text}</div>
 </div>
 <div class="wrap score" role="img" aria-label="${h.piece.score}">
 ${score(context)}
 </div>
-<div id="playing" class="playing">${guqin(context, "", false)}</div>
 <p class="wrap note under">${h.piece.credits}</p>
 </section>
 

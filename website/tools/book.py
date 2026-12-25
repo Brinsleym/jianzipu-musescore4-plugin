@@ -1,13 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""The guqin of the website, built and rendered in Blender.
+"""The book on the font page, with a guqin and a brush beside it, built and rendered in Blender.
 
     pip install bpy                     (Blender 5.3 as a Python module, needs Python 3.13)
-    python website/tools/guqin.py top   <folder>/top.png   3600 160
-    python website/tools/guqin.py close <folder>/close.png 2560 110
-    python website/tools/guqin.py book  <folder>/book.png  2400 90 <folder with the pages from pages.py>
+    python website/tools/book.py <folder>/book.png 2400 90 <folder with the pages from pages.py>
 
-The last two numbers are the width in pixels and the samples for each of them. Every picture takes a few minutes
-on a processor with four cores. 300 pixels and 16 samples are enough for a look.
+The two numbers are the width in pixels and the samples for each of them. It takes a few minutes on a processor
+with four cores. 300 pixels and 16 samples are enough for a look.
 """
 import math
 import os
@@ -18,8 +16,8 @@ import mathutils
 import numpy as np
 from mathutils import Vector
 
-view, out, W, SPP = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
-PAGES = sys.argv[5] if len(sys.argv) > 5 else "."
+out, W, SPP = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+PAGES = sys.argv[4] if len(sys.argv) > 4 else "."
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene
 
@@ -438,181 +436,141 @@ C.adaptive_threshold = 0.02
 S.view_settings.view_transform = "AgX"
 S.render.image_settings.file_format = "PNG"
 S.render.image_settings.color_depth = "8"
-if view == "top":
-    # as the player sees it: head on the right, first string at the top. Camera above, x mirrored by turning it round
-    cam.type = "ORTHO"
-    H = 2.36
-    cam.ortho_scale = 12.5
-    co_.location = (6, 0, 20)
-    co_.rotation_euler = (0, 0, 0)
-    # after a half turn the hui would be at the bottom: so turn the instrument, not the page
-    S.render.resolution_x = W
-    S.render.resolution_y = round(W * H / 12.5)
-    S.render.film_transparent = True
-    bg.inputs[0].default_value = (0.8, 0.86, 1, 1)
-    bg.inputs[1].default_value = 0.35
-    a = area((6, 5.0, 5.8), (0, 0, 0), 15, 1150, (1, 0.97, 0.93), 1.4)
-    aim(a, (6, 0.2, 0))
-    a = area((6, -6, 3.6), (0, 0, 0), 14, 380, (0.86, 0.92, 1), 1.2)
-    aim(a, (6, 0, 0))
-    a = area((-4, 2, 5), (0, 0, 0), 3, 260, (1, 0.95, 0.88))
-    aim(a, (3, 0, 0))
-elif view == "close":
-    cam.lens = 58
-    co_.location = (2.9, -2.75, 1.75)
-    t = Vector((6.35, 0.16, -0.05))
-    aim(co_, t)
-    cam.dof.use_dof = True
-    cam.dof.focus_distance = (Vector((5.65, 0.5, 0)) - co_.location).length
-    cam.dof.aperture_fstop = 1.1
-    S.render.resolution_x = W
-    S.render.resolution_y = round(W * 0.5625)
-    bg.inputs[0].default_value = (0.5, 0.6, 0.8, 1)
-    bg.inputs[1].default_value = 0.05
-    a = area((11, 6.0, 4.6), (0, 0, 0), 9, 330, (1, 0.92, 0.82), 1.0)
-    aim(a, (6.5, 0, 0))
-    a.visible_camera = False
-    a = area((5.5, 0.5, 5), (0, 0, 0), 7, 190, (1, 0.95, 0.9), 0.5)
-    aim(a, (6, 0, 0))
-    a = area((-1, -5, 3), (0, 0, 0), 3, 120, (0.78, 0.87, 1))
-    aim(a, (5, 0, 0))
-    bpy.ops.mesh.primitive_plane_add(size=80, location=(6, 0, -0.62))
-    g, _, gb = mat("table", (0.006, 0.0055, 0.0055), 0.8)
-    bpy.context.object.data.materials.append(g)
-elif view == "book":
-    T = -0.62
+T = -0.62
 
-    def tex(name, file):
-        m, t, p = mat(name, (1, 1, 1), 0.92)
-        i = t.nodes.new("ShaderNodeTexImage")
-        i.image = bpy.data.images.load(file)
-        u = t.nodes.new("ShaderNodeUVMap")
-        t.links.new(u.outputs[0], i.inputs[0])
-        t.links.new(i.outputs[0], p.inputs["Base Color"])
-        return m
 
-    EDGE, et, eb = mat("edges", (0.66, 0.57, 0.42), 0.95)
-    wv = et.nodes.new("ShaderNodeTexWave")
-    wv.bands_direction = "Z"
-    wv.inputs["Scale"].default_value = 38
-    wv.inputs["Distortion"].default_value = 0.6
-    er = et.nodes.new("ShaderNodeValToRGB")
-    er.color_ramp.elements[0].color = (0.34, 0.27, 0.18, 1)
-    er.color_ramp.elements[1].color = (0.74, 0.65, 0.49, 1)
-    ec = et.nodes.new("ShaderNodeTexCoord")
-    et.links.new(ec.outputs["Object"], wv.inputs["Vector"])
-    et.links.new(wv.outputs["Fac"], er.inputs[0])
-    et.links.new(er.outputs[0], eb.inputs["Base Color"])
-    COVER, _, _ = mat("cover", (0.012, 0.026, 0.060), 0.85)
-    PW_, PH = 1.18, 1.77
+def tex(name, file):
+    m, t, p = mat(name, (1, 1, 1), 0.92)
+    i = t.nodes.new("ShaderNodeTexImage")
+    i.image = bpy.data.images.load(file)
+    u = t.nodes.new("ShaderNodeUVMap")
+    t.links.new(u.outputs[0], i.inputs[0])
+    t.links.new(i.outputs[0], p.inputs["Base Color"])
+    return m
 
-    M = mathutils.Matrix.Translation((6.12, -2.32, T)) @ mathutils.Matrix.Rotation(math.radians(5), 4, "Z")
-    for sg, f in ((-1, "leafL"), (1, "leafR")):
-        thick = 0.085 if sg < 0 else 0.15
-        ux = np.linspace(0, 1, 90) ** 1.4
-        zz = (
-            thick * (1 - np.exp(-ux * PW_ / 0.055))
-            + 0.055 * np.exp(-(((ux * PW_ - 0.26) / 0.20) ** 2)) * (1 - np.exp(-ux * PW_ / 0.05))
-            - 0.012 * ux
-        )
-        arc = np.r_[0, np.cumsum(np.hypot(np.diff(ux * PW_), np.diff(zz)))]
-        arc /= arc[-1]
-        yy = np.linspace(-PH / 2, PH / 2, 40)
-        co = []
-        fa = []
-        for i, u in enumerate(ux):
-            for y in yy:
-                co.append((sg * u * PW_, y, zz[i] + 0.02))
-        for i in range(89):
-            for j in range(39):
-                a = i * 40 + j
-                fa.append((a, a + 40, a + 41, a + 1) if sg > 0 else (a, a + 1, a + 41, a + 40))
-        m = tex(f, os.path.join(os.path.abspath(PAGES), f"{f}.jpg"))
-        o = mesh(f, co, fa, m)
-        o.matrix_world = M
-        uv = o.data.uv_layers.new(name="UVMap")
-        for l in o.data.loops:
-            k = l.vertex_index
-            uu = arc[k // 40]
-            uv.data[l.index].uv = (uu if sg > 0 else 1 - uu, (k % 40) / 39)
-        co = []
-        fa = []  # the cut edges of the pages below
-        rim = (
-            [(sg * u * PW_, -PH / 2, z) for u, z in zip(ux, zz)]
-            + [(sg * PW_, y, zz[-1]) for y in yy]
-            + [(sg * u * PW_, PH / 2, z) for u, z in list(zip(ux, zz))[::-1]]
-        )
-        for x, y, z in rim:
-            co += [(x, y, z + 0.02), (x, y, 0.012)]
-        for i in range(len(rim) - 1):
-            a = 2 * i
-            fa.append((a, a + 1, a + 3, a + 2))
-        o = mesh("rim", co, fa, EDGE, False)
-        o.matrix_world = M
-        bpy.ops.mesh.primitive_cube_add(size=1)
-        o = bpy.context.object
-        o.matrix_world = (
-            M
-            @ mathutils.Matrix.Translation((sg * (PW_ + 0.02) / 2, 0, 0.006))
-            @ mathutils.Matrix.Diagonal((PW_ + 0.03, PH + 0.05, 0.012, 1))
-        )
-        o.data.materials.append(COVER)
-    # a brush beside it
-    BAM, bt, bb = mat("bamboo", (0.30, 0.13, 0.045), 0.35, 0.4, 0.2)
-    HAIR, _, _ = mat("hair", (0.012, 0.010, 0.009), 0.55)
-    HORN, _, _ = mat("horn", (0.02, 0.014, 0.01), 0.25, 0.6)
 
-    def lathe(prof, m, M2):
-        co = []
-        fa = []
-        n = 40
-        for x, r in prof:
-            for k in range(n):
-                a = 2 * math.pi * k / n
-                co.append((x, r * math.cos(a), r * math.sin(a)))
-        for i in range(len(prof) - 1):
-            for k in range(n):
-                fa.append((i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k))
-        o = mesh("l", co, fa, m)
-        o.matrix_world = M2
+EDGE, et, eb = mat("edges", (0.66, 0.57, 0.42), 0.95)
+wv = et.nodes.new("ShaderNodeTexWave")
+wv.bands_direction = "Z"
+wv.inputs["Scale"].default_value = 38
+wv.inputs["Distortion"].default_value = 0.6
+er = et.nodes.new("ShaderNodeValToRGB")
+er.color_ramp.elements[0].color = (0.34, 0.27, 0.18, 1)
+er.color_ramp.elements[1].color = (0.74, 0.65, 0.49, 1)
+ec = et.nodes.new("ShaderNodeTexCoord")
+et.links.new(ec.outputs["Object"], wv.inputs["Vector"])
+et.links.new(wv.outputs["Fac"], er.inputs[0])
+et.links.new(er.outputs[0], eb.inputs["Base Color"])
+COVER, _, _ = mat("cover", (0.012, 0.026, 0.060), 0.85)
+PW_, PH = 1.18, 1.77
 
-    B = mathutils.Matrix.Translation((7.78, -3.25, T + 0.062)) @ mathutils.Matrix.Rotation(math.radians(74), 4, "Z")
-    lathe([(0, 0), (0, 0.044), (0.02, 0.05), (1.75, 0.05), (1.77, 0.044), (1.77, 0)], BAM, B)
-    lathe([(1.74, 0.052), (1.76, 0.060), (1.86, 0.060), (1.88, 0.055)], HORN, B)
-    lathe([(1.86, 0.050), (1.93, 0.060), (2.02, 0.058), (2.14, 0.043), (2.24, 0.022), (2.31, 0.006), (2.33, 0)], HAIR, B)
-    # the table
-    bpy.ops.mesh.primitive_plane_add(size=60, location=(6, 0, T))
-    TB, tt, tb = mat("desk", (0.05, 0.02, 0.01), 0.55, 0.12, 0.35)
-    bpy.context.object.data.materials.append(TB)
-    q1 = tt.nodes.new("ShaderNodeTexNoise")
-    q1.inputs["Scale"].default_value = 1
-    q1.inputs["Detail"].default_value = 9
-    q1.inputs["Distortion"].default_value = 0.5
-    q2 = tt.nodes.new("ShaderNodeMapping")
-    q2.inputs["Scale"].default_value = (0.35, 7, 1)
-    q3 = tt.nodes.new("ShaderNodeTexCoord")
-    q4 = tt.nodes.new("ShaderNodeValToRGB")
-    q4.color_ramp.elements[0].position = 0.32
-    q4.color_ramp.elements[0].color = (0.022, 0.0095, 0.0055, 1)
-    q4.color_ramp.elements[1].position = 0.74
-    q4.color_ramp.elements[1].color = (0.115, 0.049, 0.024, 1)
-    tt.links.new(q3.outputs["Object"], q2.inputs[0])
-    tt.links.new(q2.outputs[0], q1.inputs["Vector"])
-    tt.links.new(q1.outputs["Fac"], q4.inputs[0])
-    tt.links.new(q4.outputs[0], tb.inputs["Base Color"])
-    cam.lens = 47
-    co_.location = (6.45, -6.1, 4.9)
-    aim(co_, Vector((6.42, -1.52, -0.40)))
-    cam.dof.use_dof = True
-    cam.dof.focus_distance = (Vector((6.1, -2.4, T + 0.1)) - co_.location).length
-    cam.dof.aperture_fstop = 1.6
-    S.render.resolution_x = W
-    S.render.resolution_y = round(W * 0.6)
-    bg.inputs[0].default_value = (0.7, 0.8, 1, 1)
-    bg.inputs[1].default_value = 0.12
-    a = area((0.4, -1.2, 5.0), (0, 0, 0), 3.0, 900, (1, 0.92, 0.80), 2.4)
-    aim(a, (6, -2, -0.5))
-    a = area((9, 5.5, 5), (0, 0, 0), 7, 300, (0.86, 0.92, 1), 1.2)
-    aim(a, (6, -0.5, 0))
+M = mathutils.Matrix.Translation((6.12, -2.32, T)) @ mathutils.Matrix.Rotation(math.radians(5), 4, "Z")
+for sg, f in ((-1, "leafL"), (1, "leafR")):
+    thick = 0.085 if sg < 0 else 0.15
+    ux = np.linspace(0, 1, 90) ** 1.4
+    zz = (
+        thick * (1 - np.exp(-ux * PW_ / 0.055))
+        + 0.055 * np.exp(-(((ux * PW_ - 0.26) / 0.20) ** 2)) * (1 - np.exp(-ux * PW_ / 0.05))
+        - 0.012 * ux
+    )
+    arc = np.r_[0, np.cumsum(np.hypot(np.diff(ux * PW_), np.diff(zz)))]
+    arc /= arc[-1]
+    yy = np.linspace(-PH / 2, PH / 2, 40)
+    co = []
+    fa = []
+    for i, u in enumerate(ux):
+        for y in yy:
+            co.append((sg * u * PW_, y, zz[i] + 0.02))
+    for i in range(89):
+        for j in range(39):
+            a = i * 40 + j
+            fa.append((a, a + 40, a + 41, a + 1) if sg > 0 else (a, a + 1, a + 41, a + 40))
+    m = tex(f, os.path.join(os.path.abspath(PAGES), f"{f}.jpg"))
+    o = mesh(f, co, fa, m)
+    o.matrix_world = M
+    uv = o.data.uv_layers.new(name="UVMap")
+    for l in o.data.loops:
+        k = l.vertex_index
+        uu = arc[k // 40]
+        uv.data[l.index].uv = (uu if sg > 0 else 1 - uu, (k % 40) / 39)
+    co = []
+    fa = []  # the cut edges of the pages below
+    rim = (
+        [(sg * u * PW_, -PH / 2, z) for u, z in zip(ux, zz)]
+        + [(sg * PW_, y, zz[-1]) for y in yy]
+        + [(sg * u * PW_, PH / 2, z) for u, z in list(zip(ux, zz))[::-1]]
+    )
+    for x, y, z in rim:
+        co += [(x, y, z + 0.02), (x, y, 0.012)]
+    for i in range(len(rim) - 1):
+        a = 2 * i
+        fa.append((a, a + 1, a + 3, a + 2))
+    o = mesh("rim", co, fa, EDGE, False)
+    o.matrix_world = M
+    bpy.ops.mesh.primitive_cube_add(size=1)
+    o = bpy.context.object
+    o.matrix_world = (
+        M
+        @ mathutils.Matrix.Translation((sg * (PW_ + 0.02) / 2, 0, 0.006))
+        @ mathutils.Matrix.Diagonal((PW_ + 0.03, PH + 0.05, 0.012, 1))
+    )
+    o.data.materials.append(COVER)
+# a brush beside it
+BAM, bt, bb = mat("bamboo", (0.30, 0.13, 0.045), 0.35, 0.4, 0.2)
+HAIR, _, _ = mat("hair", (0.012, 0.010, 0.009), 0.55)
+HORN, _, _ = mat("horn", (0.02, 0.014, 0.01), 0.25, 0.6)
+
+def lathe(prof, m, M2):
+    co = []
+    fa = []
+    n = 40
+    for x, r in prof:
+        for k in range(n):
+            a = 2 * math.pi * k / n
+            co.append((x, r * math.cos(a), r * math.sin(a)))
+    for i in range(len(prof) - 1):
+        for k in range(n):
+            fa.append((i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k))
+    o = mesh("l", co, fa, m)
+    o.matrix_world = M2
+
+B = mathutils.Matrix.Translation((7.78, -3.25, T + 0.062)) @ mathutils.Matrix.Rotation(math.radians(74), 4, "Z")
+lathe([(0, 0), (0, 0.044), (0.02, 0.05), (1.75, 0.05), (1.77, 0.044), (1.77, 0)], BAM, B)
+lathe([(1.74, 0.052), (1.76, 0.060), (1.86, 0.060), (1.88, 0.055)], HORN, B)
+lathe([(1.86, 0.050), (1.93, 0.060), (2.02, 0.058), (2.14, 0.043), (2.24, 0.022), (2.31, 0.006), (2.33, 0)], HAIR, B)
+# the table
+bpy.ops.mesh.primitive_plane_add(size=60, location=(6, 0, T))
+TB, tt, tb = mat("desk", (0.05, 0.02, 0.01), 0.55, 0.12, 0.35)
+bpy.context.object.data.materials.append(TB)
+q1 = tt.nodes.new("ShaderNodeTexNoise")
+q1.inputs["Scale"].default_value = 1
+q1.inputs["Detail"].default_value = 9
+q1.inputs["Distortion"].default_value = 0.5
+q2 = tt.nodes.new("ShaderNodeMapping")
+q2.inputs["Scale"].default_value = (0.35, 7, 1)
+q3 = tt.nodes.new("ShaderNodeTexCoord")
+q4 = tt.nodes.new("ShaderNodeValToRGB")
+q4.color_ramp.elements[0].position = 0.32
+q4.color_ramp.elements[0].color = (0.022, 0.0095, 0.0055, 1)
+q4.color_ramp.elements[1].position = 0.74
+q4.color_ramp.elements[1].color = (0.115, 0.049, 0.024, 1)
+tt.links.new(q3.outputs["Object"], q2.inputs[0])
+tt.links.new(q2.outputs[0], q1.inputs["Vector"])
+tt.links.new(q1.outputs["Fac"], q4.inputs[0])
+tt.links.new(q4.outputs[0], tb.inputs["Base Color"])
+cam.lens = 47
+co_.location = (6.45, -6.1, 4.9)
+aim(co_, Vector((6.42, -1.52, -0.40)))
+cam.dof.use_dof = True
+cam.dof.focus_distance = (Vector((6.1, -2.4, T + 0.1)) - co_.location).length
+cam.dof.aperture_fstop = 1.6
+S.render.resolution_x = W
+S.render.resolution_y = round(W * 0.6)
+bg.inputs[0].default_value = (0.7, 0.8, 1, 1)
+bg.inputs[1].default_value = 0.12
+a = area((0.4, -1.2, 5.0), (0, 0, 0), 3.0, 900, (1, 0.92, 0.80), 2.4)
+aim(a, (6, -2, -0.5))
+a = area((9, 5.5, 5), (0, 0, 0), 7, 300, (0.86, 0.92, 1), 1.2)
+aim(a, (6, -0.5, 0))
 S.render.filepath = out
 bpy.ops.render.render(write_still=True)
