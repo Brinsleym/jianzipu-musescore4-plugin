@@ -34,7 +34,7 @@ A pinch is only a little wider than a single character, but it can hold two stri
 
 ## Signs
 
-吟, 猱, 撞 and the other signs that stand between the notes. The last one is 从「再作, which sends the player back to the 「. Their names and meanings are in the [character reference](characters.md#signs-of-their-own).
+These stand between the notes, such as 吟, 猱 and 撞. The last one is 从「再作, which sends the player back to the 「. Their names and meanings are in the [character reference](characters.md#signs-of-their-own).
 
 ![The seventeen signs that stand alone, and the sign for a repeat](images/font/signs.svg)
 
