@@ -21,7 +21,7 @@ INK = "#17130f"
 WIDE, HIGH, EDGE, TOP, BOTTOM = 1000, 1500, 70, 130, 90
 
 
-def leaf(items, columns=6, scale=.098):
+def leaf(items, columns=6, scale=.092):
     """One page: a double frame and ruled columns, read from right to left. Returns it and how much text it took."""
     inner, tall = WIDE - 2 * EDGE, HIGH - TOP - BOTTOM
     step = inner / columns
@@ -56,8 +56,12 @@ def leaf(items, columns=6, scale=.098):
             column, y = column + 1, TOP + 30
         if column >= columns:
             break
-        p.draw(placed, middle() - scale * (left + right) / 2, y - top * scale, scale, INK)
-        y += height + 34
+        # A circle or a corner mark beside the character stays clear of the ruled line
+        x, room = -scale * (left + right) / 2, step / 2 - 6
+        wide = bounds(placed)
+        x -= max(0, x + scale * wide[2] - room) + min(0, x + scale * wide[0] + room)
+        p.draw(placed, middle() + x, y - top * scale, scale, INK)
+        y += height + 27
         used += 1
     return p.svg(), used
 

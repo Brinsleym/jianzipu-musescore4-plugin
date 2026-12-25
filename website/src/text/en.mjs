@@ -134,14 +134,14 @@ export default {
         built: {
             heading: "One pinch, five drawings",
             text: facts => `<p>Most characters are two drawings, one for the finger and its position and one for the technique with its string. A pinch usually has five: the frame, and a finger and a string on either side of it. The font has ${number(facts.drawings)} drawings and picks the ones that fit together.</p>
-<p>The project's tests go through more than 830,000 characters to check that none is missing a part.</p>`,
+<p>The project's tests go through more than a million characters to check that none is missing a part.</p>`,
             list: ["The frame of 撮, two strings at once", "Left middle finger at hui 10.8", "挑 on string 7", "Left thumb at hui 11.6", "勾 on string 2"],
             label: "Pull it apart"
         },
 
         table: {
             heading: "Eight techniques on seven strings",
-            text: "All 56 combinations have a drawing of their own, so the number can use whatever room the technique leaves. <span class=\"kai\">四</span> is narrow beside the hook of <span class=\"kai\">打</span> and wide under <span class=\"kai\">抹</span>.",
+            text: "All 56 combinations have a drawing of their own, so the number can use whatever room the technique leaves. <span class=\"kai\">四</span> is tall beside the hook of <span class=\"kai\">打</span> and flat inside <span class=\"kai\">剔</span>.",
             string: n => `String ${n}`
         },
 

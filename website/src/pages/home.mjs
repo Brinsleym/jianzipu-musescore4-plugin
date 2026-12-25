@@ -93,7 +93,7 @@ ${score(context)}
 </section>
 
 <section class="fontcall">
-<p class="row jzp" aria-hidden="true">${["\\7t/zh^10/8||\\2g/da^11/6", "\\5mg/mi^10", "\\6t/da^7-s-z6-4", "\\3g/s", "\\li-z7-6/da^9", "\\qia/mi^10"].map(text => `<span>${text.replaceAll("\\", "&#92;")}</span>`).join("")}</p>
+<p class="row jzp" aria-hidden="true">${["\\7t/zh^10/8||\\2g/da^11/6", "\\5dz/mi^10", "\\6t/da^7-s-z6-4", "\\3d/s", "\\li-z7-6/da^9", "\\qia/mi^10"].map(text => `<span>${text.replaceAll("\\", "&#92;")}</span>`).join("")}</p>
 <div class="wrap"><h2>${h.fontcall.heading}</h2><p>${h.fontcall.text(context.facts)}</p><p><a class="button light" href="${font(lang)}">${h.fontcall.link}</a></p></div>
 </section>
 

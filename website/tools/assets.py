@@ -20,8 +20,8 @@ SITE = ROOT / "website"
 
 # Characters that write themselves
 WRITTEN = {
-    "tiao": r"\6t/da^7/9", "mogou": r"\5mg/mi^10", "cuo": r"\7/da^7/6||\6/s", "li": r"\li-z7-6/da^9",
-    "san": r"\3g/s", "qia": r"\qia/mi^10", "slide": r"\6t/da^7-s-z6-4", "full": r"\7t/zh^10/8||\2g/da^11/6",
+    "tiao": r"\6t/da^7/9", "dazhai": r"\5dz/mi^10", "cuo": r"\7/da^7/6||\6/s", "li": r"\li-z7-6/da^9",
+    "san": r"\3d/s", "qia": r"\qia/mi^10", "slide": r"\6t/da^7-s-z6-4", "full": r"\7t/zh^10/8||\2g/da^11/6",
 }
 # The left hand is written before the right hand, and the frame of a pinch before its halves
 ORDER = {"cuo": 0, "fcuo": 0, "fa": 1, "l": 1, "lh": 1, "b": 2, "h": 2, "li": 2, "sg": 2, "sl": 3}
