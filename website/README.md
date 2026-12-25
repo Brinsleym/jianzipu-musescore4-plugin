@@ -35,7 +35,7 @@ python website/tools/assets.py
 
 After new Chinese text, the fonts need the new characters. `website/tools/fonts.py` says where to get the originals.
 
-The version number and the download link come from the plugin itself. The install steps and the known limits in `src/text` are written by hand, so compare them with the README before a release.
+The version number and the download link are those of the last version with a date in `CHANGELOG.md`. If the plugin is already further, the website says that its popup and palette are from a version to come. The install steps and the known limits in `src/text` are written by hand, so compare them with the README before a release.
 
 The website belongs to [brinsleymorrison.com](https://www.brinsleymorrison.com). The header has a small link back to it, and the footer has the same layout and links as the one there. If the menu, the social links or the privacy page change there, change them in `src/layout.mjs` and under `brinsley` in `src/text` as well.
 

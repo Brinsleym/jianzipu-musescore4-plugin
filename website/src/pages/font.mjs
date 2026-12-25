@@ -19,7 +19,7 @@ const HTML = "<span class=\"jianzipu\">\\6t/da^7/9</span>"
 const code = text => `<pre tabindex="0"><code>${text.replaceAll("&", "&amp;").replaceAll("<", "&lt;")}</code></pre>`
 
 export function render(t, context) {
-    const f = t.font, { facts, lang, letters, stretch, writing } = context
+    const f = t.font, { facts, lang, stretch, writing } = context
     const pinch = writing.full
     const parts = [0, 1, 2, 3, 4].map(p => `<path class="part part-${p}" d="${pinch.strokes.filter(s => s.p === p).map(s => s.d).join("")}"/>`).join("")
 
@@ -71,7 +71,7 @@ ${picture(context, "book", [1600, 960, 2400], { alt: f.book.alt, width: 2400, he
 
 <section class="letters wrap">
 <div class="split"><h2>${f.letters.heading(facts)}</h2><p class="prose">${f.letters.text}</p></div>
-<div id="letters" class="sheet56" data-label="${f.letters.write}" style="--count:${Object.keys(letters).length}"></div>
+<div id="letters" class="copybook" data-label="${f.letters.write}"></div>
 </section>
 
 <section class="built">

@@ -35,7 +35,7 @@ python website/tools/assets.py
 
 加了新的中文，网页字体里也要补上新字，原字体从哪里下载写在 `website/tools/fonts.py` 开头。
 
-版本号和下载链接取自插件本身。`src/text` 里的安装步骤和已知限制是手写的，发布新版本之前请对照一下 README。
+版本号和下载链接取自 `CHANGELOG.md` 里最近一个写了日期的版本。如果插件本身的版本更新，网站会说明弹窗和面板来自还没发布的版本。`src/text` 里的安装步骤和已知限制是手写的，发布新版本之前请对照一下 README。
 
 这个网站是 [brinsleymorrison.com](https://www.brinsleymorrison.com) 的一部分。页眉有一个返回那边的小链接，页脚的布局和链接也跟那边一样。那边的菜单、社交账号或隐私政策的地址改了，这里的 `src/layout.mjs` 和 `src/text` 里的 `brinsley` 也要跟着改。
 
